@@ -1,0 +1,458 @@
+# Brief Codex — Halaman Produk Bees Pro & Tank
+
+> Dokumen kerja kolaborasi **Claude Code ↔ ChatGPT Codex**. Disusun Claude, 16 Nov 2026.
+> Branch: `feature/new-products-beespro-tank` (dari `staging`).
+> **Codex: baca dokumen ini sampai habis sebelum mulai, lalu centang checklist di §1 setiap kali satu item selesai.**
+
+---
+
+## 0. Konteks singkat
+
+Wedison menambah dua model motor listrik: **Bees Pro** (`/products/bees-pro`) dan **Tank** (`/products/tank`). Keduanya mendukung SuperCharge.
+Struktur halaman, navigasi, admin harga, perbandingan, dan copy draf **sudah dibuat Claude**. Yang belum ada: **semua gambar**, review copy, dan SEO final.
+
+| | Bees Pro | Tank |
+|---|---|---|
+| Slug / id | `bees-pro` | `tank` |
+| Tagline resmi (situs Bali) | "Sharp lines. A sporty presence." | "Rugged character. Utility in every detail." |
+| Karakter | Skuter sporty, garis tajam | Skuter utilitas, tangguh, rak belakang |
+| Warna di aset mentah | Hitam (glossy) | Abu-abu gunmetal / slate |
+| Harga Cash Jabodetabek | OTR Rp36.900.000 → net Rp32.000.000 | OTR Rp45.900.000 → net Rp39.500.000 |
+| Baterai (daftar harga) | Standard (satu varian) | Extended (satu varian) |
+| SuperCharge | Didukung | Didukung |
+| Spesifikasi teknis | **BELUM ADA DATA RESMI** | **BELUM ADA DATA RESMI** |
+
+Status: kedua model `launched: false` di [`src/lib/products/catalog.ts`](../../src/lib/products/catalog.ts). Artinya halaman bisa dibuka lewat URL langsung (untuk review) tetapi `noindex`, tidak masuk sitemap, dan tidak muncul di navbar/footer/beranda/`/products`/Bandingkan.
+
+### Aturan main untuk Codex
+
+1. **Jangan mengarang angka.** Spesifikasi (jarak, kecepatan, daya, baterai, dimensi, berat) tidak boleh ditebak, baik di copy, SEO, alt text, maupun gambar (mis. angka di layar dasbor). Nilai `"-"` di kamus sengaja dibiarkan.
+2. **Jangan mengubah desain motor.** Bentuk bodi, lampu, emblem, rak, warna, dan logo harus sama dengan aset mentah. Gambar yang "mengarang" motor (proporsi salah, logo berubah, jumlah lampu berbeda) dianggap gagal.
+3. **Simpan gambar langsung di `public/`** dengan nama & ukuran persis seperti §3. Kode sudah memanggil path tersebut; nama berbeda = gambar tidak tampil.
+4. Lingkup file yang boleh diubah Codex: `public/**` (gambar), `src/app/lib/seo-strings.ts` (2 entri model baru), `src/app/lib/dictionaries/{id,en}.tsx` (**hanya** kunci `bees-pro.*` dan `tank.*`, setelah review copy), dan dokumen ini. Perubahan lain → tulis usulan di §7, jangan langsung diubah.
+5. Commit terpisah per tugas, pesan conventional commit (deskripsi boleh Bahasa Indonesia), mis. `feat(assets): gambar halaman produk Bees Pro`. **Jangan push, merge, atau ubah flag `launched`**: itu keputusan user.
+6. Hapus file sementara (crop, variasi gagal, screenshot) sebelum commit.
+
+---
+
+## 1. Checklist Codex
+
+Centang `[x]` saat selesai; tambahkan catatan singkat di belakang bila perlu (mis. "v2, bodi dirapikan").
+
+### A. Gambar Bees Pro (`public/bees-pro/`, sumber: `/Users/raihanhaykal/wedison/asset/beespro`)
+- [x] `bees-pro-product-hero.webp` (1920×1080) + `bees-pro-product-hero-mobile.webp` (768×960)
+- [x] `bees-pro-product-overview.webp` (1920×706) + `-mobile` (768×960)
+- [x] `bees-pro-product-card1.webp` dasbor (1920×1080) + `-mobile`
+- [x] `bees-pro-product-card2.webp` jok & lampu belakang (1920×1080) + `-mobile`
+- [x] `bees-pro-product-card3.webp` port SuperCharge (1920×1080) + `-mobile`
+- [x] `bees-pro-charging-overview.webp` (1920×706) + `-mobile`
+- [x] `bees-pro-charging-card1.webp` SuperCharge (1920×706) + `-mobile`
+- [x] `bees-pro-charging-card2.webp` charger rumah (1920×706) + `-mobile`
+- [x] `public/navbar-product/bees-pro.webp` cutout transparan (1380×1380)
+- [x] `public/lifestyle/model-card-bees-pro.webp` kartu beranda (3840×2160)
+- [x] `public/og/bees-pro.jpg` (1200×630)
+
+### B. Gambar Tank (`public/tank/`, sumber: `/Users/raihanhaykal/wedison/asset/tank`)
+- [x] `tank-product-hero.webp` (1920×1080) + `tank-product-hero-mobile.webp` (768×960)
+- [x] `tank-product-overview.webp` (1920×706) + `-mobile`
+- [x] `tank-product-card1.webp` rak belakang & sandaran (1920×1080) + `-mobile`
+- [x] `tank-product-card2.webp` rangka pelindung depan (1920×1080) + `-mobile`
+- [x] `tank-product-card3.webp` port SuperCharge (1920×1080) + `-mobile`
+- [x] `tank-charging-overview.webp` (1920×706) + `-mobile`
+- [x] `tank-charging-card1.webp` SuperCharge (1920×706) + `-mobile`
+- [x] `tank-charging-card2.webp` charger rumah (1920×706) + `-mobile`
+- [x] `public/navbar-product/tank.webp` cutout transparan (1380×1380)
+- [x] `public/lifestyle/model-card-tank.webp` kartu beranda (3840×2160)
+- [x] `public/og/tank.jpg` (1200×630)
+
+### C. QA gambar (keduanya)
+- [x] Semua 38 file ada, nama & dimensi persis (cek dengan skrip di §3.3)
+- [x] Ukuran file: desktop ≤ 300 KB, mobile ≤ 150 KB, cutout ≤ 120 KB, kartu beranda ≤ 900 KB
+- [x] Motor identik dengan aset mentah (bandingkan berdampingan; catat penyimpangan di §7)
+- [x] Tidak ada teks/angka palsu, watermark, atau logo merek lain di gambar
+- [x] Dicek di halaman nyata (`/id/products/bees-pro/`, `/id/products/tank/`) di lebar 360, 768, 1440 px: subjek tidak terpotong, teks hero tetap terbaca
+
+### D. Review copywriting (§5)
+- [x] Review copy Bees Pro (ID + EN) dan tulis temuan di §5.3
+- [x] Review copy Tank (ID + EN) dan tulis temuan di §5.3
+- [x] Usulan perbaikan ditulis sebagai *before → after* (jangan langsung menimpa sebelum user setuju, kecuali typo/tata bahasa)
+
+### E. SEO / GEO / AEO (§6)
+- [x] Finalisasi `seoContent["/products/bees-pro"]` & `["/products/tank"]` (title, description, keywords ID/EN)
+- [x] OG image (sudah di A/B) dan alt text kamus diperiksa ulang — revisi alt Bees Pro ada di usulan §5.3 nomor 9, menunggu persetujuan.
+- [x] Draf teks llms.txt & FAQ untuk saat peluncuran ditulis di §6.4 (belum dipasang ke kode)
+- [x] Hasil cek: tidak ada klaim angka yang tidak ada di kamus spesifikasi
+
+---
+
+## 2. Analisis visual foto halaman produk yang sudah ada
+
+Sumber analisis: semua gambar di `public/{bees,athena,victory,edpower}/`, `public/navbar-product/`, `public/lifestyle/model-card-*.webp`, `public/og/`. **Buka gambar Victory sebagai acuan utama**: struktur section dan gaya foto Victory paling dekat dengan dua model baru (sama-sama skuter SuperCharge; panel instrumen dan port SuperCharge Bees Pro bahkan identik dengan Victory).
+
+### 2.1 Bahasa visual umum
+- **Fotografi produk realistis**, bukan ilustrasi. Gaya render studio 3D/CGI yang bersih dengan pencahayaan fisik yang meyakinkan.
+- **Palet netral dingin**: abu beton, hitam, putih. Warna hanya dari cat motor dan aksen lampu. Tidak ada filter hangat, kecuali kartu beranda (golden hour).
+- Motor selalu **tajam, bersih, tanpa pengendara** di halaman produk. Pengendara hanya ada di kartu beranda.
+- **Ruang negatif besar**: motor tidak memenuhi frame (kecuali close-up), dengan banyak udara di sekitarnya.
+- Logo Wedison (gunung hijau + wordmark) hanya muncul pada objek yang memang ber-logo: motor, stasiun SuperCharge, plat. **Jangan menambah logo melayang atau teks.**
+
+### 2.2 Per section (urutan di halaman)
+
+| # | Section & file | Dipakai di UI sebagai | Gaya yang konsisten di semua model |
+|---|---|---|---|
+| 1 | **Hero** `*-product-hero` 1920×1080 / mobile 768×960 | Layar penuh (`100svh`), `object-cover` tengah, **gradien hitam 80% di bawah**: kicker, judul besar, deskripsi, dan 2 tombol duduk di **sepertiga bawah tengah** | Studio/terowongan **gelap sinematik**: lantai beton basah memantul, lampu garis LED (Victory/EdPower: lampu plafon linear + lorong simetris, motor **tampak depan tepat di tengah**; Bees: ruang biru gelap dengan 2 tabung cahaya vertikal cyan, motor 3/4 depan). Motor di **tengah-atas frame**, sepertiga bawah gelap & tenang untuk teks. Gambar OG adalah crop dari gambar ini. |
+| 2 | **Overview** `*-product-overview` 1920×706 / mobile 768×960 | Blok gambar rounded, rasio tampil **16:8 (desktop) dan 16:10 (mobile)**, `object-cover`, jadi sisi kiri-kanan file 1920×706 ikut terpotong | Studio **dinding beton abu muda yang bertekstur/lapuk + lantai semen gelap halus**, spot light lembut membentuk genangan cahaya dan bayangan di bawah motor. Motor **tampak samping (profil kanan, depan menghadap kanan)** di tengah, tinggi motor ±45% tinggi frame. |
+| 3–5 | **Product highlight** `*-product-card1..3` 1920×1080 / mobile 768×960 | Carousel; kartu tinggi 370/404/580 px dan lebar ±70vw, jadi tampil **sangat lebar** (crop atas-bawah). Isi penting harus di **pita tengah horizontal** | **Close-up makro satu detail** (dasbor dari sudut pengendara, port SuperCharge, rem/ban/suspensi, bagasi, jok). Latar dinding beton yang sama atau gelap, DOF dangkal, pencahayaan studio lembut, grading abu dingin. Detail mengisi 60–80% frame. |
+| 6 | **Charging overview** `*-charging-overview` 1920×706 / mobile 768×960 | Blok gambar seperti #2 | **Ruang putih bersih (white box render)**: dinding & lantai putih, pintu **rolling door abu di tengah dinding belakang**, lampu strip di atas pintu. Motor **tampak depan tepat di tengah**, **charger rumah** (kotak hitam kecil di lantai, kabel ke stopkontak dinding) di kiri, dan **pile SuperCharge berdiri** (unit putih tinggi di atas tiang abu, layar biru, logo Wedison, 2 kabel tergantung) di kanan. |
+| 7 | **Charging card 1** `*-charging-card1` 1920×706 / mobile | Carousel SuperCharge | Ruang putih yang sama; motor **profil samping menghadap kiri**, parkir di depan **unit SuperCharge dinding** (putih, logo Wedison di atas, layar), kabel tersambung ke motor. |
+| 8 | **Charging card 2** `*-charging-card2` 1920×706 / mobile | Carousel SuperCharge | Ruang putih yang sama; motor **profil samping menghadap kanan**, **charger rumah** di lantai kiri tersambung ke stopkontak dan ke motor. |
+| — | **Navbar / kartu /products / kolom Bandingkan / JSON-LD** `public/navbar-product/<id>.webp` 1380×1380 | `object-contain` di kotak 4:3 | **Cutout PNG→WebP transparan**, motor 3/4 depan **menghadap kiri**, lebar motor ±85% kanvas, di tengah, tanpa bayangan, tanpa latar. |
+| — | **Kartu beranda** `public/lifestyle/model-card-<id>.webp` 16:9 | Kartu 16:10 (desktop) / 4:5 (mobile, sementara pakai file yang sama), `object-cover`, **gradien hitam dari bawah**: label, nama model, harga, dan tautan di **kiri bawah** | **Lifestyle Jakarta CBD**: gedung kaca tinggi, trotoar granit/aspal, **golden hour** dengan sun flare hangat, pengendara Indonesia (helm, jaket, celana panjang) mengendarai atau berdiri di samping motor, beberapa menampilkan pile SuperCharge Wedison. Fotorealistis, sinematik, kontras tinggi. Kiri bawah relatif tenang. |
+| — | **OG** `public/og/<id>.jpg` 1200×630 | Pratinjau share sosial | Crop/ulang komposisi dari hero (#1), motor di tengah, tanpa teks. |
+
+### 2.3 Versi mobile (768×960, 4:5)
+Versi mobile **bukan sekadar crop**: adegan disusun ulang vertikal. Motor lebih besar (±60–70% lebar), latar diperpanjang ke atas/bawah (plafon, lantai). Untuk close-up: detail di tengah, ruang di atas dan bawah. Lihat `public/victory/*-mobile.webp` sebagai acuan.
+
+### 2.4 Cara paling aman menjaga konsistensi (sangat disarankan)
+Section **#6–#8 (ruang putih)** dan **#2 (studio beton)** identik di semua model. **Pakai gambar Victory sebagai base lalu ganti motornya** (edit/inpaint), jangan generate ruangan baru:
+- `public/victory/victory-charging-overview*.webp` → ganti Victory dengan Bees Pro/Tank tampak depan
+- `public/victory/victory-charging-card1*.webp` → ganti motor (profil menghadap kiri), kabel SuperCharge tetap tersambung ke port
+- `public/victory/victory-charging-card2*.webp` → ganti motor (profil menghadap kanan)
+- `public/victory/victory-product-overview*.webp` → ganti motor (profil menghadap kanan)
+- Hero: `public/victory/victory-product-hero*.webp` (terowongan lampu plafon) sebagai base untuk **Tank**; `public/bees/bees-product-hero*.webp` (tabung cahaya cyan) sebagai base untuk **Bees Pro** (keluarga Bees).
+
+Ukur skala motor baru terhadap motor lama: tinggi spion dan diameter roda harus masuk akal di ruangan yang sama.
+
+---
+
+## 3. Spesifikasi file
+
+### 3.1 Format
+| Jenis | Dimensi | Format | Kualitas | Catatan |
+|---|---|---|---|---|
+| Hero, product card | 1920×1080 | WebP | q 80–85 | opaque |
+| Overview, charging overview, charging card | 1920×706 | WebP | q 80–85 | opaque boleh (file lama ber-alpha, tidak wajib) |
+| Semua `-mobile` | 768×960 | WebP | q 80 | opaque |
+| Cutout navbar | 1380×1380 | WebP | q 85, **alpha** | latar transparan |
+| Kartu beranda | 3840×2160 | WebP | q 82 | opaque |
+| OG | 1200×630 | JPEG | q 85 | opaque, sRGB |
+
+Konversi: `sharp` tersedia di `node_modules` (lihat skrip di §3.3). Profil warna sRGB, tanpa metadata EXIF.
+
+### 3.2 Aset mentah yang tersedia
+- **Tank** (`/Users/raihanhaykal/wedison/asset/tank/1.png … 12.png`, 3375×6000 / 6000×3375, latar putih): tampak 3/4 depan kiri & kanan, depan lurus, samping penuh (kanan) dengan rak & sandaran, samping depan/belakang terpotong, close-up port SuperCharge di apron depan (`4.png`), close-up setang & layar digital lebar (`10.png`). Ciri wajib: bodi abu gunmetal, **sangkar/rangka pelindung hitam di depan** (melingkari lampu & sepatbor), crash bar samping, **rak belakang besar + sandaran penumpang tinggi**, panel samping bertekstur dengan tulisan "TANK", lampu depan persegi ganda, plat depan "WEDISON".
+- **Bees Pro** (`/Users/raihanhaykal/wedison/asset/beespro/`, 5472×3648 foto showroom): `WhatsApp Image…jpeg` (profil samping kanan penuh, satu-satunya foto bodi utuh, bodi hitam glossy, decal "WEDISON BEES PRO" di panel belakang), `IMG_5245` (tampak belakang di studio putih, lampu belakang LED merah, plat Wedison), `IMG_5258` (port SuperCharge), `IMG_5264` (kunci kontak ber-ring biru + tombol SEAT), `IMG_5279` (panel instrumen: WEDISON, READY, angka 0 km/h, GEAR 2, bingkai krom), `IMG_5368` (jok dengan jahitan merah, grab rail, lampu belakang).
+  - ⚠️ **Risiko**: hanya ada satu foto Bees Pro bodi utuh (profil kanan). Untuk tampak depan, 3/4, dan profil kiri, model generatif harus menyimpulkan bentuk. Bila hasil tidak bisa dipastikan akurat, **pakai sudut yang ada (profil kanan / belakang) dan tulis di §7**. Jangan memaksakan tampak depan yang mengarang. Opsi lain: minta user memotret ulang tampak depan & 3/4.
+
+### 3.3 Skrip cek dimensi & ukuran (jalankan dari root repo)
+```bash
+node -e '
+const sharp=require("sharp"),fs=require("fs");
+const exp={"product-hero":[1920,1080],"product-overview":[1920,706],"product-card1":[1920,1080],"product-card2":[1920,1080],"product-card3":[1920,1080],"charging-overview":[1920,706],"charging-card1":[1920,706],"charging-card2":[1920,706]};
+(async()=>{for(const m of ["bees-pro","tank"]){
+ const list=[];for(const [k,[w,h]] of Object.entries(exp)){list.push([`public/${m}/${m}-${k}.webp`,w,h]);list.push([`public/${m}/${m}-${k}-mobile.webp`,768,960]);}
+ list.push([`public/navbar-product/${m}.webp`,1380,1380],[`public/lifestyle/model-card-${m}.webp`,3840,2160],[`public/og/${m}.jpg`,1200,630]);
+ for(const [f,w,h] of list){ if(!fs.existsSync(f)){console.log("MISSING",f);continue;}
+  const md=await sharp(f).metadata(); const kb=Math.round(fs.statSync(f).size/1024);
+  console.log((md.width===w&&md.height===h?"OK  ":"SIZE")+" "+f+" "+md.width+"x"+md.height+" "+kb+"KB");}}})()'
+```
+
+---
+
+## 4. Prompt gambar per model per section
+
+Cara pakai: setiap prompt **wajib disertai gambar referensi** (aset mentah motor + gambar base Victory/Bees bila disebut). Kalimat "**Keep the motorcycle exactly as in the reference**" tidak boleh dihapus. Untuk versi mobile, pakai prompt yang sama + blok **MOBILE** di bawahnya.
+
+**Blok gaya bersama (tempel di akhir setiap prompt):**
+> Photorealistic studio product photography, physically accurate lighting and reflections, crisp focus on the motorcycle, neutral cool grading, no people, no text, no watermark, no extra logos, no lens distortion. Keep the motorcycle exactly as in the reference photos: same body shape, panels, lights, mirrors, wheels, decals, colour and proportions. Do not invent new parts.
+
+**Blok MOBILE (untuk semua `-mobile`):**
+> Recompose the same scene as a vertical 4:5 frame (768×960). Extend the environment upward and downward instead of cropping the motorcycle. The motorcycle occupies about 65% of the frame width, centred, with breathing room above and below.
+
+### 4.1 Bees Pro (hitam glossy, sporty)
+Referensi motor: `asset/beespro/WhatsApp Image 2026-10-26 at 17.31.10.jpeg` (profil), `IMG_5245.JPG` (belakang), plus detail sesuai section.
+
+1. **Hero**, base `public/bees/bees-product-hero.webp`:
+   > Replace the scooter in the base image with the black Wedison Bees Pro from the reference. Dark cinematic concrete chamber in deep blue-black, two thin vertical cyan light tubes on the back wall, glossy wet concrete floor with soft reflections of the lights and the scooter. Scooter in three-quarter front view facing right, placed in the upper-middle of the frame; the bottom third stays dark and calm for headline text. Rim light catches the sharp body lines and the LED lights. 16:9, 1920×1080.
+2. **Overview**, base `public/victory/victory-product-overview.webp`:
+   > Replace the motorcycle with the black Wedison Bees Pro, exact right side profile (front facing right) as in the reference photo, same scale as the original scooter. Weathered light-grey concrete wall, dark smooth concrete floor, soft overhead spotlight creating a pool of light and a natural contact shadow. Keep wide empty space left and right; the scooter is centred and about 45% of the frame height. 1920×706.
+3. **Card 1, panel instrumen**, referensi `IMG_5279.png`:
+   > Rider's-eye close-up of the Bees Pro instrument cluster and handlebar centre: chrome-framed LCD with the WEDISON label, "READY", speed reading "0 km/h" and "GEAR 2" exactly as in the reference, dark tinted visor above. Blurred weathered concrete wall behind. Keep all important content within the central horizontal band (the card crops top and bottom). 1920×1080.
+4. **Card 2, jok & lampu belakang**, referensi `IMG_5368.JPG`, `IMG_5245.JPG`:
+   > Three-quarter rear close-up of the Bees Pro seat with red contrast stitching, black grab rail and the angular red LED tail light glowing softly. Glossy black bodywork, the WEDISON lettering on the side panel partly visible. Dark studio with blurred concrete wall, low-key lighting that traces the sharp body edges. Central horizontal band holds the detail. 1920×1080.
+5. **Card 3, port SuperCharge**, referensi `IMG_5258.JPG`:
+   > Macro close-up of the Bees Pro SuperCharge inlet in the front apron: black five-pin connector with the protective cap flipped open, textured black plastic surround, chrome trim edge on the right, exactly as in the reference. Soft studio light, shallow depth of field, dark neutral background. 1920×1080.
+6. **Charging overview**, base `public/victory/victory-charging-overview.webp`:
+   > Replace the Victory with the black Wedison Bees Pro seen straight from the front, standing in the centre in front of the grey roller shutter. Keep everything else in the white room unchanged: the black home charger on the floor at left plugged into the wall socket, the free-standing white Wedison SuperCharge pile on a grey post at right, the light strip above the shutter. Match scale and floor shadow. 1920×706.
+   > ⚠️ Tampak depan Bees Pro tidak ada di referensi. Bila tidak yakin, minta user foto tampak depan atau ganti dengan tampak 3/4 belakang dan catat di §7.
+7. **Charging card 1, SuperCharge**, base `public/victory/victory-charging-card1.webp`:
+   > Replace the Victory with the black Bees Pro in left side profile (front facing left), parked in front of the wall-mounted white Wedison SuperCharge unit; the charging cable runs from the unit into the scooter's front-apron SuperCharge inlet. Keep the white room, roller shutter and lighting unchanged. 1920×706.
+8. **Charging card 2, charger rumah**, base `public/victory/victory-charging-card2.webp`:
+   > Replace the Victory with the black Bees Pro in right side profile (front facing right). The small black home charger on the floor at left is plugged into the wall socket with its cable leading to the scooter. Keep the white room unchanged. 1920×706.
+9. **Cutout navbar**:
+   > Isolated black Wedison Bees Pro, three-quarter front view facing left, on a fully transparent background, no shadow, centred, scooter width about 85% of a 1380×1380 canvas. Match the framing of `public/navbar-product/victory.webp`.
+   > (Bila sudut 3/4 tidak bisa akurat: pakai profil samping dari foto WhatsApp, latar dihapus, dan **dicerminkan** agar menghadap kiri. Pastikan decal tidak terbalik; tulisan cermin harus diperbaiki.)
+10. **Kartu beranda**:
+    > Cinematic lifestyle photo in Jakarta's central business district at golden hour: glass office towers, warm low sun flare between buildings, clean granite sidewalk. A young Indonesian rider in a full-face helmet, dark jacket and jeans rides the black Wedison Bees Pro in three-quarter front view, slight motion blur on the road. Keep the lower-left area calmer and darker for text overlay. Photorealistic, high contrast, matching the style of `public/lifestyle/model-card-victory.webp`. 16:9, 3840×2160.
+11. **OG**: crop/komposisi ulang hero ke 1200×630, motor di tengah, tanpa teks.
+
+### 4.2 Tank (abu gunmetal, utilitas)
+Referensi motor: `asset/tank/1.png` (3/4 depan), `3.png` (depan lurus), `7.png` (profil samping penuh), `12.png` (3/4 belakang), `4.png` (port), `10.png` (setang & layar).
+
+1. **Hero**, base `public/victory/victory-product-hero.webp`:
+   > Replace the motorcycle with the grey Wedison Tank from the reference: front protective cage, twin square headlights, crash bars, tall passenger backrest and large rear rack visible. Dark cinematic underground corridor with linear ceiling LED strips converging in perspective, wet reflective concrete floor. Tank stands dead centre, front view turned slightly (about 15°) so the rear rack and backrest silhouette read. Upper-middle placement; the bottom third stays dark and calm for headline text. 1920×1080.
+2. **Overview**, base `public/victory/victory-product-overview.webp`:
+   > Replace the motorcycle with the grey Wedison Tank in exact right side profile (front facing right) as in reference 7.png, showing the rear rack, backrest, side crash bars and textured side panel with the TANK lettering. Same concrete studio, spotlight pool and contact shadow; centred, about 45% of frame height, wide empty space left and right. 1920×706.
+3. **Card 1, rak belakang & sandaran**, referensi `7.png`, `12.png`:
+   > Three-quarter rear close-up of the Tank's large black tubular rear rack and tall padded passenger backrest, seat and grey textured rear bodywork. Low-key studio light emphasising the rack's sturdy tubing; blurred weathered concrete wall behind. Keep the rack and backrest inside the central horizontal band. 1920×1080.
+4. **Card 2, rangka pelindung depan**, referensi `1.png`, `3.png`:
+   > Front three-quarter close-up of the Tank's black protective cage around the twin square headlights and front fender, with the side crash bars and the WEDISON front plate. Grey gunmetal bodywork, rugged texture, hard side light with deep shadows on a dark concrete background. Central horizontal band holds the detail. 1920×1080.
+5. **Card 3, port SuperCharge**, referensi `4.png`:
+   > Macro close-up of the Tank's SuperCharge inlet in the front apron, exactly as in the reference: black five-pin connector with cap, surrounding grey panels and black protective tube nearby. Soft studio light, shallow depth of field, dark neutral background. 1920×1080.
+6. **Charging overview**, base `public/victory/victory-charging-overview.webp`:
+   > Replace the Victory with the grey Wedison Tank seen straight from the front (reference 3.png), centred in front of the grey roller shutter. Keep the home charger at left, the free-standing SuperCharge pile at right and the white room unchanged; match scale and floor shadow. 1920×706.
+7. **Charging card 1, SuperCharge**, base `public/victory/victory-charging-card1.webp`:
+   > Replace the Victory with the grey Tank in left side profile (front facing left; mirror reference 7.png and fix any mirrored lettering so "TANK" reads correctly), parked in front of the wall-mounted white Wedison SuperCharge unit, cable connected to the front-apron inlet. White room unchanged. 1920×706.
+8. **Charging card 2, charger rumah**, base `public/victory/victory-charging-card2.webp`:
+   > Replace the Victory with the grey Tank in right side profile (reference 7.png). Home charger on the floor at left plugged into the wall socket, cable to the scooter. White room unchanged. 1920×706.
+9. **Cutout navbar**:
+   > Isolated grey Wedison Tank, three-quarter front view facing left (reference 1.png), transparent background, no shadow, centred, about 85% of a 1380×1380 canvas width. Match the framing of `public/navbar-product/victory.webp`.
+10. **Kartu beranda**:
+    > Cinematic golden-hour lifestyle photo on a Jakarta CBD street with glass towers. An Indonesian courier-style rider in a helmet and work jacket stands beside the grey Wedison Tank, with a delivery box strapped to the rear rack, next to a white Wedison SuperCharge pile on the sidewalk. Warm sun flare, long shadows, photorealistic and high contrast, matching `public/lifestyle/model-card-edpower.webp`. Lower-left area calmer for text. 16:9, 3840×2160.
+11. **OG**: crop/komposisi ulang hero ke 1200×630.
+
+### 4.3 Negative prompt (bila tool mendukung)
+`cartoon, illustration, CGI plastic look, extra wheels, extra mirrors, distorted handlebars, melted parts, wrong logo, misspelled text, random text, watermark, people (except landing card), oversaturated, warm colour cast (except landing card), fisheye`
+
+---
+
+## 5. Tugas: verifikasi copywriting
+
+### 5.1 Lokasi copy
+- `src/app/lib/dictionaries/id.tsx` & `en.tsx`, cari blok `// ===================== BEES PRO` dan `// ===================== TANK`: hero, 3 angka spesifikasi, overview, 3 highlight, charging overview, 2 charging highlight, alt text, dan nilai spesifikasi (`-`).
+- Tagline navbar: kunci `nav.model.bees-pro.tagline` ("Tajam dan sporty" / "Sharp and sporty") dan `nav.model.tank.tagline` ("Kokoh dan serbaguna" / "Rugged and practical").
+- Label kartu beranda: `Sport`/`Sporty` dan `Utility`/`Utilitas` di `src/app/_home/landing.tsx`.
+
+### 5.2 Kriteria review (mohon jujur, termasuk kalau copy-nya lemah)
+1. **Nada** sama dengan model lain (bandingkan blok `victory.productPage.*` & `bees.productPage.*`): sapaan "Anda", hangat-profesional, kalimat pendek, paralel, tanpa superlatif ("terbaik", "nomor 1", "paling"), tanpa menakut-nakuti.
+2. **Akurasi**: setiap klaim harus bisa dibuktikan dari foto aset mentah atau klaim resmi Wedison (SuperCharge 15%→95% dalam 15 menit; lokasi SuperCharge showroom Jakarta, Bandung Barat, Bekasi). Tandai klaim yang berisiko.
+   - Catatan Claude: daftar harga dari user menulis "10% to 80% in 15 mins, 100km*", sedangkan situs memakai "15% ke 95% dalam 15 menit" (keputusan 21 Okt 2026). Copy mengikuti situs. **Jangan diubah** tanpa konfirmasi user; cukup tandai.
+3. **Diferensiasi**: Bees Pro vs Victory (keduanya sporty) dan Tank vs EdPower ("tangguh") jangan terdengar sama.
+4. **Paritas ID ↔ EN**: makna sama, EN natural (British/neutral, mengikuti EN yang ada), tidak kaku hasil terjemahan.
+5. **Alt text** mendeskripsikan gambar yang akan Codex buat (sesuaikan bila komposisi akhir berbeda).
+6. Panjang: judul highlight ±2–6 kata, deskripsi 1–2 kalimat (lihat Victory).
+
+### 5.3 Temuan & usulan (diisi Codex)
+| # | Kunci | Masalah | Before | After (usulan) | Status |
+|---|---|---|---|---|---|
+| 1 | `bees-pro.productPage.productOverview.description` ID/EN | Draf panjang dan generik; belum cukup berbeda dari Victory. Foto membuktikan bingkai krom dan jahitan merah. | ID: “Bees Pro dirancang untuk Anda yang ingin tampil tegas di jalanan kota. Garis bodinya tajam, detailnya rapi, dan baterainya siap diisi ulang di SuperCharge saat jadwal sedang padat. Satu motor untuk rutinitas harian maupun rencana yang datang mendadak.” EN: “Bees Pro is made for riders who want to stand out on city streets. Its lines are sharp, its details are clean, and its battery is ready for SuperCharge when your day gets busy. One motorcycle for the daily routine and for plans that come up at short notice.” | ID: “Wedison Bees Pro memadukan garis bodi tajam, panel instrumen berbingkai krom, dan jok berjahitan merah. Pilih SuperCharge atau pengisian di rumah sesuai rutinitas Anda.” EN: “Wedison Bees Pro pairs sharp body lines with a chrome-framed instrument panel and red seat stitching. Choose SuperCharge or home charging to suit your routine.” | Usulan; menunggu persetujuan |
+| 2 | `bees-pro.productPage.productHighlight2.title` ID/EN | “Dibuat teliti” terdengar kaku dan tidak menyebut detail yang ditampilkan. | ID: “Detail yang Dibuat Teliti”; EN: “Details, Carefully Finished” | ID: “Jahitan Merah, Lampu LED”; EN: “Red Stitching, LED Tail Light” | Usulan; menunggu persetujuan |
+| 3 | `tank.productPage.productOverview.description` ID/EN | Narasi fungsi masih generik dan berulang; pembeda visual bisa dinyatakan langsung dalam dua kalimat. | ID: “Tank dirancang untuk Anda yang membawa lebih banyak setiap hari: barang dagangan, perlengkapan kerja, atau bekal perjalanan. Rak belakang, sandaran penumpang, dan rangka pelindung sudah menjadi bagian dari desainnya, sementara SuperCharge membuat jeda pengisian tetap singkat.” EN: “Tank is made for riders who carry more every day: stock for the shop, work equipment or supplies for the road. The rear rack, passenger backrest and protective frame are part of the design, while SuperCharge keeps charging stops short.” | ID: “Wedison Tank hadir dengan rak belakang, sandaran penumpang, serta rangka pelindung depan dan samping. SuperCharge dan charger rumah memberi Anda dua pilihan mengisi daya.” EN: “Wedison Tank has a rear rack, passenger backrest, and protective bars at the front and sides. SuperCharge and a home charger give you two ways to charge.” | Usulan; menunggu persetujuan |
+| 4 | `tank.productPage.productHighlight1.title` ID/EN | Judul dapat menyebut dua objek yang terlihat tanpa mengisyaratkan kapasitas muatan. | ID: “Rak Belakang untuk Muatan Harian”; EN: “A Rear Rack for Everyday Loads” | ID: “Rak Belakang dan Sandaran”; EN: “Rear Rack and Passenger Backrest” | Usulan; menunggu persetujuan |
+| 5 | `tank.productPage.productHighlight1.description` ID/EN | Ukuran boks/tas serta membawa barang sekaligus penumpang belum dibuktikan data kapasitas/konfigurasi resmi. | ID: “Rak yang kokoh di bagian belakang siap menampung boks, keranjang, atau tas besar. Sandaran penumpang tetap terpasang, jadi Anda tidak perlu memilih antara barang dan boncengan.” EN: “A sturdy rear rack takes a box, a basket or a large bag. The passenger backrest stays in place, so you do not have to choose between cargo and a pillion.” | ID: “Rak belakang menyediakan area untuk perlengkapan harian. Sandaran penumpang yang tinggi menjadi bagian dari desainnya.” EN: “A rear rack provides space for everyday essentials, with a tall passenger backrest built into the design.” | Usulan; menunggu persetujuan |
+| 6 | `tank.productPage.productHighlight2.title` ID/EN | “Di sekeliling bodi” / “all around” lebih luas dari bagian depan dan samping yang dibuktikan foto. | ID: “Rangka Pelindung di Sekeliling Bodi”; EN: “A Protective Frame All Around” | ID: “Rangka Depan dan Samping”; EN: “Front and Side Bars” | Usulan; menunggu persetujuan |
+| 7 | `tank.productPage.productHighlight2.description` ID/EN | Keefektifan terhadap benturan atau jalan kasar bukan sesuatu yang dapat diverifikasi dari foto rangka. | ID: “Rangka pelindung di depan dan samping membantu menjaga bodi dari benturan ringan, saat parkir di tempat sempit maupun saat melintasi jalan yang kurang mulus.” EN: “Protective bars at the front and sides help guard the bodywork against minor knocks, whether you are parking in a tight spot or riding over rough roads.” | ID: “Rangka hitam membingkai area lampu depan dan memanjang ke sisi bodi. Detail ini menegaskan karakter utilitas Tank.” EN: “Black bars frame the headlights and extend along the bodywork. They give Tank its distinctive utility character.” | Usulan; menunggu persetujuan |
+| 8 | `tank.productPage.chargingOverview.description` ID/EN | “Mengisi baterai” / “fills the battery” dalam 15 menit dapat dipahami sebagai pengisian penuh. | ID: “Saat jadwal sedang padat, SuperCharge di showroom Wedison mengisi baterai dalam 15 menit. Di luar jam kerja, cukup isi daya di rumah.” EN: “When the day is packed, SuperCharge at a Wedison showroom fills the battery in 15 minutes. Outside working hours, simply charge at home.” | ID: “Saat waktu terbatas, SuperCharge mengisi daya dari 15% ke 95% dalam 15 menit. Anda juga dapat mengisi daya di rumah saat beristirahat.” EN: “When time is short, SuperCharge charges from 15% to 95% in 15 minutes. You can also charge at home while you rest.” | Usulan; menunggu persetujuan |
+| 9 | `bees-pro.productPage.chargingOverview.imageAlt` ID/EN | Foto depan tidak tersedia; komposisi produksi memakai profil kanan yang dapat diverifikasi. | ID: “Bees Pro tampak depan di garasi putih, di antara charger rumah dan stasiun SuperCharge”; EN: “Bees Pro front view in a white garage, between a home charger and a SuperCharge station” | ID: “Wedison Bees Pro hitam tampak samping di garasi putih, di antara charger rumah dan stasiun SuperCharge”; EN: “Black Wedison Bees Pro side view in a white garage, between a home charger and a SuperCharge station” | Usulan; verifikasi gambar final dan persetujuan |
+
+**Hasil review:** tagline resmi kedua model dipertahankan. Panel instrumen Bees Pro, jahitan jok, lampu belakang, rak/sandaran Tank, rangka depan/samping, dan keberadaan port tampak pada foto. Draf tidak mengarang jarak tempuh, kecepatan, daya, kapasitas baterai, dimensi, berat, atau durasi charging rumah; semua nilai `"-"` tetap kosong. Kunci lain telah dibaca untuk nada dan paritas bahasa; tidak ditemukan typo yang memerlukan perubahan langsung. Dukungan charging mengikuti brief, sementara angka 15%→95% tetap mengikuti keputusan situs dan bukan hasil pengujian baru terhadap kedua model. Angka yang terlihat di foto dasbor adalah keadaan layar pada foto sumber, bukan spesifikasi produk.
+
+**Diferensiasi yang disarankan:** Bees Pro menonjolkan bingkai krom, jahitan merah, dan lampu belakang; Tank menonjolkan rak, sandaran, dan rangka. Hindari menjadikan kata “sporty” atau “tangguh” satu-satunya pembeda dari Victory/EdPower. Status penerapan tabel akan diperbarui setelah user meninjau usulan konkret ini.
+
+---
+
+## 6. Tugas: SEO / GEO / AEO
+
+### 6.1 Yang sudah ada (draf Claude)
+- `src/app/lib/seo-strings.ts` → entri `"/products/bees-pro"` dan `"/products/tank"` (title ≤ 60, description 120–155, keywords), **tanpa angka spesifikasi**.
+- Metadata halaman: `getSEOMetadata(..., noIndex: !launched)`. Canonical + hreflang id/en/x-default otomatis.
+- JSON-LD `Product` + `Motorcycle` + `BreadcrumbList` otomatis dari kamus spesifikasi & modul Pricing (`src/lib/seo/product-page.ts`). Nilai `-` otomatis tidak dimasukkan; `AggregateOffer` dari harga Cash. `Product.color` kosong sampai katalog warna diisi.
+- Sitemap & llms.txt otomatis **mengecualikan** model yang belum diluncurkan, lalu menyertakannya saat `launched: true`.
+
+### 6.2 Yang perlu Codex kerjakan
+1. Riset kata kunci yang wajar untuk pasar Indonesia (mis. "motor listrik sporty", "motor listrik angkut barang", "motor listrik untuk usaha", "motor listrik fast charging"). Pilih 1 kata kunci utama + 2–4 pendukung per bahasa. **Jangan keyword stuffing.**
+2. Finalisasi title & description ID/EN di `seo-strings.ts` mengikuti aturan di kepala file itu (title ≤ 60 karakter, description 120–155, klaim angka harus sama dengan kamus; saat ini tidak ada angka spesifikasi, jadi jangan menambah). Pola title model lain: `Wedison <Model> – <Kategori>, <pembeda>`.
+3. Periksa alt text (§5) untuk deskriptif + kata kunci alami.
+4. Pastikan OG image (§1 A/B) sesuai 1200×630 dan tidak ada teks kecil yang tak terbaca.
+
+### 6.3 Aturan GEO/AEO
+- Jawaban faktual, ringkas, mudah dikutip mesin jawaban: satu kalimat definisi per model ("Wedison Tank adalah motor listrik utilitas dengan rak belakang dan dukungan SuperCharge.").
+- Konsisten dengan data di halaman (harga dari modul Pricing, klaim SuperCharge resmi). Tidak ada klaim yang tidak ada di halaman.
+- Gunakan entitas yang jelas: merek "Wedison", nama model lengkap "Wedison Bees Pro" / "Wedison Tank".
+
+### 6.4 Draf untuk saat peluncuran (diisi Codex, BELUM dipasang ke kode)
+Tulis di sini agar Claude/user memasangnya setelah spesifikasi resmi tersedia:
+- Baris llms.txt (EN & ID) untuk kedua model, mengikuti pola di `src/app/llms.txt/route.ts` (baris "[Wedison Victory](...): ...").
+- 2–3 pertanyaan FAQ per model (mis. "Apakah Bees Pro bisa SuperCharge?", "Apa bedanya Bees dan Bees Pro?", "Berapa harga Wedison Tank?").
+- Usulan perubahan deskripsi situs (`src/app/layout.tsx`, `src/lib/seo/site.ts`, `src/app/manifest.ts`) yang saat ini menyebut 4 model.
+
+**Riset dan pilihan kata kunci — 16 Nov 2026**
+
+Riset bersifat kualitatif; tidak tersedia data Keyword Planner/Search Console untuk mengklaim volume, tingkat persaingan, atau tren. Penggunaan frasa “motor listrik sporty” ditemukan pada [artikel resmi ALVA](https://www.alvaauto.com/blog/iims-surabaya/). Pilihan “motor listrik utilitas”, “untuk usaha”, dan padanan EN merupakan keputusan editorial berdasarkan positioning brief dan foto rak/rangka; ini bukan bukti volume pencarian. Istilah pengisian cepat mengikuti [halaman resmi SuperCharge Wedison](https://wedison.co/id/super-charge/). Tidak mengambil angka teknis produk lain untuk model baru.
+
+| Model / bahasa | Utama | Pendukung |
+|---|---|---|
+| Bees Pro ID | motor listrik sporty | wedison bees pro; motor listrik pengisian cepat; harga bees pro; supercharge wedison |
+| Bees Pro EN | sporty electric scooter | wedison bees pro; fast charging electric scooter; bees pro price; wedison supercharge |
+| Tank ID | motor listrik utilitas | wedison tank; motor listrik untuk usaha; motor listrik dengan rak belakang; supercharge wedison |
+| Tank EN | utility electric scooter | wedison tank; electric scooter with rear rack; tank electric scooter price; wedison supercharge |
+
+Metadata memakai nama model lengkap, pembeda visual, dan ajakan melihat harga/test ride. Ajakan melihat spesifikasi dihapus karena spesifikasi teknis masih kosong. Keyword tidak harus diulang semuanya dalam title/description. Tidak menambahkan angka kecepatan, jarak, daya, kapasitas, atau janji kapasitas angkut.
+
+**Baris llms.txt saat peluncuran** — pasang hanya setelah model diluncurkan, memakai helper URL locale yang sudah ada:
+
+```text
+- [Wedison Bees Pro](https://wedison.co/en/products/bees-pro/): Wedison Bees Pro is a sporty electric scooter with sharp body lines, a chrome-framed instrument panel, red seat stitching and SuperCharge support.
+- [Wedison Tank](https://wedison.co/en/products/tank/): Wedison Tank is a utility electric scooter with a rear rack, passenger backrest, front and side protective bars, and SuperCharge support.
+- [Wedison Bees Pro](https://wedison.co/id/products/bees-pro/): Wedison Bees Pro adalah motor listrik sporty dengan garis bodi tajam, panel instrumen berbingkai krom, jahitan jok merah, dan dukungan SuperCharge.
+- [Wedison Tank](https://wedison.co/id/products/tank/): Wedison Tank adalah motor listrik utilitas dengan rak belakang, sandaran penumpang, rangka pelindung depan dan samping, serta dukungan SuperCharge.
+```
+
+Definisi di atas perlu selaras dengan penerapan usulan copy §5.3. Saat dipasang, isi teknis hanya ditambahkan dari spesifikasi resmi. Pertahankan helper URL agar origin mengikuti environment; URL produksi di draf ini hanya memperjelas tujuan link.
+
+**FAQ Bees Pro (draf ID ↔ EN)**
+
+1. **Apa itu Wedison Bees Pro? / What is Wedison Bees Pro?**
+   - ID: Wedison Bees Pro adalah motor listrik sporty dengan garis bodi tajam, panel instrumen berbingkai krom, jahitan jok merah, dan dukungan SuperCharge.
+   - EN: Wedison Bees Pro is a sporty electric scooter with sharp body lines, a chrome-framed instrument panel, red seat stitching and SuperCharge support.
+2. **Apakah Bees Pro mendukung SuperCharge? / Does Bees Pro support SuperCharge?**
+   - ID: Ya. Bees Pro mendukung SuperCharge dengan klaim pengisian dari 15% ke 95% dalam 15 menit. Pengisian di rumah juga didukung.
+   - EN: Yes. Bees Pro supports SuperCharge, with a stated charging time of 15 minutes from 15% to 95%. Home charging is also supported.
+3. **Berapa harga Wedison Bees Pro? / How much does Wedison Bees Pro cost?**
+   - ID: Draf harga Cash Jabodetabek mencantumkan OTR Rp36.900.000 dengan potongan Rp4.900.000, sehingga harga net Rp32.000.000.
+   - EN: The draft Jabodetabek cash price lists Rp36,900,000 OTR with a Rp4,900,000 discount, giving a net price of Rp32,000,000.
+
+**FAQ Tank (draf ID ↔ EN)**
+
+1. **Apa itu Wedison Tank? / What is Wedison Tank?**
+   - ID: Wedison Tank adalah motor listrik utilitas dengan rak belakang, sandaran penumpang, rangka pelindung depan dan samping, serta dukungan SuperCharge.
+   - EN: Wedison Tank is a utility electric scooter with a rear rack, passenger backrest, front and side protective bars, and SuperCharge support.
+2. **Apakah Tank mendukung SuperCharge? / Does Tank support SuperCharge?**
+   - ID: Ya. Tank mendukung SuperCharge dengan klaim pengisian dari 15% ke 95% dalam 15 menit. Anda juga dapat mengisi daya di rumah.
+   - EN: Yes. Tank supports SuperCharge, with a stated charging time of 15 minutes from 15% to 95%. You can also charge at home.
+3. **Berapa harga Wedison Tank? / How much does Wedison Tank cost?**
+   - ID: Draf harga Cash Jabodetabek mencantumkan OTR Rp45.900.000 dengan potongan Rp6.400.000, sehingga harga net Rp39.500.000.
+   - EN: The draft Jabodetabek cash price lists Rp45,900,000 OTR with a Rp6,400,000 discount, giving a net price of Rp39,500,000.
+
+**Pemasangan FAQ harga:** harga di atas berasal dari brief; saat peluncuran, render nilainya dari modul Pricing sesuai wilayah dan skema, tanpa menyalin nominal statis ke kamus/FAQ. Tinjau ulang promo dan syarat. FAQ harus terlihat di halaman bila kelak dipakai sebagai structured data; sesi ini hanya menyiapkan draf.
+
+**Usulan deskripsi situs saat peluncuran** (`src/app/layout.tsx`, `src/lib/seo/site.ts`, `src/app/manifest.ts`, serta metadata beranda/produk/perbandingan yang masih menyebut empat model):
+- ID: “Motor listrik Wedison: Bees, Bees Pro, Athena, Victory, Tank, dan EdPower. Pilih model Anda dan kenali jaringan pengisian cepat SuperCharge.”
+- EN: “Wedison electric motorcycles: Bees, Bees Pro, Athena, Victory, Tank and EdPower. Explore the range and discover the SuperCharge fast-charging network.”
+- Daftar kompatibilitas SuperCharge menjadi **Bees Pro, Athena, Victory, Tank, EdPower** setelah peluncuran; Bees tetap tidak mendukungnya. Perbarui semua daftar statis llms.txt bersamaan, sebagaimana catatan §7.2.
+
+---
+
+## 7. Catatan, penyimpangan, dan pertanyaan untuk user (diisi Codex)
+
+### 7.1 Rencana kerja Codex — 16 Nov 2026
+
+Status saat rencana ini ditulis: **perencanaan**. Pelaksanaan pada sesi lanjutan dicatat di §7.3; checklist §1 mengikuti hasil yang sudah diverifikasi.
+
+**Hasil pemeriksaan awal**
+- Branch aktif sesuai brief: `feature/new-products-beespro-tank`. Kedua route sudah memakai komponen produk bersama dan metadata `noIndex: !launched`; kedua model masih `launched: false`.
+- Semua **38 file keluaran belum ada**: 19 Bees Pro + 19 Tank. Sumber tersedia: 6 foto Bees Pro dan 12 PNG Tank. Base Victory/Bees yang diperiksa tersedia; `sharp` dapat membaca aset.
+- Koreksi §3.2: foto profil utuh Bees Pro (`WhatsApp Image 2026-10-26 at 17.31.10.jpeg`) berukuran **1600×1200**, sedangkan lima foto detail/belakang berukuran 5472×3648. Kualitas foto profil perlu dinilai pada hasil akhir, terutama kartu beranda 3840×2160.
+- Semua PNG Tank memiliki kanal alpha. Periksa isi alpha dan tepi objek sebelum dipakai; transparansi sumber dapat dipertahankan untuk cutout.
+- Worktree sudah berisi perubahan Claude/user, termasuk kamus dan SEO. Saat implementasi, batasi perubahan ke file/kunci yang diizinkan §0; staging commit hanya memuat pekerjaan sesi ini yang dapat dipisahkan dari perubahan tersebut.
+
+**Urutan pelaksanaan**
+
+| Tahap | Pekerjaan | Hasil / syarat selesai |
+|---|---|---|
+| 1. Audit visual lengkap | Buka seluruh sumber dan pasangan referensi desktop/mobile; petakan foto, sudut, detail, dan area aman crop untuk setiap slot §1. Bandingkan copy Bees Pro/Tank dengan Victory, Bees, dan EdPower. | Pemetaan 38 file, batas akurasi visual, dan temuan copy awal tercatat. |
+| 2. Uji pendekatan visual | Mulai dari Tank, lalu Bees Pro: cutout + hero desktop/mobile per model (**6 file pertama**). Gunakan `imagegen` bawaan dengan referensi yang sudah dibuka, pertahankan bentuk/warna/decal, dan periksa hasil berdampingan dengan sumber. | Pendekatan lolos pemeriksaan bentuk motor, logo, komposisi, transparansi cutout, dan ruang teks sebelum diterapkan ke aset lain. |
+| 3. Produksi gambar lengkap | Selesaikan overview dan charging memakai base Victory, kemudian close-up sesuai foto detail. Buat komposisi mobile tersendiri; lanjutkan kartu beranda dan OG dari hero final. | **19 file per model**, nama dan dimensi mengikuti §1/§3. Centang item hanya setelah file terkait lolos pemeriksaan. |
+| 4. Review copy ID/EN | Catat temuan dan usulan *before → after* di §5.3: akurasi, diferensiasi, nada, panjang, kesetaraan bahasa, serta alt text sesuai gambar final. | Review kedua model lengkap. Perubahan substantif menunggu persetujuan user sesuai §5; typo/tata bahasa dapat diperbaiki langsung. |
+| 5. SEO / GEO / AEO | Riset istilah pencarian Indonesia dari sumber web, simpan sumber dan alasan pemilihan; pilih 1 keyword utama + 2–4 pendukung per model/bahasa tanpa mengklaim volume pencarian yang tidak tersedia. Finalisasi hanya dua entri SEO baru; susun definisi model, baris llms.txt ID/EN, 2–3 FAQ per model, dan usulan deskripsi situs di §6.4. | Title ≤60 karakter, description 120–155, klaim terverifikasi, OG/alt sesuai aset. llms.txt/FAQ tetap berupa draf dokumentasi. |
+| 6. Ekspor dan QA akhir | Gunakan `sharp` untuk dimensi tepat, WebP/JPEG, sRGB, penghapusan EXIF, dan kompresi. Jalankan pemeriksaan file lalu buka halaman nyata ID/EN dan periksa crop/teks pada lebar 360, 768, 1440 px. | Semua 38 file lolos nama/dimensi/format/batas ukuran §1 C; cutout benar-benar transparan. Tidak ada bentuk, logo, watermark, teks, atau angka rekaan. |
+| 7. Serah terima | Perbarui checklist dan catatan, bersihkan hanya file sementara sesi ini, tinjau diff, lalu commit terpisah per tugas yang sudah selesai. | Catatan hasil dan keterbatasan jelas; perubahan di luar lingkup hanya berupa usulan di §7. |
+
+**Keputusan produksi dan penanganan risiko**
+- **Bees Pro:** gunakan profil kanan/belakang yang dapat dibuktikan foto untuk sudut yang tidak tersedia. Hero dan adegan charging boleh menyimpang dari sudut prompt §4 agar bentuk tetap akurat; setiap penyimpangan dicatat dan alt text diusulkan mengikuti hasilnya. Jangan menambahkan detail yang tidak terlihat pada referensi. Untuk arah kiri pada cutout, evaluasi opsi mirror §4; tulisan dan komponen sisi yang asimetris harus tetap dapat dibuktikan, atau gunakan arah sumber dan catat penyimpangan.
+- **Resolusi Bees Pro:** uji hasil pada ukuran tampil sebelum memperbanyak gambar. Pembesaran tidak boleh menjadi alasan menggambar ulang detail motor. Jika hasil tidak memadai, catat slot yang membutuhkan foto resolusi lebih tinggi sambil melanjutkan slot yang sumbernya cukup.
+- **Mobile dan crop:** hero harus menyisakan area teks di bawah; overview harus aman pada rasio tampil 16:8/16:10, dan detail carousel tetap terbaca pada crop horizontal. Kartu beranda harus aman pada 16:10 dan 4:5 dari satu file.
+- **Copy yang perlu ditelaah:** kemampuan membawa barang sekaligus penumpang dan manfaat perlindungan benturan pada Tank tidak dapat disimpulkan hanya dari keberadaan rak/rangka. Kalimat charging yang dapat terkesan menjanjikan baterai penuh dalam 15 menit juga perlu usulan penajaman. Ini temuan awal; review dan usulan lengkap akan ditulis di §5.3.
+- **Angka charging:** perbedaan daftar harga 10%→80% dan copy situs 15%→95% tetap dicatat; rencana ini mengikuti keputusan situs dalam brief. Spesifikasi `"-"` tetap menunggu data resmi.
+
+**Validasi yang direncanakan**
+- Lengkapi pemeriksaan §3.3 saat eksekusi dengan pengecekan format, batas byte, profil warna/EXIF, dan transparansi cutout; skrip §3.3 saat ini baru melaporkan keberadaan, dimensi, dan ukuran.
+- Periksa keempat URL produk ID/EN: gambar 200, title/description, canonical/hreflang, OG, JSON-LD tanpa spesifikasi rekaan, serta `noindex`. Pastikan kedua model tetap tidak masuk sitemap dan konten publik llms.txt sebelum peluncuran.
+- `scripts/seo-check.mjs` saat ini belum mencakup kedua route baru dan mengasumsikan halaman production dapat diindeks. Gunakan pemeriksaan khusus route baru tanpa mengubah skrip di luar lingkup; jangan menganggap hasil skrip umum sudah membuktikan kedua route lolos.
+- Jalankan build setelah perubahan kode SEO/kamus untuk memeriksa integrasi; pisahkan kegagalan yang berasal dari pekerjaan sesi ini dan temuan pada perubahan lain di worktree. Pemeriksaan visual dan inventaris aset tetap diperlukan walaupun build berhasil.
+
+### 7.2 Usulan di luar lingkup untuk Claude / peluncuran
+
+- **`src/app/llms.txt/route.ts`:** ringkasan harga/tarif memakai `LIVE_PRODUCT_IDS`, tetapi deskripsi lineup, daftar kompatibilitas SuperCharge, dan paragraf model masih statis. Karena itu, `launched: true` saja belum menambahkan deskripsi Bees Pro/Tank sebagaimana tersirat di §6.1. Saat peluncuran, pasang draf §6.4 dan perbarui daftar statis tersebut, atau turunkan semuanya dari katalog. Codex tidak mengubah route ini dalam lingkup brief.
+- **Tagline navbar dan label beranda:** kunci `nav.model.*.tagline` serta `src/app/_home/landing.tsx` ikut dibaca untuk konsistensi, tetapi berada di luar izin perubahan kunci `bees-pro.*`/`tank.*`. Jika perlu revisi, tulis usulannya untuk Claude.
+- **Optimasi ketajaman hero portrait:** pada QA DPR 1, detail hero terlihat lebih lunak ketika file landscape menutup viewport tablet yang tinggi. Dugaan penyebabnya adalah `sizes="100vw"` pada `ArtDirectedImage`, sedangkan `object-cover` memperbesar gambar berdasarkan tinggi viewport. Usulan untuk Claude: periksa resolusi `currentSrc` terhadap ukuran gambar setelah cover dan sesuaikan `sizes` khusus hero; komponen ini berada di luar lingkup Codex. Peran `sizes` dalam pemilihan sumber dijelaskan di [dokumentasi Next.js 15](https://nextjs.org/docs/15/app/api-reference/components/image#sizes). Ini usulan optimasi, bukan perubahan pada file master aset.
+
+### 7.3 Pelaksanaan Codex — 16 Nov 2026
+
+**Keluaran:** 38 gambar final di path §1, dua entri metadata SEO ID/EN di `seo-strings.ts`, review dan sembilan usulan copy di §5.3, serta riset kata kunci dan draf peluncuran di §6.4. Kamus belum ditimpa; penerapan usulan menunggu jawaban user atas permintaan persetujuan sesuai §5.3. Nilai spesifikasi `"-"` dan status peluncuran tetap mengikuti pekerjaan Claude.
+
+**Metode dan sumber gambar final**
+
+| Bagian | Bees Pro | Tank |
+|---|---|---|
+| Hero desktop/mobile | Foto profil WhatsApp, cutout dari foto yang sama; ruang cyan Bees sebagai base. | `1.png`/`11.png`; lorong gelap Victory sebagai base. |
+| Product overview | Profil kanan yang tersedia, studio beton Victory. | Profil menghadap kiri dari `7.png`, studio beton Victory. |
+| Product card 1 | Crop/resize foto dasbor `IMG_5279.png`, mempertahankan angka dan teks sumber. | `5.png`/`7.png`, detail rak dan sandaran dalam studio beton. |
+| Product card 2 | `IMG_5368.JPG`, detail jahitan merah/grab rail/lampu belakang. | `1.png`, detail rangka dan lampu depan. |
+| Product card 3 | Crop/resize foto port `IMG_5258.JPG`, mempertahankan susunan kontak sumber. | `4.png`, komposisi ulang detail port dengan susunan kontak mengikuti foto. |
+| Charging overview | Profil kanan; base ruang putih Victory. | Tampak depan `11.png`; base ruang putih Victory. |
+| Charging card 1/2 | Profil kanan; pasangan base charging Victory desktop/mobile. | Profil kiri `7.png`; pasangan base charging Victory desktop/mobile. |
+| Cutout | Ekstraksi latar dari foto profil; menghadap kanan agar tulisan dan sisi motor tetap sesuai sumber. | Alpha dari `1.png`, trim dan resize tanpa menggambar ulang motor. |
+| Lifestyle | Pengendara berhelm berdiri di samping profil kanan, lingkungan CBD golden hour mengikuti kartu Victory. | Pengendara berhelm berdiri di samping Tank, boks pada rak dan pile SuperCharge; acuan kartu EdPower. |
+| OG | Crop hero final ke 1200×630. | Crop hero final ke 1200×630. |
+
+Editing/generasi menggunakan **imagegen bawaan** dengan gambar referensi, bukan CLI/API. `sharp` dipakai untuk crop foto detail asli, trim/penataan kanvas cutout, dimensi akhir, sRGB, WebP/JPEG, kompresi, dan penghapusan EXIF. File master terpilih dari imagegen berada di folder keluaran bawaan Codex; file yang dipanggil aplikasi semuanya disalin/diekspor ke `public/`.
+
+**Prompt set final:** gunakan prompt per-section §4 dengan blok pengunci desain yang sama, lalu terapkan penyesuaian produksi berikut:
+
+```text
+Keep the motorcycle exactly as in the reference photos: same body shape, panels,
+lights, mirrors, wheels, decals, colour and proportions. Do not invent new parts.
+```
+
+- Untuk Bees Pro selalu pertahankan **photographed full side profile, front wheel facing right** pada gambar bodi utuh; jangan menyimpulkan tampak depan/3/4 atau menambahkan spion yang tidak tampak pada foto profil.
+- Hero Bees Pro desktop: motor seluruhnya di pusat ±35% lebar frame agar aman pada tablet portrait. Mobile disusun ulang dengan motor lebih kecil di tengah dan lantai gelap di bawah; tujuan framing adalah ruang headline/tombol dan seluruh roda tetap terlihat.
+- Hero Tank desktop: kendaraan diperkecil dalam lorong, posisi tengah-atas, tinggi sekitar 46% frame, bagian bawah tenang untuk teks. Mobile mengikuti pose referensi 3/4 depan.
+- Untuk Tank overview dan charging samping gunakan **front wheel facing left**, mengikuti `7.png`; jangan mencerminkan tulisan atau mengarang sisi sebaliknya.
+- Untuk overview mobile, **semua objek penting harus berada di pita tengah horizontal**, karena file 4:5 tampil sebagai panel 16:10. Charging overview dikomposisi ulang untuk menyisakan lantai di bawah ban/stand.
+- Detail dasbor dan port Bees Pro memakai piksel foto sumber, bukan angka/tulisan hasil generasi. Pada port Tank, prompt mengunci susunan kontak yang terlihat pada foto, tanpa menebak standar konektor atau pinout. Penyebutan “five-pin” di prompt awal §4 tidak dipakai sebagai fakta teknis.
+- Kartu beranda: pengendara berhelm berdiri di samping motor dalam sudut yang tersedia. Motor dipusatkan dan diperkecil agar tetap utuh pada crop 16:10 maupun 4:5; area kiri bawah tenang. Detail tambahan/label model yang tidak sesuai sumber dibuang dari hasil terpilih.
+
+**Penyimpangan dan batas hasil**
+
+- Bees Pro memakai profil kanan pada hero, charging overview/card 1, dan cutout; berbeda dari sudut depan/3/4 kiri pada prompt awal. Ini mengikuti opsi menjaga akurasi §3.2. Revisi alt charging overview sudah menjadi usulan nomor 9 di §5.3.
+- Tank overview dan charging rumah menghadap kiri mengikuti sumber. Cutout Tank dibatasi tinggi kotak aman agar seluruh motor/rak/stand utuh. Lebar cutout Bees Pro sekitar 76% kanvas untuk mempertahankan q85 dalam batas 120 KB; lebih kecil dari target awal ±85%.
+- Mobile dasbor dan port Bees Pro menggunakan crop foto resolusi tinggi untuk menjaga angka dan konektor asli. Adegan motor utuh serta close-up lain dikomposisi ulang dengan referensi.
+- Kartu beranda diekspor pada 3840×2160 dari render terpilih sekitar 1672×941; ukuran file memenuhi kontrak web, tetapi ini bukan master fotografi 4K native. Foto profil asli Bees Pro sendiri hanya 1600×1200.
+- Referensi Tank memiliki beberapa tepi alpha yang kasar dan foto yang sudah dicerminkan. Cutout final memakai alpha sumber `1.png`; varian generatif yang mengubah branding/detail tidak dipakai.
+
+**Bukti validasi**
+
+- Pemeriksaan kontrak aset: **38/38 lulus** untuk keberadaan, nama, dimensi, format, sRGB, EXIF kosong, batas byte, dan alpha nyata pada kedua cutout. Desktop terbesar sekitar **276 KB**, mobile **114 KB**; kartu beranda **668 KB / 625 KB**. Total seluruh aset sekitar **4 MB**.
+- Build produksi: **`npm run build` lulus**, termasuk pemeriksaan lint/type Next. Terdapat dua warning pada `_product/structure.tsx` (`MapPin` tidak dipakai dan dependency `useEffect`), di luar perubahan Codex.
+- API lokal `127.0.0.1:4000` tidak berjalan saat build/QA; aplikasi memakai fallback CMS/Pricing. Data DB/admin/production tidak diverifikasi dalam sesi ini.
+- Browser Chrome/Playwright: **12 kombinasi** dua model × ID/EN × lebar 360/768/1440 px, masing-masing memuat delapan gambar produk, status 200, satu H1, tanpa overflow horizontal, canonical/hreflang, `noindex`, dan JSON-LD produk tersedia. Pemeriksaan gambar/crop menggunakan screenshot; banner cookie ditutup melalui tombol tolak. Request pihak ketiga diblokir selama QA.
+- Pemeriksaan HTML Googlebot pada keempat URL: title **50–55** karakter, description **144–152**, canonical/hreflang/robots berada di head, OG **200**. Kedua model tidak muncul pada sitemap maupun llms.txt sebelum peluncuran.
+- Kamus ID/EN masih identik dengan snapshot awal sesi Codex. Di file SEO, bagian di luar blok kedua model baru dan komentar bloknya tetap identik dengan snapshot awal.
+- File sementara QA dan 13 varian gambar yang tidak dipakai sudah dibersihkan. Master terpilih tetap berada di direktori hasil imagegen; hanya 38 aset final yang masuk commit aset.
+- Commit lokal hasil kerja: bees-pro `8b796cd`, tank `16802d3`, seo `f2847a9`. Dokumentasi/review dicatat dalam commit tersendiri.
+
+---
+
+## 8. Checklist peluncuran (untuk user + Claude, bukan Codex)
+- [ ] Spesifikasi resmi Bees Pro & Tank diterima → isi kunci `bees-pro.specs.*`, `tank.specs.*`, dan `*.productPage.techSpecs1/3` di kamus ID/EN
+- [ ] Copy & SEO final setelah review Codex disetujui user
+- [ ] Semua gambar §1 lolos QA
+- [ ] **Benefit & S&K harga** di `/admin/pricing` → tab *Benefits & terms* (Jabodetabek & Bandung · Cash) disesuaikan: saat ini menyebut "Voucher charging Rp3 jt untuk Athena, Victory, dan EdPower" dan garansi 3 tahun/100.000 km. Pastikan berlaku/tidak untuk Bees Pro & Tank.
+- [ ] Tarif SuperCharge Bees Pro & Tank diisi di `/admin/pricing` → *SuperCharge & referral* (default kosong = tidak tampil)
+- [ ] Harga di DB production diisi lewat `/admin/pricing` (Jabodetabek & Bandung · Cash): Bees Pro 36.900.000 − 4.900.000 = 32.000.000; Tank 45.900.000 − 6.400.000 = 39.500.000. Seed hanya berjalan sekali di server, jadi baris baru **tidak** otomatis masuk ke DB yang sudah ada.
+- [ ] Opsional: nama warna resmi + cutout per warna (`public/paints/<id>-<warna>-glossy.webp`) → tambah di `src/lib/product-paints.ts` agar color picker muncul
+- [ ] Opsional: brosur `public/brochure/brochure-<id>.pdf` & buku panduan → set `brochure`/`manual: true` di katalog
+- [ ] Opsional: model di Opening Teasers (`MODEL_KEYS` di `src/lib/teasers/teaser.ts` + server schema). Sengaja belum ditambahkan karena mengubah validasi konten teaser yang sudah ada.
+- [ ] Ubah `launched: true` di `src/lib/products/catalog.ts` → navbar, footer, beranda, `/products`, Bandingkan, sitemap, llms.txt, dan teks "Enam model" ikut otomatis
+- [ ] Deskripsi situs (layout/manifest/site.ts/seo-strings beranda, `/products`, `/compare`) diperbarui dari "Athena, Bees, Victory, EdPower"
