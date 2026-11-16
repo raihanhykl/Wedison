@@ -275,6 +275,45 @@ export const seoContent: Record<string, PageSEO> = {
     },
   },
 
+  // ── Model baru (pra-peluncuran, noindex sampai `launched` di lib/products/catalog.ts) ──
+  // SEO ID/EN tanpa angka spesifikasi; data teknis resmi masih ditunggu.
+  // Riset, review copy, dan draf peluncuran: docs/new-products/CODEX-BRIEF.md.
+  "/products/bees-pro": {
+    image: "/og/bees-pro.jpg",
+    priority: 0.9,
+    changeFrequency: "monthly",
+    id: {
+      title: "Wedison Bees Pro – Motor Listrik Sporty, SuperCharge",
+      description:
+        "Wedison Bees Pro, motor listrik sporty dengan garis bodi tajam dan dukungan SuperCharge. Kenali desainnya, lihat harga, dan jadwalkan test ride.",
+      keywords: ["motor listrik sporty", "wedison bees pro", "motor listrik pengisian cepat", "harga bees pro", "supercharge wedison"],
+    },
+    en: {
+      title: "Wedison Bees Pro – Sporty Electric Scooter, SuperCharge",
+      description:
+        "Meet Wedison Bees Pro, a sporty electric scooter with sharp body lines and SuperCharge support. Explore the design, check prices and book a test ride.",
+      keywords: ["sporty electric scooter", "wedison bees pro", "fast charging electric scooter", "bees pro price", "wedison supercharge"],
+    },
+  },
+
+  "/products/tank": {
+    image: "/og/tank.jpg",
+    priority: 0.9,
+    changeFrequency: "monthly",
+    id: {
+      title: "Wedison Tank – Motor Listrik Utilitas, SuperCharge",
+      description:
+        "Wedison Tank, motor listrik utilitas dengan rak belakang, sandaran penumpang, dan SuperCharge. Kenali desainnya, lihat harga, dan jadwalkan test ride.",
+      keywords: ["motor listrik utilitas", "wedison tank", "motor listrik untuk usaha", "motor listrik dengan rak belakang", "supercharge wedison"],
+    },
+    en: {
+      title: "Wedison Tank – Utility Electric Scooter, SuperCharge",
+      description:
+        "Meet Wedison Tank, a utility electric scooter with a rear rack, passenger backrest and SuperCharge. Explore the design, see prices and book a test ride.",
+      keywords: ["utility electric scooter", "wedison tank", "electric scooter with rear rack", "tank electric scooter price", "wedison supercharge"],
+    },
+  },
+
   "/products/victory": {
     image: "/og/victory.jpg",
     priority: 0.9,
