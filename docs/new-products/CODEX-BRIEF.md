@@ -455,7 +455,7 @@ lights, mirrors, wheels, decals, colour and proportions. Do not invent new parts
 - Tema: jalur alam berbatu kering, perbukitan dan rerumputan tawny, cahaya sore dramatis sedikit warm, debu tipis yang menangkap backlight; karakter fotografi kamera profesional full-frame dengan lensa 50mm dan depth of field natural. Tema lokasi tidak ditambahkan sebagai klaim spesifikasi atau ketahanan resmi.
 - Hero: rider dewasa dengan helm/goggles hitam, jaket cokelat tanah, sarung tangan dan boots, kedua roda menyentuh tanah, stand terlipat. Komposisi hero disusun ulang dari konsep v3 agar motor dan helm masuk crop desktop/tablet/mobile; posisi mobile dinaikkan agar roda tidak tertutup judul. OG diturunkan dari hero responsif final.
 - **Tiga product highlight memperlihatkan seluruh motor utuh**, termasuk kedua roda, bagian depan/belakang, rak dan sandaran. Tidak ada bodi yang hilang, dissolve, transparan atau diganti latar. Fokus rak, cage depan, dan port diarahkan melalui sudut dan cahaya, bukan makro yang menghilangkan motor. Port menjadi detail kecil dalam adegan motor utuh sesuai arahan user.
-- Charging memakai area istirahat/teras terbuka dengan pad batu/beton, dinding rendah dan sumber listrik yang terlihat, berlatar bukit berbatu. Desain charger mengikuti referensi perangkat Victory; latar garasi putih tidak ikut dipakai. Tidak menambahkan angka pada layar atau klaim performa.
+- Charging kini memakai SPKLU mini di bay beraspal/paving tepi jalan raya dengan marka, guardrail, fasilitas meter/panel listrik dan conduit, berlatar bukit berbatu. Bentuk unit SuperCharge mengikuti lampiran asli user `SUPERCHARGE FRONT.png`. Koreksi posisi port serta sumber hardware terbaru dijelaskan di §7.6; tidak menambahkan angka pada layar atau klaim performa.
 - Identitas motor dikunci lewat foto asli `asset/tank/1.png`, `7.png`, detail rak `5.png`, dan port `4.png`; tidak memakai `12.png` yang tulisannya tercermin. Ban, velg, bodi, cage dan lampu tidak mengambil desain dirt bike dari foto mood user. Foto port menjadi acuan bentuk, tanpa menebak standar/pinout konektor.
 - **Alt text:** hanya delapan kunci `tank.productPage.*.imageAlt` per bahasa diperbarui untuk mendeskripsikan gambar baru. Sembilan usulan copy §5.3 tetap sebagai usulan; semua nilai kamus lainnya, SEO dan katalog dibandingkan dengan snapshot sebelum pekerjaan ini dan tidak berubah. `launched: false` dipertahankan.
 - Kandidat v1/v2 adalah riwayat iterasi; preview sementara v2/v3 di `public/tank/` dibersihkan setelah file final dipasang. Master v3 terpilih tetap tersimpan di direktori hasil bawaan imagegen (lihat prompt dan inventory di bawah).
@@ -495,6 +495,8 @@ EXACT PRODUCT LOCK: Keep the motorcycle exactly as in the reference photos: same
 
 
 ### 7.5 Handoff set outdoor Tank yang disetujui
+
+**Riwayat set awal, commit `10be79d`.** Delapan file port/charging pada inventory di bagian ini telah diganti mengikuti feedback user; inventory dan prompt yang berlaku untuk delapan file tersebut ada di §7.6. Aset hero, overview produk, highlight1/2, navbar, beranda dan OG tetap memakai versi yang disetujui sebelumnya.
 
 Validasi 17 Nov 2026: `npm run build` berhasil (dua warning lint yang sudah ada di shared product structure: import `MapPin` dan dependency `useEffect`). Seluruh 38 aset dua model lolos kontrak dimensi/ukuran, sRGB, alpha sesuai jenis, dan tanpa EXIF. Playwright pada build produksi: enam kombinasi bahasa/viewport + dua cek ulang mobile final; HTTP200, delapan gambar halaman termuat, satu H1, tanpa overflow horizontal, canonical tetap sesuai locale, dan `noindex, nofollow`. Tiga highlight serta overview/charging diperiksa dari screenshot halaman nyata; crop portrait kartu beranda juga memuat helm, kedua roda dan rak. Tidak ada perubahan pada shared UI, spesifikasi, flag peluncuran atau sembilan usulan copy.
 
@@ -555,6 +557,67 @@ Framing final:
 - Tujuh varian mobile fitur/charging: portrait **4:5, 768×960**, perluas lingkungan atas/bawah dan tempatkan motor/charger di pita tengah (target y31–68%) karena overview di UI mencrop vertikal ke16:10.
 - Kartu beranda: reframe v3 ke16:9 dengan subjek utuh di x32–68% sehingga crop portrait4:5 tetap memuat helm, kedua roda dan rak.
 - Semua edit: “Keep the motorcycle exactly as in the reference photos: same body shape, panels, lights, mirrors, wheels, decals, colour and proportions. Do not invent new parts.” Tidak ada UI, watermark, spesifikasi atau teks promosi di bitmap.
+
+</details>
+
+
+### 7.6 Koreksi port, bentuk stasiun, dan lokasi charging — 17 Nov 2026
+
+- **Feedback user diterapkan pada delapan file:** product highlight3 desktop/mobile dan seluruh tiga adegan charging desktop/mobile. Hero serta gambar lain yang telah disetujui dipertahankan.
+- **Posisi port:** acuan Athena ditinjau melalui `public/athena/athena-product-card2.webp` dan `athena-charging-card1.webp`. Port berada pada panel dashboard bagian dalam di bawah setang, menghadap pengendara. Sisi kiri mengikuti arahan eksplisit user. Gambar Tank sebelumnya keliru menampilkan port pada fairing luar di dekat tulisan TANK/lampu. Foto baru memakai sudut belakang-kiri agar port dashboard kiri terlihat dalam konteks motor utuh; konektor charging juga masuk ke lokasi tersebut. Bentuk soket mengikuti foto detail Tank `asset/tank/4.png`, tanpa menebak standar/pinout.
+- **Stasiun asli:** sumber utama adalah lampiran user `/Users/raihanhaykal/Downloads/SUPERCHARGE FRONT.png`. Ciri yang dikunci: boks putih rounded yang terpisah dari tiang putih ramping, logo gunung hijau dan WEDISON navy, panel depan hitam dengan dua bar status horizontal dan layar kecil, handle vertikal di kanan, dua kabel dengan handle konektor putih, serta baseplate ber-baut dengan penguat. Referensi ini menggantikan interpretasi perangkat dari gambar Victory.
+- **Lokasi charging:** tiga adegan kini di SPKLU mini/rest stop tepi jalan aspal, dengan marka/kerb/guardrail dan bukit berbatu yang sama. Bangunan fasilitas menampilkan meter, panel listrik dan conduit. Stopkontak charger portabel terpasang pada kolom/dinding bangunan fasilitas. Tidak ada stopkontak pada batu alam. Overview memperlihatkan SuperCharge tersambung dan charger rumah sebagai alternatif dengan kabel tergulung; kedua charger tidak dipasang bersamaan ke motor.
+- **Keutuhan motor:** kedua roda, bagian depan/belakang, rak, sandaran dan stand tetap solid dan masuk frame. Highlight3 tidak memakai makro atau bodi yang dihilangkan. Depth of field desktop disesuaikan secara optik lewat imagegen; detail motor tetap tajam sementara latar/foreground lebih lembut.
+- **Integrasi:** nama dan dimensi tetap sesuai kontrak §3; hanya empat kunci alt Tank per locale diperbarui untuk posisi dashboard kiri dan lokasi tepi jalan. Sembilan usulan copy §5.3 tetap disimpan sebagai usulan. Shared UI, spesifikasi, SEO dan flag peluncuran tidak diubah.
+- **Status:** selesai dipasang dan lolos QA. Build produksi berhasil, termasuk typecheck/lint (dua warning shared structure yang sudah ada). Browser produksi ID/EN diperiksa pada lebar 360, 768 dan 1440 px; delapan gambar termuat, HTTP200, satu H1, tanpa overflow horizontal, canonical sesuai locale dan tetap `noindex, nofollow`. Framing charging card2 diperiksa ulang di desktop/tablet setelah koreksi crop. Semua delapan file lolos dimensi, anggaran byte, sRGB, opaque dan tanpa EXIF; 30 aset lainnya identik byte dengan snapshot sebelum feedback ini.
+
+Catatan shared UI yang tetap menjadi usulan §7.2: pada QA DPR1, carousel tablet mengambil sumber optimizer640w sementara gambar ultrawide dicrop ke kartu sekitar592×404; resolusi berdasarkan lebar saja membuat detail agak lembut saat cover dihitung dari tinggi. Sumber final tetap1920px sesuai kontrak. Perbaikan `sizes` pada komponen bersama belum diterapkan dalam tugas aset ini.
+
+Dibuat dengan **imagegen bawaan**, kemudian resize/encoding menggunakan `sharp` (desktop q80–85, mobile q80). Resampling Mitchell digunakan untuk highlight3 mobile dan charging card2 mobile agar memenuhi anggaran. Master PNG terpilih tetap tersimpan di direktori hasil bawaan imagegen:
+
+| File final | Dimensi | KiB | q | Master PNG |
+|---|---:|---:|---:|---|
+| `public/tank/tank-charging-card1-mobile.webp` | 768×960 | 140.5 | 80 | `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/exec-c4f57ab2-6325-49ef-8495-e2dc15d5ecd8.png` |
+| `public/tank/tank-charging-card1.webp` | 1920×706 | 285.3 | 85 | `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/exec-f11fc04d-abea-405d-8f12-4c0e4b711ed9.png` |
+| `public/tank/tank-charging-card2-mobile.webp` | 768×960 | 138.8 | 80 | `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/exec-37acc899-ab51-408e-8f94-c89f018357d1.png` |
+| `public/tank/tank-charging-card2.webp` | 1920×706 | 289.0 | 80 | `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/exec-cec64022-e80f-48c4-802f-176cc0723af8.png` |
+| `public/tank/tank-charging-overview-mobile.webp` | 768×960 | 110.1 | 80 | `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/exec-76d1887b-94d6-41d0-bc84-62f6f4d420af.png` |
+| `public/tank/tank-charging-overview.webp` | 1920×706 | 259.9 | 85 | `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/exec-6072619b-142d-445a-9b24-8284c21dfe62.png` |
+| `public/tank/tank-product-card3-mobile.webp` | 768×960 | 143.3 | 80 | `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/exec-1e3e9331-6210-4d67-bce9-db13e733b320.png` |
+| `public/tank/tank-product-card3.webp` | 1920×1080 | 183.1 | 85 | `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/exec-33c2a864-11aa-412f-b9d1-7bb0a6b434f5.png` |
+
+<details>
+<summary>Prompt set koreksi: produk/port, stasiun, lokasi dan framing</summary>
+
+Blok produk dan posisi port:
+
+```text
+Use case: photorealistic-natural, accurate-product campaign photograph. Make ONE real-looking professional full-frame50mm lens photo, natural f/6.3 depth of field, subtle real materials, dramatic slightly warm low afternoon sunlight, neutral gunmetal shadows, consistent physical contact shadows. Match dry rocky ochre hills from existing Tank photos, not CGI, oversharpened HDR or fake glow. No people, promotional text, watermark, invented specifications or new model names.
+PRODUCT LOCK: Keep the motorcycle exactly as in the reference photos: same body shape, panels, lights, mirrors, wheels, decals, colour and proportions. Do not invent new parts. Grey WEDISON TANK utility scooter, original main headlamp plus two lower auxiliary housings, black front/side protective cage, smooth plain seat, large cargo rack/tall padded backrest, original alloy wheels and STREET tyres, small wind deflector, exact body panels. Entire bike must remain opaque and intact: both wheels, front and rear, backrest/rack, handlebar and stand all within frame. No cropping/fading/dissolving parts, no enlarged fake port, macro inset or montage.
+CRITICAL CORRECT PORT: user confirms charging inlet on RIDER'S LEFT INNER DASHBOARD just below the LEFT handlebar, facing BACKWARD toward seated rider inside the step-through, like Athena charging-position reference. It is NOT on the outward side fairing beside TANK lettering/headlight, NOT on outside cheek, front-facing nose, seat or lower body. Outer side panels remain intact/closed. Small realistic recessed black socket and hinged cap, accurate connector face from Tank detail photo. Camera must look from REAR-LEFT THREE-QUARTER, slightly elevated over seat toward handlebars, to actually see INSIDE the rider-facing dashboard. Show entire bike in this physically credible view rather than relocating port to an exterior surface. Do NOT mirror any lettering. The Athena picture illustrates port placement only, never copy its green colour/body.
+```
+
+Blok stasiun untuk adegan SuperCharge:
+
+```text
+HARDWARE LOCK: the uploaded SUPERCHARGE FRONT.png is AUTHORITATIVE. Match its exact WIDE WHITE rounded rectangular upper enclosure, green triangular mountain logo above large DARK NAVY WEDISON wordmark; recessed vertical glossy BLACK front panel containing two short horizontal pale-pink status lights ABOVE a small inset touchscreen. Small vertical grey door handle/locks at front right. TWO thick black cables, one on EACH side, loop naturally, with WHITE angled plug handles and dark tips. Enclosure on a SLENDER WHITE rectangular POST ending in bolted metal BASEPLATE with gussets. Upper enclosure is a separate broad box (width about70% of its height) occupying about half total station height; lower half is slim white support post. Do NOT make a tall narrow tombstone, grey post, cylindrical pile, generic EV screen or pedestal with body extended to floor. Keep screen inconspicuous, no invented readable numbers/claims. Natural warm sunlight on actual white hardware.
+```
+
+Blok lokasi untuk seluruh adegan charging:
+
+```text
+LOCATION: a believable MINI PUBLIC EV CHARGING REST STOP BESIDE AN ASPHALT HIGHWAY through the SAME dry rocky brown hills. A safe recessed paved charging bay with kerb, separate from road traffic, asphalt lane with a white painted lane/edge stripe clearly visible and a modest metal highway guardrail further away; rocky desert hills behind. A small purpose-built roadside service pavilion/utility wall at one side, with real electrical distribution cabinet, meter/service entry and tidy metal conduit from ground to facility. Chargers mounted/bolted on paved bay, supplied by that roadside infrastructure. Power outlets mounted ONLY on BUILT utility column/service wall with conduit, never in bare rock or a boulder. No raw gravel charging spot in unpowered wilderness, stone-wall outlet or cables disappearing into nature. Keep it a modest functional rest stop, not an enormous futuristic station. No additional signs/text/advertising. Bright photographic detail under warm dramatic late-afternoon sun.
+```
+
+Arahan per adegan:
+
+- Highlight3: motor lengkap dari belakang-kiri, sedikit elevated untuk melihat dashboard bagian dalam; cap port kiri dibuka, tanpa kabel. Lokasi jalur berbatu warm tetap mengikuti hero. Panel luar dekat lampu/tulisan TANK tertutup utuh. Desktop16:9, seluruh motor dalam x18–82%, y15–85%. Edit berikutnya hanya melembutkan latar dan foreground dengan karakter lensa50mm f/4; seluruh motor dan port tetap tajam, utuh dan pada posisi yang sama.
+- Charging card1: motor lengkap dan stasiun asli di bay tepi highway, stasiun dekat bagian depan motor dengan muka panel terlihat; handle putih masuk port dashboard kiri. Sumber unit mengikuti lampiran asli, bukan stasiun tinggi generik. Desktop2.72:1, seluruh motor/stasiun termasuk base masuk frame.
+- Charging overview: edit adegan charging card1 yang telah dikoreksi dengan menambahkan charger portabel hitam dan kabel tergulung pada service ledge di dekat outlet bangunan. Pertahankan unit, motor, koneksi port, cahaya, jalan raya, guardrail dan fasilitas listrik. Charger portabel tidak tersambung ke motor pada overview.
+- Charging card2: charger portabel hitam di service ledge terhubung ke outlet terlindung di kolom fasilitas dan ke port dashboard kiri motor; meter/panel/conduit terlihat. Bay tepi jalan raya dan bukit berbatu sama, tanpa unit SuperCharge di frame. Desktop direframe agar seluruh motor, kotak charger, stopkontak dan panel/meter listrik masuk x26–74% kanvas ultrawide; ini mempertahankan perangkat saat crop tablet hanya menampilkan pita tengah lebar gambar.
+- Semua mobile: recompose adegan desktop menjadi portrait4:5 768×960, perluas lingkungan atas/bawah, seluruh motor serta perangkat charging/outlet berada dalam x12–88%, y29–71%. Posisi port kiri bagian dalam dan jalur kabel dipertahankan. Pada overview, portable charger dan keseluruhan top/base stasiun ikut masuk pita tengah agar crop16:10 halaman tidak memotongnya. Tidak ada makro inset, ghosting, dissolve, UI/watermark atau klaim angka baru.
+
+Referensi setiap varian: adegan terpilih sebagai edit target; foto Tank asli/detail soket untuk bentuk produk; Athena hanya untuk posisi panel bagian dalam, tidak menyalin bodi/warna Athena; lampiran SuperCharge sebagai acuan hardware; foto charger portabel Victory hanya untuk perangkat, tidak menyalin garasi putih.
 
 </details>
 

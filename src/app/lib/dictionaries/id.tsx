@@ -2028,13 +2028,13 @@ export const id = {
   "tank.productPage.productHighlight2.imageAlt":
     "Wedison Tank utuh dari sudut depan, menonjolkan rangka pelindung dan lampu di jalur berbatu",
   "tank.productPage.productHighlight3.imageAlt":
-    "Wedison Tank utuh dengan port SuperCharge terbuka pada apron depan, di jalur berbatu",
+    "Wedison Tank utuh dari sudut belakang kiri, dengan port SuperCharge terbuka di dashboard kiri bagian dalam",
   "tank.productPage.chargingOverview.imageAlt":
-    "Wedison Tank di area istirahat terbuka dekat perbukitan berbatu, dengan charger rumah dan stasiun SuperCharge",
+    "Wedison Tank di SPKLU mini tepi jalan aspal dengan stasiun SuperCharge, charger rumah, dan latar bukit berbatu",
   "tank.productPage.chargingHighlight1.imageAlt":
-    "Wedison Tank terhubung ke stasiun SuperCharge di area terbuka dengan latar perbukitan berbatu",
+    "Wedison Tank terhubung ke stasiun SuperCharge melalui port dashboard kiri di SPKLU mini tepi jalan aspal",
   "tank.productPage.chargingHighlight2.imageAlt":
-    "Wedison Tank terhubung ke charger rumah di teras terbuka dekat perbukitan saat sore",
+    "Wedison Tank terhubung ke charger rumah di area istirahat tepi jalan aspal dengan fasilitas listrik dan latar bukit berbatu",
 
   // Language
   language: "Bahasa Indonesia",
