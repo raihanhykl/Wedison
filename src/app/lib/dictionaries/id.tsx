@@ -2018,6 +2018,24 @@ export const id = {
   "baas.cta.secondary": "Jadwalkan Test Ride",
   "baas.cta.limited": "Program terbatas waktu dan kuota.",
 
+  // Tank photo descriptions — approved outdoor campaign
+  "tank.productPage.hero.imageAlt":
+    "Pengendara Wedison Tank abu-abu di jalur berbatu dengan cahaya sore hangat dan debu tipis",
+  "tank.productPage.productOverview.imageAlt":
+    "Wedison Tank abu-abu tampak samping utuh di jalur berbatu saat sore",
+  "tank.productPage.productHighlight1.imageAlt":
+    "Wedison Tank utuh dari sudut belakang, menonjolkan rak dan sandaran penumpang di alam terbuka",
+  "tank.productPage.productHighlight2.imageAlt":
+    "Wedison Tank utuh dari sudut depan, menonjolkan rangka pelindung dan lampu di jalur berbatu",
+  "tank.productPage.productHighlight3.imageAlt":
+    "Wedison Tank utuh dengan port SuperCharge terbuka pada apron depan, di jalur berbatu",
+  "tank.productPage.chargingOverview.imageAlt":
+    "Wedison Tank di area istirahat terbuka dekat perbukitan berbatu, dengan charger rumah dan stasiun SuperCharge",
+  "tank.productPage.chargingHighlight1.imageAlt":
+    "Wedison Tank terhubung ke stasiun SuperCharge di area terbuka dengan latar perbukitan berbatu",
+  "tank.productPage.chargingHighlight2.imageAlt":
+    "Wedison Tank terhubung ke charger rumah di teras terbuka dekat perbukitan saat sore",
+
   // Language
   language: "Bahasa Indonesia",
   switchLanguage: "English",

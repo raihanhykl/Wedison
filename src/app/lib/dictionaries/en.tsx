@@ -1998,6 +1998,24 @@ export const en = {
   "baas.cta.secondary": "Book a Test Ride",
   "baas.cta.limited": "Limited time, limited quantity.",
 
+  // Tank photo descriptions — approved outdoor campaign
+  "tank.productPage.hero.imageAlt":
+    "Rider on a grey Wedison Tank on a rocky trail in warm evening light with a light dust wake",
+  "tank.productPage.productOverview.imageAlt":
+    "Full side view of a grey Wedison Tank on a rocky trail in evening light",
+  "tank.productPage.productHighlight1.imageAlt":
+    "Complete Wedison Tank from a rear angle, highlighting the rack and passenger backrest outdoors",
+  "tank.productPage.productHighlight2.imageAlt":
+    "Complete Wedison Tank from a front angle, highlighting the protective frame and lights on a rocky trail",
+  "tank.productPage.productHighlight3.imageAlt":
+    "Complete Wedison Tank with its SuperCharge inlet open on the front apron, on a rocky trail",
+  "tank.productPage.chargingOverview.imageAlt":
+    "Wedison Tank at an open-air rest stop near rocky hills, with a home charger and SuperCharge station",
+  "tank.productPage.chargingHighlight1.imageAlt":
+    "Wedison Tank connected to a SuperCharge station outdoors against rocky hills",
+  "tank.productPage.chargingHighlight2.imageAlt":
+    "Wedison Tank connected to a home charger on an open terrace near hills in evening light",
+
   // Language
   language: "English",
   switchLanguage: "Bahasa Indonesia",

@@ -4,6 +4,8 @@
 > Branch: `feature/new-products-beespro-tank` (dari `staging`).
 > **Codex: baca dokumen ini sampai habis sebelum mulai, lalu centang checklist di §1 setiap kali satu item selesai.**
 
+> **Arahan visual Tank diperbarui user 17 Nov 2026 — lihat §7.4.** Hero outdoor dramatis sedikit warm dengan karakter lensa 50mm dan rider telah **disetujui user**. Tema diterapkan ke seluruh set gambar Tank, dengan tiga highlight menampilkan motor utuh.
+
 ---
 
 ## 0. Konteks singkat
@@ -443,6 +445,118 @@ lights, mirrors, wheels, decals, colour and proportions. Do not invent new parts
 - Kamus ID/EN masih identik dengan snapshot awal sesi Codex. Di file SEO, bagian di luar blok kedua model baru dan komentar bloknya tetap identik dengan snapshot awal.
 - File sementara QA dan 13 varian gambar yang tidak dipakai sudah dibersihkan. Master terpilih tetap berada di direktori hasil imagegen; hanya 38 aset final yang masuk commit aset.
 - Commit lokal hasil kerja: bees-pro `8b796cd`, tank `16802d3`, seo `f2847a9`. Dokumentasi/review dicatat dalam commit tersendiri.
+
+---
+
+### 7.4 Revisi arah visual Tank — 17 Nov 2026
+
+- **Persetujuan user:** “Nice! gua suka. lanjutkan pasang di hero image, dan buat gambar lainnya”. Hero rider v3 menjadi acuan final untuk seluruh set Tank, menggantikan lorong/studio pada arahan awal §2/§4.2. Aturan foto tanpa orang diperbarui untuk hero dan kartu beranda.
+- **18 aset Tank diperbarui:** delapan pasangan desktop/mobile, kartu beranda, dan OG. File final memakai nama kontrak §3, sehingga halaman langsung menggunakan gambar baru. Cutout transparan navbar tetap menggunakan foto motor asli. Aset Bees Pro tidak berubah.
+- Tema: jalur alam berbatu kering, perbukitan dan rerumputan tawny, cahaya sore dramatis sedikit warm, debu tipis yang menangkap backlight; karakter fotografi kamera profesional full-frame dengan lensa 50mm dan depth of field natural. Tema lokasi tidak ditambahkan sebagai klaim spesifikasi atau ketahanan resmi.
+- Hero: rider dewasa dengan helm/goggles hitam, jaket cokelat tanah, sarung tangan dan boots, kedua roda menyentuh tanah, stand terlipat. Komposisi hero disusun ulang dari konsep v3 agar motor dan helm masuk crop desktop/tablet/mobile; posisi mobile dinaikkan agar roda tidak tertutup judul. OG diturunkan dari hero responsif final.
+- **Tiga product highlight memperlihatkan seluruh motor utuh**, termasuk kedua roda, bagian depan/belakang, rak dan sandaran. Tidak ada bodi yang hilang, dissolve, transparan atau diganti latar. Fokus rak, cage depan, dan port diarahkan melalui sudut dan cahaya, bukan makro yang menghilangkan motor. Port menjadi detail kecil dalam adegan motor utuh sesuai arahan user.
+- Charging memakai area istirahat/teras terbuka dengan pad batu/beton, dinding rendah dan sumber listrik yang terlihat, berlatar bukit berbatu. Desain charger mengikuti referensi perangkat Victory; latar garasi putih tidak ikut dipakai. Tidak menambahkan angka pada layar atau klaim performa.
+- Identitas motor dikunci lewat foto asli `asset/tank/1.png`, `7.png`, detail rak `5.png`, dan port `4.png`; tidak memakai `12.png` yang tulisannya tercermin. Ban, velg, bodi, cage dan lampu tidak mengambil desain dirt bike dari foto mood user. Foto port menjadi acuan bentuk, tanpa menebak standar/pinout konektor.
+- **Alt text:** hanya delapan kunci `tank.productPage.*.imageAlt` per bahasa diperbarui untuk mendeskripsikan gambar baru. Sembilan usulan copy §5.3 tetap sebagai usulan; semua nilai kamus lainnya, SEO dan katalog dibandingkan dengan snapshot sebelum pekerjaan ini dan tidak berubah. `launched: false` dipertahankan.
+- Kandidat v1/v2 adalah riwayat iterasi; preview sementara v2/v3 di `public/tank/` dibersihkan setelah file final dipasang. Master v3 terpilih tetap tersimpan di direktori hasil bawaan imagegen (lihat prompt dan inventory di bawah).
+- **Status:** selesai dipasang dan lolos QA. Halaman ID/EN diperiksa pada lebar 360, 768, dan 1440 px; hero mobile diperiksa ulang setelah posisi rider dinaikkan.
+
+<details>
+<summary>Prompt kandidat hero outdoor 50mm v2</summary>
+
+```text
+Use case: photorealistic-natural / exact-product-reference location photography.
+Create ONE new landscape16:9 hero candidate for Wedison Tank. This must look indistinguishable from a real professional camera photograph taken outdoors, not a CGI product render or an AI landscape. Target1920x1080.
+References: Image1 is the actual grey Tank in the exact front three-quarter angle to preserve. Image2 documents the original side body, wheels, rear rack and tall passenger backrest. Use only this motorcycle design, with the front wheel pointing slightly left. No prior generated landscape is a style reference.
+REAL LOCATION: a modest real rocky forest service trail on a green Indonesian hillside, a mixture of packed earth, uneven small gravel and weathered dark rocks. A natural rocky embankment along one side, ordinary tropical woodland and scattered ferns behind, a little soft blue sky through the canopy. Believable local terrain, not a spectacular fantasy vista. No giant volcano panorama, no perfectly staged symmetric boulders, no artificial landscaping. Outdoor adventurous and assertive atmosphere, bright natural daylight with fresh green surroundings.
+CAMERA: one single RAW-style exposure from a professional full-frame camera with a true50mm PRIME LENS, f/5.6, ISO100, 1/500s. Camera approximately headlamp height and several metres from the vehicle. Natural normal-lens perspective, believable proportions and compressed but not flattened distance. Focus on the motorcycle with real optical depth of field: the entire solid vehicle remains visible and well resolved, the further-away woodland is gently out of focus with physically plausible modest bokeh. The foreground gravel gradually loses focus naturally. Absolutely no uniform pin-sharp mountains/background, no focus-stacking look, no tilt-shift miniature effect.
+LIGHT: believable late-morning sun filtered softly by sparse nearby foliage, from one consistent direction. The SAME ambient light, white balance and exposure must act on the motor, rocks and vegetation. Subtle natural leafy-sky reflections in the gunmetal paint, restrained real-world highlights, correct contact shadows under tyres and stand. No showroom-lit motorcycle pasted onto an outdoor scene, no artificial rim light, no excessively shiny plastics or polished CGI finish. Preserve authentic fine tyre rubber grain, metal/paint texture and lightly used-looking real surface details present in the source. Normal fresh clean product, not damaged or muddied. Natural vibrant colour with restrained saturation and normal photographic contrast, true greens and neutral grey, not electric greens/cyan grading, not HDR, not clarity sharpening, no crunchy microcontrast, no synthetic glow. Very subtle real-camera sensor texture, not a grain overlay.
+POSE AND FRAME: a proper stationary product photoshoot, complete scooter safely parked on a firm level patch of the stony path. Exact photographed front-three-quarter stance from reference1. Both wheels, entire front and rear body, front mudguard, handlebar, protective cage, rack, backrest and stand must all remain solid and fully inside the image, with natural breathing room and no foreground occlusion. Centre the motorcycle slightly above the image middle; around35% of the image width and50% of image height. Leave the bottom quarter as an uncomplicated stretch of naturally shaded trail for future website copy. Do not draw typography or bake in a UI gradient.
+EXACT PRODUCT LOCK: Keep the motorcycle exactly as in the reference photos: same body shape, panels, lights, mirrors, wheels, decals, colour and proportions. Do not invent new parts. Retain the original grey gunmetal paint, original wind deflector and handlebar configuration, original WEDISON plate with green mountain emblem, TANK side lettering, exact original main headlight assembly and two lower auxiliary light housings, exact black front and side bars, original street tyres and wheel shapes, original plain black saddle, tubular rear rack and tall backrest. Do not add stalk mirrors, knobby tyres, off-road modifications, luggage, another model name, extra lights, or fake specifications. No people, chargers, buildings, text overlays or watermark.
+Final result should feel like an unretouched high-quality50mm commercial automotive location photograph: solid physical bike in one believable real place, natural light, real lens rendering, no computer-generated visual cues.
+```
+
+</details>
+
+<details>
+<summary>Prompt kandidat hero outdoor rider v3 — dramatic, warm, 50mm</summary>
+
+```text
+Create ONE ultra-photorealistic outdoor action HERO photograph of the Wedison TANK electric scooter with a rider. Landscape16:9, target1920x1080. It must read as an authentic professional automotive campaign photograph, not a3D render or illustration.
+INPUT ROLES: Of the five included images, images1,2,3 are the USER'S STYLE REFERENCES ONLY: use their dramatic late-afternoon lighting, restrained warm brown/ochre palette, rough dirt/gravel location, active rider attitude and backlit dust. NEVER copy their dirt-bike design. Images4 and5 are the AUTHORITATIVE WEDISON TANK PRODUCT REFERENCES: use this exact gunmetal grey utility scooter, its exact panels, original wheels and street tyres, front protective bars, original headlight assembly/two lower auxiliary light housings, WEDISON plate, small wind deflector, flat footboard, large tubular rear rack and tall passenger backrest. This must remain recognisably the Tank scooter, not become a motocross bike.
+SCENE AND MOOD: a real dry rocky hillside trail with weathered volcanic stones, sparse tawny grass and layered foothills. Late-afternoon sun low behind and to the side of rider; warm amber rim illumination in a small natural dust wake behind the rear tyre. Rich darker foreground earth, soft dusty warm distance, slightly cooler neutral shadow tones, gently sunlit edges on original grey paint. Dramatic, a little warm, physically plausible exposure, grounded and gritty like the supplied riding photographs. Subtle dust catches backlight; it must NOT hide the motorcycle. No lush fluorescent forest, no postcard-perfect mountain vista, no oversaturated orange filter.
+RIDER AND ACTION: one adult Indonesian rider, full-face black motocross-style helmet with goggles, muted earth-brown technical riding jacket, charcoal riding trousers, black gloves and boots. All clothing unbranded. The rider is naturally riding the original Tank along the loose gravel trail, torso leaning forward slightly, elbows relaxed outward, both gloved hands correctly holding original handlebar grips, knees naturally bent and both boots planted on the original scooter footboard. An alert athletic stance adapted to THIS scooter. Both tyres remain in contact with the ground. Centre stand is folded into its real normal riding position, not dragging. Small believable dust wake behind, slight rotational wheel blur and very subtle ground motion, but the body, original branding, cage and rack remain crisp and solid. No airborne jump or wheelie.
+CAMERA AND FRAME: professional full-frame camera with a TRUE50mm prime lens at f/4, action exposure around1/800s. Shoot from roughly headlamp/waist height, three-quarter front angle consistent with product image4, front wheel pointing slightly left. Real normal-lens perspective and natural optical depth of field: entire motorcycle clearly readable and physically present, background gently softer, a little foreground softness. Natural textures of rubber, woven clothing, weathered rock and painted metal; subtle real-camera sensor texture. No uniform hyper-sharp background, HDR glow, sharpened CGI plastic surfaces, unreal perfect material or fake compositing. The rider and motorcycle must share the SAME sunlight, shadow direction, ambient fill and dust light. Expose enough shadow detail that the scooter remains visible, not a black silhouette.
+HERO COMPOSITION: full rider including helmet AND full motorcycle from the front wheel to the rear wheel and rack visible within the frame, no cropped wheels/head/backrest, no dissolved or feathered body parts. A strong central subject in the middle approximately50% image width, helmet near top10% and tyre contact near72% frame height; keep modest natural margins around all extremities and an uncluttered lower quarter of shaded earthy trail for future headline/buttons. The motorcycle is the hero; rear rack and tall backrest must remain visible behind the rider. No UI, no text overlay, no baked gradient, no watermark.
+EXACT PRODUCT LOCK: Keep the motorcycle exactly as in the reference photos: same body shape, panels, lights, mirrors, wheels, decals, colour and proportions. Do not invent new parts. Preserve ONLY actual correctly readable WEDISON and TANK branding, gunmetal grey body colour under warm natural reflections, original street tyre tread and alloy wheels, original body and protective cage geometry and headlight positions. Do not borrow thin motocross frames, long-travel exposed forks, wire-spoke wheels, knobby tyres, saddle shapes or high white fenders from style images1–3. Do not add accessories or stalk mirrors. No new model name or fabricated labels. Original headlight housings may emit a restrained realistic natural white light; no extra lamps or explosive glare.
+```
+
+</details>
+
+
+### 7.5 Handoff set outdoor Tank yang disetujui
+
+Validasi 17 Nov 2026: `npm run build` berhasil (dua warning lint yang sudah ada di shared product structure: import `MapPin` dan dependency `useEffect`). Seluruh 38 aset dua model lolos kontrak dimensi/ukuran, sRGB, alpha sesuai jenis, dan tanpa EXIF. Playwright pada build produksi: enam kombinasi bahasa/viewport + dua cek ulang mobile final; HTTP200, delapan gambar halaman termuat, satu H1, tanpa overflow horizontal, canonical tetap sesuai locale, dan `noindex, nofollow`. Tiga highlight serta overview/charging diperiksa dari screenshot halaman nyata; crop portrait kartu beranda juga memuat helm, kedua roda dan rak. Tidak ada perubahan pada shared UI, spesifikasi, flag peluncuran atau sembilan usulan copy.
+
+Dibuat menggunakan **imagegen bawaan**, satu panggilan per adegan/varian. Referensi mood berasal dari hero v3 yang disetujui; foto motor asli mengunci desain. `sharp` hanya dipakai untuk resize, crop aman, konversi sRGB dan encoding WebP/JPEG tanpa EXIF. Resampling Mitchell dipakai pada charging overview mobile agar detail latar memenuhi anggaran q80; kualitas desktop q80–85, mobile q80, lifestyle q82, OG JPEG q85.
+
+Master terpilih berada di direktori berikut; nama pada kolom master relatif terhadap direktori ini:
+
+```text
+/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25
+```
+
+| File final | Dimensi | KiB | q | Master PNG |
+|---|---:|---:|---:|---|
+| `public/tank/tank-product-hero.webp` | 1920×1080 | 253.3 | 85 | `exec-f70ffe53-82de-4ea4-90dd-1a08513d783a.png` |
+| `public/tank/tank-product-hero-mobile.webp` | 768×960 | 122.6 | 80 | `exec-21b932ae-4636-45b2-9db2-7562bf2086e4.png` |
+| `public/tank/tank-product-overview.webp` | 1920×706 | 273.9 | 85 | `exec-1980ddb3-8bf1-4554-93e6-a8ecdd5a3bf4.png` |
+| `public/tank/tank-product-overview-mobile.webp` | 768×960 | 119.6 | 80 | `exec-f9d990e1-2619-4191-8a6b-9649947ae72f.png` |
+| `public/tank/tank-product-card1.webp` | 1920×1080 | 267.8 | 85 | `exec-69b711fc-b778-47d4-97e3-302d2218f4e4.png` |
+| `public/tank/tank-product-card1-mobile.webp` | 768×960 | 114.7 | 80 | `exec-e60437bc-75e9-427d-9fbd-f0540e8fabda.png` |
+| `public/tank/tank-product-card2.webp` | 1920×1080 | 256.2 | 85 | `exec-659355c0-2fad-4f9e-98e9-8daf11914435.png` |
+| `public/tank/tank-product-card2-mobile.webp` | 768×960 | 134.7 | 80 | `exec-559c8e24-01b7-4b2d-9d7a-463cfa0b2b5c.png` |
+| `public/tank/tank-product-card3.webp` | 1920×1080 | 296.6 | 85 | `exec-a8022999-7ea7-4134-9dd0-21f60401a903.png` |
+| `public/tank/tank-product-card3-mobile.webp` | 768×960 | 122.8 | 80 | `exec-8ea25ca4-5baa-415e-bfe0-ff8e03089316.png` |
+| `public/tank/tank-charging-overview.webp` | 1920×706 | 293.4 | 80 | `exec-bb929215-8f73-454d-aa7e-411a7806bb53.png` |
+| `public/tank/tank-charging-overview-mobile.webp` | 768×960 | 139.1 | 80 | `exec-0c6fd287-d62c-421e-9db8-5fafe387424f.png` |
+| `public/tank/tank-charging-card1.webp` | 1920×706 | 246.6 | 85 | `exec-0d0b20af-81f0-437d-89b6-1e4ab5caa6cf.png` |
+| `public/tank/tank-charging-card1-mobile.webp` | 768×960 | 120.9 | 80 | `exec-09ee1332-b2c5-4b6d-afb7-b74b87677edf.png` |
+| `public/tank/tank-charging-card2.webp` | 1920×706 | 257.9 | 85 | `exec-70eceed8-319d-4769-9129-fd0d3de2e994.png` |
+| `public/tank/tank-charging-card2-mobile.webp` | 768×960 | 107.2 | 80 | `exec-dbc66649-1e7c-40c4-ae95-6599cbc3b949.png` |
+| `public/lifestyle/model-card-tank.webp` | 3840×2160 | 466.2 | 82 | `exec-e0e75750-ec99-4262-8edd-09f45378272d.png` |
+| `public/og/tank.jpg` | 1200×630 | 152.7 | 85 | `exec-f70ffe53-82de-4ea4-90dd-1a08513d783a.png` |
+
+<details>
+<summary>Prompt set outdoor: blok bersama, adegan, dan framing</summary>
+
+Blok gaya dan produk yang dipakai bersama:
+
+```text
+Use case: photorealistic-natural. Create ONE professional photographic campaign image, not a render. Image1 is the APPROVED lighting/location reference: match that real dry rocky hillside, late-afternoon dramatic slightly warm sunlight, restrained amber backlight, detailed neutral grey shadows, natural dust atmosphere, genuine full-frame 50mm lens rendering. Subsequent raw white-background photos are the authoritative exact Tank design. Preserve the gunmetal grey utility scooter body, original alloy wheels and STREET tyres, small wind deflector, exact main lamp and two lower auxiliary lamp housings, black tubular front/side crash cage, smooth plain saddle, rear cargo rack and tall passenger backrest. Correct actual WEDISON / TANK branding only. No redesign, knobby tyres, spokes, dirt-bike frame, invented labels, extra accessories or tall stalk mirrors. Whole motorcycle always opaque and physically present: BOTH complete wheels, entire front/rear body, rack, backrest, handlebar and stand fully inside frame. No cropping, missing/faded/dissolved parts, foreground occlusion, montage, close-up inset, UI, typography or watermark. Natural shared sunlight/contact shadows, subtle real rubber/paint texture, optical depth of field; no CGI gloss, HDR, artificial glow, oversharpening or extreme blur hiding vehicle. Keep enough shadow detail to read the product.
+```
+
+Adegan individual (ditambahkan ke blok di atas; foto asli dan hardware disertakan sesuai fitur):
+
+- `tank-product-overview`: Full side-profile view, front facing LEFT (do not mirror labels), parked on firm level gravel in dry rocky foothills. No rider. Plain saddle, rear rack/backrest and protective cage unobstructed. Eye-level 50mm f/5.6 photograph, authentic product photoshoot with subtle rocky hills softly behind.
+- `tank-product-card1`: Rear three-quarter product photograph: rear cargo rack and tall passenger backrest nearest camera and lit by warm side sunlight; show their actual structure clearly. The ENTIRE front body and front wheel must still exist, sharp enough to recognise, within the same frame. No rider or cargo. Bike parked solidly on gravel at same rocky hillside. 50mm f/6.3, moderate depth of field, NOT a rack macro.
+- `tank-product-card2`: Front three-quarter product photograph emphasising the original black protective front cage around the headlamp and two lower lamp housings. Camera at headlamp height, front angled slightly LEFT, full vehicle continuing solidly through saddle, rear wheel, rack and backrest. No rider, no ghosting rear body. Parked on firm gravel in same dry hillside. 50mm f/5.6, cage caught by natural warm rim light.
+- `tank-product-card3`: Product photograph of the COMPLETE parked motorcycle from a gently elevated front-side three-quarter angle looking into the open step-through/inner front apron where the real charging inlet resides. Open port flap, accurate inlet from final close-up reference (3 large gold contacts and 4 smaller round openings). Entire bike and BOTH wheels remain within image. The port is a small real detail in a full-vehicle scene, not an enlarged floating port or macro. No cable, no rider. Natural warm side light picks out inner apron and original protective cage. 50mm f/6.3. Same dry stony trail.
+- `tank-charging-overview`: Outdoor charging scene at a credible trailhead rest stop: grey Tank parked on a modest flat stone/concrete pad beside a low weathered stone retaining wall, dry rocky hillside and tawny grass behind. Include the actual tall white WEDISON SuperCharge pedestal from final hardware reference standing to the RIGHT, and a compact black home charger resting on pad LEFT beside a real weatherproof wall outlet. Hardware reference is ONLY for actual charger designs, do NOT copy indoor white garage. Both charging options visible and separate; SuperCharge cable correctly routed to original inner-front-apron inlet, no cable through saddle or headlight; home charger unplugged from motorcycle, cable neatly resting. No people. Entire bike, both chargers and cable endpoints fully framed, no invented screen claims/numbers.
+- `tank-charging-card1`: Outdoor SuperCharge product scene at a real trailhead: COMPLETE grey Tank parked on a level stone pad near low weathered retaining wall, tall white WEDISON SuperCharge pedestal from final hardware reference immediately beside and just behind the bike to RIGHT, charging cable realistically plugged into original inner front apron port, natural cable sag and no intersecting panels. Actual charger design/logo and dark screen, no fake numbers/claims. Same warm rocky hills landscape behind, natural evening sunlight, no rider. No portable home charger. Whole motorcycle AND entire pedestal within frame.
+- `tank-charging-card2`: Outdoor home-charging product photo: COMPLETE parked grey Tank on level stone paving at an open-air rural hillside courtyard, low rough stone wall and small weatherproof wall socket. Actual compact BLACK portable home charger from final hardware reference lies securely on ground to LEFT of bike, plugged to wall outlet; charging lead naturally reaches actual inner front apron charging inlet, no cables through body/headlight/seat. No tall charging pedestal. Warm dramatic evening sun lights the original grey body; dry rocky hills and sparse tawny grass beyond open terrace. No enclosed garage, no rider, no fake text/claims. Entire motorcycle, charger, socket and real cable endpoints visible.
+
+Framing final:
+
+- Hero desktop: edit v3 dengan menarik kamera menjauh, rider/motor dalam x32–68%, helm sekitar y10–14%, kontak roda sekitar y65%; sepertiga bawah menjadi tanah teduh untuk UI.
+- Hero mobile: edit varian portrait dengan menaikkan rider/motor utuh, mempertahankan ukuran dan pose, memberi ruang tanah di separuh bawah untuk judul/tombol.
+- Overview dan charging desktop: reframe adegan terpilih ke **1920×706, 2.72:1**, seluruh motor/charger masuk dengan margin langit dan tanah; tidak memotong roda/stand/rak/charger saat ekspor.
+- Product card desktop: 16:9, motor utuh, detail fitur ditonjolkan lewat sudut pengambilan dan side light, tanpa inset atau dissolving.
+- Tujuh varian mobile fitur/charging: portrait **4:5, 768×960**, perluas lingkungan atas/bawah dan tempatkan motor/charger di pita tengah (target y31–68%) karena overview di UI mencrop vertikal ke16:10.
+- Kartu beranda: reframe v3 ke16:9 dengan subjek utuh di x32–68% sehingga crop portrait4:5 tetap memuat helm, kedua roda dan rak.
+- Semua edit: “Keep the motorcycle exactly as in the reference photos: same body shape, panels, lights, mirrors, wheels, decals, colour and proportions. Do not invent new parts.” Tidak ada UI, watermark, spesifikasi atau teks promosi di bitmap.
+
+</details>
 
 ---
 
