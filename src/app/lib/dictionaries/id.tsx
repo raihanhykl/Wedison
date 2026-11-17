@@ -2034,7 +2034,7 @@ export const id = {
   "tank.productPage.chargingHighlight1.imageAlt":
     "Wedison Tank terhubung ke stasiun SuperCharge melalui port dashboard kiri di SPKLU mini tepi jalan aspal",
   "tank.productPage.chargingHighlight2.imageAlt":
-    "Wedison Tank terhubung ke charger rumah di area istirahat tepi jalan aspal dengan fasilitas listrik dan latar bukit berbatu",
+    "Wedison Tank terhubung ke charger rumah melalui port di bawah jok di area istirahat tepi jalan aspal",
 
   // Language
   language: "Bahasa Indonesia",

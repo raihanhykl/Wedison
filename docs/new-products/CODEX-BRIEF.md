@@ -563,6 +563,8 @@ Framing final:
 
 ### 7.6 Koreksi port, bentuk stasiun, dan lokasi charging — 17 Nov 2026
 
+**Koreksi lanjutan user:** posisi dashboard pada bagian ini berlaku untuk **SuperCharge**. Home charger memakai port berbeda **di bawah jok**; dua gambar home charging dan arahan yang berlaku diganti di §7.7. Inventory/prompt home charging di §7.6 merupakan riwayat sebelum koreksi tersebut.
+
 - **Feedback user diterapkan pada delapan file:** product highlight3 desktop/mobile dan seluruh tiga adegan charging desktop/mobile. Hero serta gambar lain yang telah disetujui dipertahankan.
 - **Posisi port:** acuan Athena ditinjau melalui `public/athena/athena-product-card2.webp` dan `athena-charging-card1.webp`. Port berada pada panel dashboard bagian dalam di bawah setang, menghadap pengendara. Sisi kiri mengikuti arahan eksplisit user. Gambar Tank sebelumnya keliru menampilkan port pada fairing luar di dekat tulisan TANK/lampu. Foto baru memakai sudut belakang-kiri agar port dashboard kiri terlihat dalam konteks motor utuh; konektor charging juga masuk ke lokasi tersebut. Bentuk soket mengikuti foto detail Tank `asset/tank/4.png`, tanpa menebak standar/pinout.
 - **Stasiun asli:** sumber utama adalah lampiran user `/Users/raihanhaykal/Downloads/SUPERCHARGE FRONT.png`. Ciri yang dikunci: boks putih rounded yang terpisah dari tiang putih ramping, logo gunung hijau dan WEDISON navy, panel depan hitam dengan dua bar status horizontal dan layar kecil, handle vertikal di kanan, dua kabel dengan handle konektor putih, serta baseplate ber-baut dengan penguat. Referensi ini menggantikan interpretasi perangkat dari gambar Victory.
@@ -618,6 +620,41 @@ Arahan per adegan:
 - Semua mobile: recompose adegan desktop menjadi portrait4:5 768×960, perluas lingkungan atas/bawah, seluruh motor serta perangkat charging/outlet berada dalam x12–88%, y29–71%. Posisi port kiri bagian dalam dan jalur kabel dipertahankan. Pada overview, portable charger dan keseluruhan top/base stasiun ikut masuk pita tengah agar crop16:10 halaman tidak memotongnya. Tidak ada makro inset, ghosting, dissolve, UI/watermark atau klaim angka baru.
 
 Referensi setiap varian: adegan terpilih sebagai edit target; foto Tank asli/detail soket untuk bentuk produk; Athena hanya untuk posisi panel bagian dalam, tidak menyalin bodi/warna Athena; lampiran SuperCharge sebagai acuan hardware; foto charger portabel Victory hanya untuk perangkat, tidak menyalin garasi putih.
+
+</details>
+
+
+### 7.7 Port home charger di bawah jok — 17 Nov 2026
+
+- **Arahan user:** port charger rumah berbeda dari SuperCharge; letak yang benar **di bawah jok**. Posisi dashboard kiri tetap khusus SuperCharge.
+- Dua file `tank-charging-card2` desktop/mobile diedit dengan imagegen bawaan: sambungan/kabel di dashboard dilepas dan cap SuperCharge ditutup; kabel charger rumah dirutekan ke sambungan di bawah jok. Jok dibuat sedikit terbuka, sambungan berada dalam bayangan di bawah bibir jok. Bentuk muka konektor/pinout dan isi baterai tidak dikarang karena tidak tersedia foto detailnya.
+- Motor utuh, posisi/komposisi, perangkat listrik, lokasi SPKLU mini tepi aspal, latar bukit dan pencahayaan warm dipertahankan. Seluruh perangkat tetap masuk crop tablet dan mobile.
+- Overview diperiksa: SuperCharge terhubung ke dashboard, sementara kabel charger rumah tergulung dan tidak terhubung ke motor, sehingga overview tidak perlu diubah. Seluruh 36 aset lainnya dipertahankan.
+- Hanya `tank.productPage.chargingHighlight2.imageAlt` pada ID/EN diperbarui untuk menyebut port bawah jok. Copy lain, sembilan usulan §5.3, SEO, shared UI dan flag peluncuran tetap.
+- **Status:** selesai dipasang dan lolos QA. `NEXT_TELEMETRY_DISABLED=1 npm run build` berhasil, dengan dua warning shared structure yang sudah ada. Browser produksi ID/EN pada lebar360,768,1440 memuat varian gambar yang sesuai, alt bawah jok benar, HTTP200 dan tanpa overflow horizontal. Screenshot mobile/tablet diperiksa: seluruh motor, charger, sumber listrik dan kabel tetap terlihat. Kedua file lolos dimensi/anggaran byte, sRGB, opaque dan tanpa EXIF; 36 aset lainnya identik byte dengan snapshot sebelum koreksi ini.
+
+| File final | Dimensi | KiB | q | Master PNG |
+|---|---:|---:|---:|---|
+| `public/tank/tank-charging-card2-mobile.webp` | 768×960 | 142.0 | 80 | `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/exec-7d1318a2-4a5e-4457-94a8-586d3dcc9ee3.png` |
+| `public/tank/tank-charging-card2.webp` | 1920×706 | 298.5 | 83 | `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/exec-cc0a3b6d-bc16-4514-8e5b-a13c0067986c.png` |
+
+<details>
+<summary>Prompt imagegen bawaan — koreksi koneksi home charger</summary>
+
+Edit target: master home charging desktop/mobile pada §7.6. Blok edit yang sama dipakai untuk keduanya:
+
+```text
+Use case: precise-object-edit. Make ONE narrowly targeted correction to this existing professional50mm warm late-afternoon photograph of the grey WEDISON TANK scooter charging with a compact black HOME CHARGER.
+USER HARDWARE CORRECTION: the HOME CHARGER connects UNDER THE SEAT (beneath the saddle), a DIFFERENT charging inlet from the SuperCharge inlet on the left inner dashboard. The existing HOME cable plugged into the dashboard is WRONG.
+EDIT ONLY THE CHARGING CONNECTION: remove the plug/cable from the dashboard and CLOSE the original SuperCharge inlet's protective cap there. Keep that dashboard inlet in its original place, closed and unused. Reroute the same black portable charger OUTPUT lead naturally over the pavement to the motorcycle's UNDER-SEAT area, then up the near side into a discreet connection directly BENEATH the saddle. Gently lift the REAR edge of the ORIGINAL saddle just slightly ajar so the cable clearly disappears into the dark space UNDER the seat. Preserve the original saddle shape/upholstery, front mounting and entire original seat/body geometry. The plug itself is mostly obscured by the seat lip/shadow; do NOT invent connector face/pin details, battery internals, charging standards, new sockets or a big external adaptor. No SuperCharge white pistol handle on this home-charging lead. There must be NO cable or plug at the dashboard, headlights, footboard or front outer fairing. Cable must not intersect wheels, panels or stand; realistic gentle sag and ground contact, clear physical path from portable charger to beneath seat.
+PRESERVE EVERYTHING ELSE EXACTLY: whole original gunmetal Tank, original alloy wheels/street tyres, front and side cage, rack/tall backrest, decals only WEDISON/TANK, lights, stand, camera angle and subject size/placement. Same compact black home charger on service ledge and mains lead plugged into real covered outlet on the utility column; same meter/cabinet/conduit, pavilion, marked paved roadside bay, asphalt highway/guardrail and rocky hills. Same slightly warm natural dramatic sunlight,50mm lens, photographic materials, optical depth of field and shadows. No new people, charging pedestal, vehicle accessories, labels, UI, watermarks or claimed numbers.
+Keep the motorcycle exactly as in the reference photos: same body shape, panels, lights, mirrors, wheels, decals, colour and proportions. Do not invent new parts. Keep the ENTIRE motorcycle solid and completely inside frame with BOTH wheels, handlebar, rack/backrest, stand and slightly raised saddle. No cropped/faded/dissolved body parts.
+```
+
+Framing masing-masing varian:
+
+- `tank-charging-card2`:  retain existing ultrawide2.72:1 composition, target1920x706. Whole motorcycle AND portable charger, outlet/meter/cabinet remain grouped within CENTRAL x26–74%, including full cable path. Do not zoom in or move group to edges, because tablet crops to central54% image width.
+- `tank-charging-card2-mobile`:  retain existing portrait4:5 composition, target768x960. Whole motorcycle, raised seat, charger, outlet and cable remain within central x12–88%, y29–71%, preserving enough real sky and pavement. Do not zoom in or crop product.
 
 </details>
 

@@ -2014,7 +2014,7 @@ export const en = {
   "tank.productPage.chargingHighlight1.imageAlt":
     "Wedison Tank connected through its left dashboard inlet to a SuperCharge station at a paved roadside charging stop",
   "tank.productPage.chargingHighlight2.imageAlt":
-    "Wedison Tank connected to a home charger at a paved roadside rest stop with electrical facilities and rocky hills behind",
+    "Wedison Tank connected to a home charger through its under-seat port at a paved roadside rest stop",
 
   // Language
   language: "English",
