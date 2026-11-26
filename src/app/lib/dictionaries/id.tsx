@@ -2024,17 +2024,17 @@ export const id = {
   "tank.productPage.productOverview.imageAlt":
     "Wedison Tank abu-abu tampak samping utuh di jalur berbatu saat sore",
   "tank.productPage.productHighlight1.imageAlt":
-    "Wedison Tank utuh dari sudut belakang, menonjolkan rak dan sandaran penumpang di alam terbuka",
+    "Wedison Tank utuh dengan jok bergaris, rak dan sandaran penumpang di jalur berbatu",
   "tank.productPage.productHighlight2.imageAlt":
     "Wedison Tank utuh dari sudut depan, menonjolkan rangka pelindung dan lampu di jalur berbatu",
   "tank.productPage.productHighlight3.imageAlt":
-    "Wedison Tank utuh dari sudut belakang kiri, dengan port SuperCharge terbuka di dashboard kiri bagian dalam",
+    "Wedison Tank utuh dengan port SuperCharge terbuka di bawah kompartemen kiri dashboard",
   "tank.productPage.chargingOverview.imageAlt":
-    "Wedison Tank di SPKLU mini tepi jalan aspal dengan stasiun SuperCharge, charger rumah, dan latar bukit berbatu",
+    "Wedison Tank terhubung ke SuperCharge di SPKLU mini tepi jalan aspal, dengan charger rumah berkabel tergulung",
   "tank.productPage.chargingHighlight1.imageAlt":
-    "Wedison Tank terhubung ke stasiun SuperCharge melalui port dashboard kiri di SPKLU mini tepi jalan aspal",
+    "Wedison Tank terhubung ke SuperCharge melalui port di bawah kompartemen kiri dashboard di SPKLU mini tepi jalan",
   "tank.productPage.chargingHighlight2.imageAlt":
-    "Wedison Tank terhubung ke charger rumah melalui port di bawah jok di area istirahat tepi jalan aspal",
+    "Wedison Tank terhubung ke charger rumah melalui port pada panel depan dudukan jok, dengan jok tetap tertutup",
 
   // Language
   language: "Bahasa Indonesia",

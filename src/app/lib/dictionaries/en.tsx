@@ -2004,17 +2004,17 @@ export const en = {
   "tank.productPage.productOverview.imageAlt":
     "Full side view of a grey Wedison Tank on a rocky trail in evening light",
   "tank.productPage.productHighlight1.imageAlt":
-    "Complete Wedison Tank from a rear angle, highlighting the rack and passenger backrest outdoors",
+    "Complete Wedison Tank with a ribbed seat, rear rack and passenger backrest on a rocky trail",
   "tank.productPage.productHighlight2.imageAlt":
     "Complete Wedison Tank from a front angle, highlighting the protective frame and lights on a rocky trail",
   "tank.productPage.productHighlight3.imageAlt":
-    "Complete Wedison Tank from the rear left, with the SuperCharge inlet open on the left inner dashboard",
+    "Complete Wedison Tank with the SuperCharge inlet open below the left dashboard cubby",
   "tank.productPage.chargingOverview.imageAlt":
-    "Wedison Tank at a small roadside EV charging stop with a SuperCharge station, home charger and rocky hills behind",
+    "Wedison Tank connected to SuperCharge at a paved roadside charging stop, with a coiled home-charger lead nearby",
   "tank.productPage.chargingHighlight1.imageAlt":
-    "Wedison Tank connected through its left dashboard inlet to a SuperCharge station at a paved roadside charging stop",
+    "Wedison Tank connected to SuperCharge through the inlet below the left dashboard cubby at a roadside charging stop",
   "tank.productPage.chargingHighlight2.imageAlt":
-    "Wedison Tank connected to a home charger through its under-seat port at a paved roadside rest stop",
+    "Wedison Tank connected to a home charger through the socket on the front of the seat base, with the saddle closed",
 
   // Language
   language: "English",
