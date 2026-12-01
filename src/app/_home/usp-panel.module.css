@@ -1,0 +1,190 @@
+/*
+ * USP "15 95 50 8" — panel instrumen.
+ *
+ * Prinsip animasi (lihat docs/redesign/DESIGN.md §5):
+ * - Markup default = KEADAAN AKHIR. Tanpa JS / reduced motion, semua angka & instrumen langsung
+ *   tampil final; animasi tidak pernah menyembunyikan konten.
+ * - JS memberi data-state="armed" (posisi awal, tanpa transisi) hanya bila section masih di luar
+ *   layar, lalu "on" per item saat item masuk viewport -> transisi ke keadaan akhir, sekali saja.
+ * - Hanya transform / opacity / stroke-dasharray / fill yang dianimasikan.
+ */
+
+.section {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Skala ukur di atas tiap item (garis + tick kecil + tick utama) ---------- */
+.rule {
+  position: relative;
+  height: 14px;
+  transform-origin: left center;
+}
+.rule::before {
+  /* tick kecil berulang */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    to right,
+    color-mix(in oklab, var(--foreground) 22%, transparent) 0 1px,
+    transparent 1px 10px
+  );
+}
+.rule::after {
+  /* garis dasar */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: color-mix(in oklab, var(--foreground) 28%, transparent);
+}
+.majorTick {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 14px;
+  background: var(--primary);
+}
+
+/* ---------- Angka odometer ---------- */
+.number {
+  font-size: clamp(3rem, 5.4vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.digit {
+  position: relative;
+  display: inline-block;
+  height: 1em;
+  /* clip vertikal saja: digit yang lebih lebar boleh sedikit melebar saat berputar */
+  overflow-x: visible;
+  overflow-y: clip;
+}
+.item[data-state] .digit {
+  /* tepi atas/bawah memudar saat berputar, seperti jendela odometer */
+  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent);
+}
+.digitSizer {
+  visibility: hidden;
+}
+.strip {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* --to = indeks digit tujuan di strip 0-9,0-9 */
+  transform: translate(-50%, calc(var(--to) * -1em));
+}
+.strip > span {
+  height: 1em;
+}
+
+/* ---------- Instrumen ---------- */
+.instrument {
+  height: 2.75rem;
+  width: auto;
+  overflow: visible;
+}
+.dialArc {
+  stroke-dasharray: 15 60;
+}
+.dialHand {
+  transform-box: view-box;
+  transform-origin: 24px 24px;
+  transform: rotate(90deg);
+}
+.cell {
+  fill: color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+.cell[data-lit] {
+  fill: var(--primary);
+}
+.water {
+  transform: translateY(0);
+}
+.year {
+  fill: color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+.year[data-lit] {
+  fill: var(--primary);
+}
+
+/* ================= ARMED: posisi awal (tanpa transisi) ================= */
+.item[data-state="armed"] .rule {
+  transform: scaleX(0);
+}
+.item[data-state="armed"] .strip {
+  transform: translate(-50%, 0);
+}
+.item[data-state="armed"] .dialArc {
+  stroke-dasharray: 0 60;
+}
+.item[data-state="armed"] .dialHand {
+  transform: rotate(0deg);
+}
+.item[data-state="armed"] .cell[data-lit]:not([data-base]) {
+  fill: color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+.item[data-state="armed"] .water {
+  transform: translateY(38px);
+}
+.item[data-state="armed"] .year[data-lit] {
+  fill: color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+.item[data-state="armed"] .copy {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* ================= ON: transisi ke keadaan akhir ================= */
+.item[data-state="on"] .rule {
+  transition: transform 900ms var(--ease) var(--d);
+}
+.item[data-state="on"] .strip {
+  transition: transform 1500ms var(--ease) calc(var(--d) + 120ms + var(--k) * 90ms);
+}
+.item[data-state="on"] .dialArc {
+  transition: stroke-dasharray 1200ms var(--ease) calc(var(--d) + 450ms);
+}
+.item[data-state="on"] .dialHand {
+  transition: transform 1200ms var(--ease) calc(var(--d) + 450ms);
+}
+.item[data-state="on"] .cell {
+  transition: fill 220ms linear calc(var(--d) + 450ms + var(--k) * 45ms);
+}
+.item[data-state="on"] .water {
+  transition: transform 1600ms var(--ease) calc(var(--d) + 450ms);
+}
+.item[data-state="on"] .year {
+  transition: fill 260ms linear calc(var(--d) + 450ms + var(--k) * 110ms);
+}
+.item[data-state="on"] .copy {
+  transition:
+    opacity 700ms var(--ease) calc(var(--d) + 300ms),
+    transform 700ms var(--ease) calc(var(--d) + 300ms);
+}
+
+/* Di mobile tiap item terpicu sendiri saat masuk layar -> stagger antar-item tidak perlu. */
+@media (max-width: 767px) {
+  .item {
+    --d: 0ms !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item[data-state] .rule,
+  .item[data-state] .strip,
+  .item[data-state] .dialArc,
+  .item[data-state] .dialHand,
+  .item[data-state] .cell,
+  .item[data-state] .water,
+  .item[data-state] .year,
+  .item[data-state] .copy {
+    transition: none;
+  }
+}
