@@ -229,7 +229,7 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
       <CompareStructure embedded initialColumns={[motorType]} />
 
       {/* ============ BROSUR (sekunder, sengaja kalem) ============ */}
-      <BrochureStrip motorType={motorType} />
+      <BrochureStrip />
 
       {/* ============ USER MANUAL ============ */}
       <UserManualSection
@@ -282,20 +282,18 @@ function FeatureBlock({
 }
 
 /**
- * Brosur PDF per model. Sengaja dibuat sebagai strip tipis (bukan section penuh) supaya tidak
- * bersaing dengan konten utama; letaknya di dekat Buku Panduan karena sama-sama dokumen.
+ * Satu brosur untuk seluruh model (berisi semua model + SuperCharge + garansi), dipakai di
+ * semua halaman produk. Sengaja strip tipis (bukan section penuh) supaya tidak bersaing dengan
+ * konten utama; letaknya di dekat Buku Panduan karena sama-sama dokumen.
+ * Versi web dikompres dari file cetak (gambar di-resample, teks/vektor utuh). Saat brosur
+ * diganti: pakai nama file baru agar cache browser/CDN tidak menyajikan versi lama, lalu
+ * perbarui ukurannya di sini.
  */
-const MODEL_NAME: Record<string, string> = {
-  bees: "Bees",
-  athena: "Athena",
-  victory: "Victory",
-  edpower: "EdPower",
-};
+const BROCHURE = { href: "/brochure/wedison-brochure.pdf", sizeMb: 4.4 };
 
-function BrochureStrip({ motorType }: { motorType: string }) {
-  const { t } = useLanguage();
-  // hero.title ditulis kapital (BEES) untuk display; kalimat butuh nama model biasa.
-  const model = `Wedison ${MODEL_NAME[motorType] ?? motorType}`;
+function BrochureStrip() {
+  const { t, language } = useLanguage();
+  const size = `PDF · ${BROCHURE.sizeMb.toLocaleString(language === "en" ? "en-US" : "id-ID")} MB`;
   return (
     <section className="main-container py-6 sm:py-8">
       <Reveal
@@ -308,8 +306,11 @@ function BrochureStrip({ motorType }: { motorType: string }) {
             aria-hidden
           />
           <div>
-            <h2 className="text-base font-semibold tracking-tight text-foreground">
-              {t("product.brochure.title").replace("{model}", model)}
+            <h2 className="flex flex-wrap items-baseline gap-x-2 text-base font-semibold tracking-tight text-foreground">
+              {t("product.brochure.title")}
+              <span className="font-mono text-[11px] font-normal tracking-wide text-muted-foreground">
+                {size}
+              </span>
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
               {t("product.brochure.desc")}
@@ -323,7 +324,7 @@ function BrochureStrip({ motorType }: { motorType: string }) {
           className="self-start sm:self-auto"
         >
           <a
-            href={`/brochure/brochure-${motorType}.pdf`}
+            href={BROCHURE.href}
             target="_blank"
             rel="noopener noreferrer"
           >
