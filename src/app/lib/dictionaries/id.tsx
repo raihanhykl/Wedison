@@ -43,9 +43,9 @@ export const id = {
   "btn.testRide.product": "Jadwalkan Test Ride",
   "btn.testRide.short": "Jadwalkan Test Ride",
   "btn.findShowroom": "Cari Showroom Terdekat",
-  "product.brochure.title": "Brosur {model}",
+  "product.brochure.title": "Brosur Wedison",
   "product.brochure.desc":
-    "Spesifikasi lengkap dan fitur unggulan dalam satu PDF, praktis untuk disimpan atau dibagikan.",
+    "Semua model Wedison, SuperCharge, dan garansi dalam satu brosur. Praktis untuk membandingkan, menyimpan, atau berbagi.",
   "product.colors.title": "Pilih Warna {model} Anda",
   "product.colors.desc":
     "Tersedia {count} pilihan warna. Ketuk salah satu untuk melihat tampilannya.",

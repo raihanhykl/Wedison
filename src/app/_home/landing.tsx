@@ -30,6 +30,7 @@ import { pick, rupiahShort, type StartingPrice } from "@/lib/pricing/select";
 import type { ProductId } from "@/lib/pricing/types";
 import { whatsappUrl } from "@/lib/seo/site";
 import SuperChargeMapSection from "./supercharge-map-section";
+import UspPanel from "./usp-panel";
 import type { Site } from "@/app/[locale]/super-charge/locations/types";
 import hero from "./home-hero.module.css";
 
@@ -164,9 +165,9 @@ const COPY: Record<Lang, Record<string, string>> = {
 
     familyLabel: "Jajaran Model",
     from: "Mulai",
-    familyTitle: "Empat model. Satu standar kualitas.",
+    familyTitle: "Beda karakter, satu standar kualitas.",
     familySub:
-      "Karakter dan peruntukannya berbeda, tetapi semuanya dirancang dan dirakit dengan standar yang sama.",
+      "Pilih yang paling pas dengan keseharian Anda. Semuanya dirancang dan dirakit dengan standar yang sama.",
     learn: "Jelajahi",
     Commute: "Harian",
     Style: "Gaya",
@@ -239,9 +240,9 @@ const COPY: Record<Lang, Record<string, string>> = {
 
     familyLabel: "The Lineup",
     from: "From",
-    familyTitle: "Four motorcycles, one standard.",
+    familyTitle: "Different characters, one standard.",
     familySub:
-      "Distinct characters for different needs, all built to the same standard.",
+      "Pick the one that fits your day. Every model is designed and built to the same standard.",
     learn: "Explore",
     Commute: "Commute",
     Style: "Style",
@@ -436,6 +437,9 @@ export default function Landing({
 
       {/* Sticky quick-action bar dihapus: keempat tautannya (Test Ride, Bandingkan,
           SuperCharge, Showroom) kini semuanya sudah ada di navbar. */}
+
+      {/* ============ USP 15 95 50 8 (panel instrumen) ============ */}
+      <UspPanel />
 
       {/* ============ ELECTRIC FAMILY (immersive cards) ============ */}
       <section
