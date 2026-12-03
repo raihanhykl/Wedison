@@ -34,7 +34,9 @@ const paint = (model: ProductId, slug: string, id: string, en: string, hex: stri
   src: `/paints/${model}-${file}-${finish}.webp`,
 });
 
-export const PRODUCT_PAINTS: Record<ProductId, ModelPaints> = {
+// Model tanpa entri (mis. Bees Pro & Tank sebelum nama warna resmi + aset cutout tersedia) →
+// color picker tidak dirender dan JSON-LD tidak mencantumkan warna.
+export const PRODUCT_PAINTS: Partial<Record<ProductId, ModelPaints>> = {
   athena: {
     aspectRatio: 1100 / 924,
     paints: [
@@ -77,13 +79,20 @@ export const PRODUCT_PAINTS: Record<ProductId, ModelPaints> = {
   },
 };
 
+const NO_PAINTS: ModelPaints = { aspectRatio: 1, paints: [] };
+
 export function paintsFor(model: ProductId): ModelPaints {
-  return PRODUCT_PAINTS[model];
+  return PRODUCT_PAINTS[model] ?? NO_PAINTS;
+}
+
+/** Color picker baru bermakna bila ada minimal dua warna. */
+export function hasPaints(model: ProductId): boolean {
+  return paintsFor(model).paints.length >= 2;
 }
 
 /** Nama warna untuk JSON-LD `Product.color`; finish doff disebut agar tiap nama unik. */
 export function paintNames(model: ProductId, locale: "id" | "en"): string[] {
-  return PRODUCT_PAINTS[model].paints.map((p) => {
+  return paintsFor(model).paints.map((p) => {
     const name = p.name[locale];
     if (p.finish !== "matte") return name;
     return locale === "en" ? `Matte ${name}` : `${name} Doff`;

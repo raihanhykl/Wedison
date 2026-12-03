@@ -18,8 +18,9 @@ import { LocaleLink } from "@/components/locale-link";
 import { ArtDirectedImage } from "@/components/art-directed-image";
 import { PricingSection } from "./pricing-section";
 import { ColorPicker } from "./color-picker";
+import { hasPaints } from "@/lib/product-paints";
 import type { PublicPricing } from "@/lib/pricing/types";
-import { isProductId } from "@/lib/pricing/select";
+import { PRODUCTS, PRODUCT_NAMES, isProductId } from "@/lib/products/catalog";
 
 type Props = {
   motorType: string;
@@ -71,6 +72,7 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
   }, [inView]);
 
   if (!product) return null;
+  const meta = isProductId(motorType) ? PRODUCTS[motorType] : null;
 
   const kicker =
     language === "id" ? "Motor Listrik Wedison" : "Wedison Electric";
@@ -178,7 +180,7 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
       </section>
 
       {/* ============ PILIHAN WARNA ============ */}
-      {isProductId(motorType) && <ColorPicker model={motorType} />}
+      {isProductId(motorType) && hasPaints(motorType) && <ColorPicker model={motorType} />}
 
       {/* ============ HARGA & SKEMA (modul Pricing) ============ */}
       {pricing && isProductId(motorType) && <PricingSection model={motorType} pricing={pricing} />}
@@ -229,13 +231,15 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
       <CompareStructure embedded initialColumns={[motorType]} />
 
       {/* ============ BROSUR (sekunder, sengaja kalem) ============ */}
-      <BrochureStrip motorType={motorType} />
+      {meta?.brochure && <BrochureStrip motorType={motorType} />}
 
-      {/* ============ USER MANUAL ============ */}
-      <UserManualSection
-        variant="single"
-        motorType={motorType as "bees" | "athena" | "victory" | "edpower"}
-      />
+      {/* ============ USER MANUAL (hanya model yang PDF-nya sudah ada) ============ */}
+      {meta?.manual && (
+        <UserManualSection
+          variant="single"
+          motorType={motorType as "bees" | "athena" | "victory" | "edpower"}
+        />
+      )}
     </div>
   );
 }
@@ -285,17 +289,10 @@ function FeatureBlock({
  * Brosur PDF per model. Sengaja dibuat sebagai strip tipis (bukan section penuh) supaya tidak
  * bersaing dengan konten utama; letaknya di dekat Buku Panduan karena sama-sama dokumen.
  */
-const MODEL_NAME: Record<string, string> = {
-  bees: "Bees",
-  athena: "Athena",
-  victory: "Victory",
-  edpower: "EdPower",
-};
-
 function BrochureStrip({ motorType }: { motorType: string }) {
   const { t } = useLanguage();
   // hero.title ditulis kapital (BEES) untuk display; kalimat butuh nama model biasa.
-  const model = `Wedison ${MODEL_NAME[motorType] ?? motorType}`;
+  const model = `Wedison ${isProductId(motorType) ? PRODUCT_NAMES[motorType] : motorType}`;
   return (
     <section className="main-container py-6 sm:py-8">
       <Reveal
