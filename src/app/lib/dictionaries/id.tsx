@@ -99,12 +99,14 @@ export const id = {
   "nav.menu.models": "Produk",
   "nav.menu.services": "Layanan",
   "nav.menu.company": "Perusahaan",
-  "nav.models.hint": "Empat model, satu jaringan pengisian yang sama.",
+  "nav.models.hint": "{count} model, satu jaringan pengisian yang sama.",
   "nav.models.compare": "Bandingkan semua model",
   "nav.models.all": "Lihat semua model",
   "nav.model.bees.tagline": "Ringkas dan lincah",
   "nav.model.athena.tagline": "Klasik dan nyaman",
   "nav.model.victory.tagline": "Sporty dan bertenaga",
+  "nav.model.bees-pro.tagline": "Tajam dan sporty",
+  "nav.model.tank.tagline": "Kokoh dan serbaguna",
   "nav.model.edpower.tagline": "Tangguh untuk jarak jauh",
   "nav.superCharge.network": "Jaringan SuperCharge",
   "nav.superCharge.network.description":
@@ -226,7 +228,7 @@ export const id = {
   "products.title": "Motor Listrik",
   "products.titleHighlight": "Wedison",
   "products.description":
-    "Empat model dengan karakter berbeda, dari komuter ringkas untuk jalanan kota hingga maxi-scooter untuk perjalanan jauh.",
+    "{count} model dengan karakter berbeda, dari komuter ringkas untuk jalanan kota hingga maxi-scooter untuk perjalanan jauh.",
   "products.learnMore": "Pelajari Lebih Lanjut",
   "products.orderNow": "Pesan Sekarang",
   "products.range": "Jarak Tempuh",
@@ -930,6 +932,195 @@ export const id = {
   "victory.specs.tire.rearTire": "100/80-14",
   "victory.specs.suspension.frontSuspension": "Hidrolik Teleskopik",
   "victory.specs.suspension.rearSuspension": "Hidrolik Teleskopik",
+
+  // ===================== BEES PRO (pra-peluncuran) =====================
+  // Copy draf Claude 2026-11-16, menunggu verifikasi Codex (docs/new-products/CODEX-BRIEF.md).
+  // Angka spesifikasi = "-" sampai data resmi tersedia; JANGAN diisi tebakan.
+  "bees-pro.productPage.hero.imageAlt":
+    "Wedison Bees Pro hitam di studio gelap dengan garis lampu vertikal",
+  "bees-pro.productPage.hero.title": "BEES PRO",
+  "bees-pro.productPage.hero.description": "Garis tegas. Kehadiran yang sporty.",
+
+  "bees-pro.productPage.techSpecs1.title": "-",
+  "bees-pro.productPage.techSpecs1.unit": "km",
+  "bees-pro.productPage.techSpecs1.desc": "Jarak Tempuh",
+
+  "bees-pro.productPage.techSpecs2.title": 15,
+  "bees-pro.productPage.techSpecs2.unit": "menit",
+  "bees-pro.productPage.techSpecs2.desc":
+    "Isi daya 15% ke 95% dengan SuperCharge",
+
+  "bees-pro.productPage.techSpecs3.title": "-",
+  "bees-pro.productPage.techSpecs3.unit": "km/jam",
+  "bees-pro.productPage.techSpecs3.desc": "Kecepatan Maksimum",
+
+  "bees-pro.productPage.productOverview.imageAlt":
+    "Wedison Bees Pro hitam tampak samping di depan dinding beton",
+  "bees-pro.productPage.productOverview.title": "Sporty di Setiap Sudut",
+  "bees-pro.productPage.productOverview.description":
+    "Bees Pro dirancang untuk Anda yang ingin tampil tegas di jalanan kota. Garis bodinya tajam, detailnya rapi, dan baterainya siap diisi ulang di SuperCharge saat jadwal sedang padat. Satu motor untuk rutinitas harian maupun rencana yang datang mendadak.",
+
+  "bees-pro.productPage.productHighlight1.imageAlt":
+    "Panel instrumen digital Bees Pro menampilkan kecepatan dan mode berkendara",
+  "bees-pro.productPage.productHighlight1.title":
+    "Panel Instrumen yang Mudah Dibaca",
+  "bees-pro.productPage.productHighlight1.description":
+    "Kecepatan, sisa baterai, dan mode berkendara tampil jelas di layar digital. Semua informasi penting terbaca dalam sekali lirik.",
+
+  "bees-pro.productPage.productHighlight2.imageAlt":
+    "Jok Bees Pro dengan jahitan merah dan lampu belakang LED",
+  "bees-pro.productPage.productHighlight2.title": "Detail yang Dibuat Teliti",
+  "bees-pro.productPage.productHighlight2.description":
+    "Jok dengan jahitan kontras merah dan lampu belakang LED bersudut tajam. Bees Pro terlihat rapi dari depan sampai belakang.",
+
+  "bees-pro.productPage.productHighlight3.imageAlt":
+    "Tampilan dekat port SuperCharge Bees Pro",
+  "bees-pro.productPage.productHighlight3.title": "Siap SuperCharge",
+  "bees-pro.productPage.productHighlight3.description":
+    "Isi daya dari 15% ke 95% dalam 15 menit di SuperCharge, atau colokkan di rumah saat Anda tidak sedang terburu-buru.",
+
+  "bees-pro.productPage.chargingOverview.imageAlt":
+    "Bees Pro tampak depan di garasi putih, di antara charger rumah dan stasiun SuperCharge",
+  "bees-pro.productPage.chargingOverview.title": "Dua Cara Mengisi Daya",
+  "bees-pro.productPage.chargingOverview.description":
+    "Mampir ke SuperCharge saat waktu terbatas, atau isi perlahan di rumah saat Anda beristirahat. Bees Pro siap untuk keduanya.",
+
+  "bees-pro.productPage.chargingHighlight1.imageAlt":
+    "Bees Pro di stasiun SuperCharge Wedison, kabel terhubung",
+  "bees-pro.productPage.chargingHighlight1.title": "SuperCharge dalam 15 Menit",
+  "bees-pro.productPage.chargingHighlight1.description": (
+    <>
+      Dari 15% ke 95% dalam 15 menit, cukup untuk jeda kopi di tengah hari yang
+      padat. Tersedia di showroom Jakarta, Bandung Barat, dan Bekasi.{" "}
+      <LocaleLink href="/super-charge" className="underline text-primary">
+        Pelajari Lebih Lanjut
+      </LocaleLink>
+    </>
+  ),
+
+  "bees-pro.productPage.chargingHighlight2.imageAlt":
+    "Bees Pro terhubung ke charger rumah di garasi putih",
+  "bees-pro.productPage.chargingHighlight2.title": "Isi Daya Harian di Rumah",
+  "bees-pro.productPage.chargingHighlight2.description":
+    "Colokkan di rumah saat Anda beristirahat, lalu lanjutkan aktivitas tanpa perlu mampir ke mana-mana.",
+
+  "bees-pro.specs.engine.motorType": "-",
+  "bees-pro.specs.engine.motorPower": "-",
+  "bees-pro.specs.engine.topSpeed": "-",
+  "bees-pro.specs.engine.acceleration": "-",
+  "bees-pro.specs.battery.batteryType": "-",
+  "bees-pro.specs.battery.batteryCapacity": "-",
+  "bees-pro.specs.battery.voltage": "-",
+  "bees-pro.specs.battery.chargingTimeSuperCharge": "15 menit",
+  "bees-pro.specs.battery.chargingTimeHome": "-",
+  "bees-pro.specs.battery.range": "-",
+  "bees-pro.specs.brake.frontBrake": "-",
+  "bees-pro.specs.brake.rearBrake": "-",
+  "bees-pro.specs.brake.cbsSupport": "-",
+  "bees-pro.specs.dimension.length": "-",
+  "bees-pro.specs.dimension.width": "-",
+  "bees-pro.specs.dimension.height": "-",
+  "bees-pro.specs.dimension.wheelbase": "-",
+  "bees-pro.specs.dimension.groundClearance": "-",
+  "bees-pro.specs.dimension.seatHeight": "-",
+  "bees-pro.specs.dimension.weight": "-",
+  "bees-pro.specs.tire.frontTire": "-",
+  "bees-pro.specs.tire.rearTire": "-",
+  "bees-pro.specs.suspension.frontSuspension": "-",
+  "bees-pro.specs.suspension.rearSuspension": "-",
+
+  // ===================== TANK (pra-peluncuran) =====================
+  "tank.productPage.hero.imageAlt":
+    "Pengendara Wedison Tank abu-abu di jalur berbatu dengan cahaya sore hangat dan debu tipis",
+  "tank.productPage.hero.title": "TANK",
+  "tank.productPage.hero.description":
+    "Karakter tangguh. Fungsional di setiap detail.",
+
+  "tank.productPage.techSpecs1.title": "-",
+  "tank.productPage.techSpecs1.unit": "km",
+  "tank.productPage.techSpecs1.desc": "Jarak Tempuh",
+
+  "tank.productPage.techSpecs2.title": 15,
+  "tank.productPage.techSpecs2.unit": "menit",
+  "tank.productPage.techSpecs2.desc": "Isi daya 15% ke 95% dengan SuperCharge",
+
+  "tank.productPage.techSpecs3.title": "-",
+  "tank.productPage.techSpecs3.unit": "km/jam",
+  "tank.productPage.techSpecs3.desc": "Kecepatan Maksimum",
+
+  "tank.productPage.productOverview.imageAlt":
+    "Wedison Tank abu-abu tampak samping utuh di jalur berbatu saat sore",
+  "tank.productPage.productOverview.title": "Dibuat untuk Bekerja Keras",
+  "tank.productPage.productOverview.description":
+    "Tank dirancang untuk Anda yang membawa lebih banyak setiap hari: barang dagangan, perlengkapan kerja, atau bekal perjalanan. Rak belakang, sandaran penumpang, dan rangka pelindung sudah menjadi bagian dari desainnya, sementara SuperCharge membuat jeda pengisian tetap singkat.",
+
+  "tank.productPage.productHighlight1.imageAlt":
+    "Wedison Tank utuh dengan jok bergaris, rak dan sandaran penumpang di jalur berbatu",
+  "tank.productPage.productHighlight1.title": "Rak Belakang untuk Muatan Harian",
+  "tank.productPage.productHighlight1.description":
+    "Rak yang kokoh di bagian belakang siap menampung boks, keranjang, atau tas besar. Sandaran penumpang tetap terpasang, jadi Anda tidak perlu memilih antara barang dan boncengan.",
+
+  "tank.productPage.productHighlight2.imageAlt":
+    "Wedison Tank utuh dari sudut depan, menonjolkan rangka pelindung dan lampu di jalur berbatu",
+  "tank.productPage.productHighlight2.title": "Rangka Pelindung di Sekeliling Bodi",
+  "tank.productPage.productHighlight2.description":
+    "Rangka pelindung di depan dan samping membantu menjaga bodi dari benturan ringan, saat parkir di tempat sempit maupun saat melintasi jalan yang kurang mulus.",
+
+  "tank.productPage.productHighlight3.imageAlt":
+    "Wedison Tank utuh dengan port SuperCharge terbuka di bawah kompartemen kiri dashboard",
+  "tank.productPage.productHighlight3.title": "Siap SuperCharge",
+  "tank.productPage.productHighlight3.description":
+    "Isi daya dari 15% ke 95% dalam 15 menit di SuperCharge. Jeda singkat, lalu kembali bekerja.",
+
+  "tank.productPage.chargingOverview.imageAlt":
+    "Wedison Tank terhubung ke SuperCharge di SPKLU mini tepi jalan aspal, dengan charger rumah berkabel tergulung",
+  "tank.productPage.chargingOverview.title": "Isi Daya Tanpa Mengganggu Jadwal",
+  "tank.productPage.chargingOverview.description":
+    "Saat jadwal sedang padat, SuperCharge di showroom Wedison mengisi baterai dalam 15 menit. Di luar jam kerja, cukup isi daya di rumah.",
+
+  "tank.productPage.chargingHighlight1.imageAlt":
+    "Wedison Tank terhubung ke SuperCharge melalui port di bawah kompartemen kiri dashboard di SPKLU mini tepi jalan",
+  "tank.productPage.chargingHighlight1.title": "Jeda 15 Menit, Lanjut Lagi",
+  "tank.productPage.chargingHighlight1.description": (
+    <>
+      Dari 15% ke 95% dalam 15 menit, sementara Anda beristirahat sejenak.
+      Tersedia di showroom Jakarta, Bandung Barat, dan Bekasi.{" "}
+      <LocaleLink href="/super-charge" className="underline text-primary">
+        Pelajari Lebih Lanjut
+      </LocaleLink>
+    </>
+  ),
+
+  "tank.productPage.chargingHighlight2.imageAlt":
+    "Wedison Tank terhubung ke charger rumah melalui port pada panel depan dudukan jok, dengan jok tetap tertutup",
+  "tank.productPage.chargingHighlight2.title": "Isi Daya di Rumah Saat Istirahat",
+  "tank.productPage.chargingHighlight2.description":
+    "Colokkan Tank di rumah setelah hari kerja selesai, dan mulai hari berikutnya dengan baterai terisi.",
+
+  "tank.specs.engine.motorType": "-",
+  "tank.specs.engine.motorPower": "-",
+  "tank.specs.engine.topSpeed": "-",
+  "tank.specs.engine.acceleration": "-",
+  "tank.specs.battery.batteryType": "-",
+  "tank.specs.battery.batteryCapacity": "-",
+  "tank.specs.battery.voltage": "-",
+  "tank.specs.battery.chargingTimeSuperCharge": "15 menit",
+  "tank.specs.battery.chargingTimeHome": "-",
+  "tank.specs.battery.range": "-",
+  "tank.specs.brake.frontBrake": "-",
+  "tank.specs.brake.rearBrake": "-",
+  "tank.specs.brake.cbsSupport": "-",
+  "tank.specs.dimension.length": "-",
+  "tank.specs.dimension.width": "-",
+  "tank.specs.dimension.height": "-",
+  "tank.specs.dimension.wheelbase": "-",
+  "tank.specs.dimension.groundClearance": "-",
+  "tank.specs.dimension.seatHeight": "-",
+  "tank.specs.dimension.weight": "-",
+  "tank.specs.tire.frontTire": "-",
+  "tank.specs.tire.rearTire": "-",
+  "tank.specs.suspension.frontSuspension": "-",
+  "tank.specs.suspension.rearSuspension": "-",
 
   //athena
 
@@ -2017,24 +2208,6 @@ export const id = {
   "baas.cta.primary": "Minta Penawaran via WhatsApp",
   "baas.cta.secondary": "Jadwalkan Test Ride",
   "baas.cta.limited": "Program terbatas waktu dan kuota.",
-
-  // Tank photo descriptions — approved outdoor campaign
-  "tank.productPage.hero.imageAlt":
-    "Pengendara Wedison Tank abu-abu di jalur berbatu dengan cahaya sore hangat dan debu tipis",
-  "tank.productPage.productOverview.imageAlt":
-    "Wedison Tank abu-abu tampak samping utuh di jalur berbatu saat sore",
-  "tank.productPage.productHighlight1.imageAlt":
-    "Wedison Tank utuh dengan jok bergaris, rak dan sandaran penumpang di jalur berbatu",
-  "tank.productPage.productHighlight2.imageAlt":
-    "Wedison Tank utuh dari sudut depan, menonjolkan rangka pelindung dan lampu di jalur berbatu",
-  "tank.productPage.productHighlight3.imageAlt":
-    "Wedison Tank utuh dengan port SuperCharge terbuka di bawah kompartemen kiri dashboard",
-  "tank.productPage.chargingOverview.imageAlt":
-    "Wedison Tank terhubung ke SuperCharge di SPKLU mini tepi jalan aspal, dengan charger rumah berkabel tergulung",
-  "tank.productPage.chargingHighlight1.imageAlt":
-    "Wedison Tank terhubung ke SuperCharge melalui port di bawah kompartemen kiri dashboard di SPKLU mini tepi jalan",
-  "tank.productPage.chargingHighlight2.imageAlt":
-    "Wedison Tank terhubung ke charger rumah melalui port pada panel depan dudukan jok, dengan jok tetap tertutup",
 
   // Language
   language: "Bahasa Indonesia",

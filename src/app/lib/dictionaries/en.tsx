@@ -97,12 +97,14 @@ export const en = {
   "nav.menu.models": "Products",
   "nav.menu.services": "Services",
   "nav.menu.company": "Company",
-  "nav.models.hint": "Four models, one shared charging network.",
+  "nav.models.hint": "{count} models, one shared charging network.",
   "nav.models.compare": "Compare all models",
   "nav.models.all": "View all products",
   "nav.model.bees.tagline": "Compact and agile",
   "nav.model.athena.tagline": "Premium and comfortable",
   "nav.model.victory.tagline": "Style and power",
+  "nav.model.bees-pro.tagline": "Sharp and sporty",
+  "nav.model.tank.tagline": "Rugged and practical",
   "nav.model.edpower.tagline": "Tough, long range",
   "nav.superCharge.network": "SuperCharge Network",
   "nav.superCharge.network.description":
@@ -240,7 +242,7 @@ export const en = {
   "products.title": "Wedison",
   "products.titleHighlight": "Electric Motorcycles",
   "products.description":
-    "Four models for four kinds of riding, from narrow city lanes to longer journeys out of town.",
+    "{count} models for different kinds of riding, from narrow city lanes to longer journeys out of town.",
   "products.learnMore": "Learn More",
   "products.orderNow": "Order Now",
   "products.range": "Range",
@@ -934,6 +936,194 @@ export const en = {
   "victory.specs.tire.rearTire": "100/80-14",
   "victory.specs.suspension.frontSuspension": "Hydraulic Telescopic",
   "victory.specs.suspension.rearSuspension": "Hydraulic Telescopic",
+
+  // ===================== BEES PRO (pre-launch) =====================
+  // Draft copy by Claude 2026-11-16, pending Codex review (docs/new-products/CODEX-BRIEF.md).
+  // Spec figures stay "-" until official data is available; never fill in guesses.
+  "bees-pro.productPage.hero.imageAlt":
+    "Black Wedison Bees Pro in a dark studio with vertical light strips",
+  "bees-pro.productPage.hero.title": "BEES PRO",
+  "bees-pro.productPage.hero.description": "Sharp lines. A sporty presence.",
+
+  "bees-pro.productPage.techSpecs1.title": "-",
+  "bees-pro.productPage.techSpecs1.unit": "km",
+  "bees-pro.productPage.techSpecs1.desc": "Cruising Range",
+
+  "bees-pro.productPage.techSpecs2.title": 15,
+  "bees-pro.productPage.techSpecs2.unit": "minutes",
+  "bees-pro.productPage.techSpecs2.desc":
+    "Charge from 15% to 95% with SuperCharge",
+
+  "bees-pro.productPage.techSpecs3.title": "-",
+  "bees-pro.productPage.techSpecs3.unit": "km/h",
+  "bees-pro.productPage.techSpecs3.desc": "Top Speed",
+
+  "bees-pro.productPage.productOverview.imageAlt":
+    "Black Wedison Bees Pro side view against a concrete wall",
+  "bees-pro.productPage.productOverview.title": "Sporty from Every Angle",
+  "bees-pro.productPage.productOverview.description":
+    "Bees Pro is made for riders who want to stand out on city streets. Its lines are sharp, its details are clean, and its battery is ready for SuperCharge when your day gets busy. One motorcycle for the daily routine and for plans that come up at short notice.",
+
+  "bees-pro.productPage.productHighlight1.imageAlt":
+    "Bees Pro digital instrument panel showing speed and riding mode",
+  "bees-pro.productPage.productHighlight1.title": "An Easy-to-Read Display",
+  "bees-pro.productPage.productHighlight1.description":
+    "Speed, battery level and riding mode are shown clearly on the digital display. Everything you need, in a single glance.",
+
+  "bees-pro.productPage.productHighlight2.imageAlt":
+    "Bees Pro seat with red stitching and LED tail light",
+  "bees-pro.productPage.productHighlight2.title": "Details, Carefully Finished",
+  "bees-pro.productPage.productHighlight2.description":
+    "A seat with red contrast stitching and an angular LED tail light. Bees Pro looks well put together from front to back.",
+
+  "bees-pro.productPage.productHighlight3.imageAlt":
+    "Close-up of the Bees Pro SuperCharge port",
+  "bees-pro.productPage.productHighlight3.title": "SuperCharge Ready",
+  "bees-pro.productPage.productHighlight3.description":
+    "Charge from 15% to 95% in 15 minutes at a SuperCharge station, or plug in at home when you are not in a hurry.",
+
+  "bees-pro.productPage.chargingOverview.imageAlt":
+    "Bees Pro front view in a white garage, between a home charger and a SuperCharge station",
+  "bees-pro.productPage.chargingOverview.title": "Two Ways to Charge",
+  "bees-pro.productPage.chargingOverview.description":
+    "Stop at SuperCharge when time is short, or charge gradually at home while you rest. Bees Pro is ready for both.",
+
+  "bees-pro.productPage.chargingHighlight1.imageAlt":
+    "Bees Pro at a Wedison SuperCharge station, cable connected",
+  "bees-pro.productPage.chargingHighlight1.title": "SuperCharge in 15 Minutes",
+  "bees-pro.productPage.chargingHighlight1.description": (
+    <>
+      From 15% to 95% in 15 minutes, about the length of a coffee break on a
+      busy day. Available at the Jakarta, Bandung Barat, and Bekasi showrooms.{" "}
+      <LocaleLink href="/super-charge" className="underline text-primary">
+        Learn More
+      </LocaleLink>
+    </>
+  ),
+
+  "bees-pro.productPage.chargingHighlight2.imageAlt":
+    "Bees Pro plugged into a home charger in a white garage",
+  "bees-pro.productPage.chargingHighlight2.title": "Everyday Home Charging",
+  "bees-pro.productPage.chargingHighlight2.description":
+    "Plug in at home while you rest, then carry on without a detour to recharge.",
+
+  "bees-pro.specs.engine.motorType": "-",
+  "bees-pro.specs.engine.motorPower": "-",
+  "bees-pro.specs.engine.topSpeed": "-",
+  "bees-pro.specs.engine.acceleration": "-",
+  "bees-pro.specs.battery.batteryType": "-",
+  "bees-pro.specs.battery.batteryCapacity": "-",
+  "bees-pro.specs.battery.voltage": "-",
+  "bees-pro.specs.battery.chargingTimeSuperCharge": "15 minutes",
+  "bees-pro.specs.battery.chargingTimeHome": "-",
+  "bees-pro.specs.battery.range": "-",
+  "bees-pro.specs.brake.frontBrake": "-",
+  "bees-pro.specs.brake.rearBrake": "-",
+  "bees-pro.specs.brake.cbsSupport": "-",
+  "bees-pro.specs.dimension.length": "-",
+  "bees-pro.specs.dimension.width": "-",
+  "bees-pro.specs.dimension.height": "-",
+  "bees-pro.specs.dimension.wheelbase": "-",
+  "bees-pro.specs.dimension.groundClearance": "-",
+  "bees-pro.specs.dimension.seatHeight": "-",
+  "bees-pro.specs.dimension.weight": "-",
+  "bees-pro.specs.tire.frontTire": "-",
+  "bees-pro.specs.tire.rearTire": "-",
+  "bees-pro.specs.suspension.frontSuspension": "-",
+  "bees-pro.specs.suspension.rearSuspension": "-",
+
+  // ===================== TANK (pre-launch) =====================
+  "tank.productPage.hero.imageAlt":
+    "Rider on a grey Wedison Tank on a rocky trail in warm evening light with a light dust wake",
+  "tank.productPage.hero.title": "TANK",
+  "tank.productPage.hero.description":
+    "Rugged character. Utility in every detail.",
+
+  "tank.productPage.techSpecs1.title": "-",
+  "tank.productPage.techSpecs1.unit": "km",
+  "tank.productPage.techSpecs1.desc": "Cruising Range",
+
+  "tank.productPage.techSpecs2.title": 15,
+  "tank.productPage.techSpecs2.unit": "minutes",
+  "tank.productPage.techSpecs2.desc": "Charge from 15% to 95% with SuperCharge",
+
+  "tank.productPage.techSpecs3.title": "-",
+  "tank.productPage.techSpecs3.unit": "km/h",
+  "tank.productPage.techSpecs3.desc": "Top Speed",
+
+  "tank.productPage.productOverview.imageAlt":
+    "Full side view of a grey Wedison Tank on a rocky trail in evening light",
+  "tank.productPage.productOverview.title": "Built to Work Hard",
+  "tank.productPage.productOverview.description":
+    "Tank is made for riders who carry more every day: stock for the shop, work equipment or supplies for the road. The rear rack, passenger backrest and protective frame are part of the design, while SuperCharge keeps charging stops short.",
+
+  "tank.productPage.productHighlight1.imageAlt":
+    "Complete Wedison Tank with a ribbed seat, rear rack and passenger backrest on a rocky trail",
+  "tank.productPage.productHighlight1.title": "A Rear Rack for Everyday Loads",
+  "tank.productPage.productHighlight1.description":
+    "A sturdy rear rack takes a box, a basket or a large bag. The passenger backrest stays in place, so you do not have to choose between cargo and a pillion.",
+
+  "tank.productPage.productHighlight2.imageAlt":
+    "Complete Wedison Tank from a front angle, highlighting the protective frame and lights on a rocky trail",
+  "tank.productPage.productHighlight2.title": "A Protective Frame All Around",
+  "tank.productPage.productHighlight2.description":
+    "Protective bars at the front and sides help guard the bodywork against minor knocks, whether you are parking in a tight spot or riding over rough roads.",
+
+  "tank.productPage.productHighlight3.imageAlt":
+    "Complete Wedison Tank with the SuperCharge inlet open below the left dashboard cubby",
+  "tank.productPage.productHighlight3.title": "SuperCharge Ready",
+  "tank.productPage.productHighlight3.description":
+    "Charge from 15% to 95% in 15 minutes at a SuperCharge station. A short break, then back to work.",
+
+  "tank.productPage.chargingOverview.imageAlt":
+    "Wedison Tank connected to SuperCharge at a paved roadside charging stop, with a coiled home-charger lead nearby",
+  "tank.productPage.chargingOverview.title": "Charging That Fits Your Schedule",
+  "tank.productPage.chargingOverview.description":
+    "When the day is packed, SuperCharge at a Wedison showroom fills the battery in 15 minutes. Outside working hours, simply charge at home.",
+
+  "tank.productPage.chargingHighlight1.imageAlt":
+    "Wedison Tank connected to SuperCharge through the inlet below the left dashboard cubby at a roadside charging stop",
+  "tank.productPage.chargingHighlight1.title": "15 Minutes, Then Back on the Road",
+  "tank.productPage.chargingHighlight1.description": (
+    <>
+      From 15% to 95% in 15 minutes while you take a short break. Available at
+      the Jakarta, Bandung Barat, and Bekasi showrooms.{" "}
+      <LocaleLink href="/super-charge" className="underline text-primary">
+        Learn More
+      </LocaleLink>
+    </>
+  ),
+
+  "tank.productPage.chargingHighlight2.imageAlt":
+    "Wedison Tank connected to a home charger through the socket on the front of the seat base, with the saddle closed",
+  "tank.productPage.chargingHighlight2.title": "Charge at Home After Work",
+  "tank.productPage.chargingHighlight2.description":
+    "Plug Tank in at home when the working day is done, and start the next one with a charged battery.",
+
+  "tank.specs.engine.motorType": "-",
+  "tank.specs.engine.motorPower": "-",
+  "tank.specs.engine.topSpeed": "-",
+  "tank.specs.engine.acceleration": "-",
+  "tank.specs.battery.batteryType": "-",
+  "tank.specs.battery.batteryCapacity": "-",
+  "tank.specs.battery.voltage": "-",
+  "tank.specs.battery.chargingTimeSuperCharge": "15 minutes",
+  "tank.specs.battery.chargingTimeHome": "-",
+  "tank.specs.battery.range": "-",
+  "tank.specs.brake.frontBrake": "-",
+  "tank.specs.brake.rearBrake": "-",
+  "tank.specs.brake.cbsSupport": "-",
+  "tank.specs.dimension.length": "-",
+  "tank.specs.dimension.width": "-",
+  "tank.specs.dimension.height": "-",
+  "tank.specs.dimension.wheelbase": "-",
+  "tank.specs.dimension.groundClearance": "-",
+  "tank.specs.dimension.seatHeight": "-",
+  "tank.specs.dimension.weight": "-",
+  "tank.specs.tire.frontTire": "-",
+  "tank.specs.tire.rearTire": "-",
+  "tank.specs.suspension.frontSuspension": "-",
+  "tank.specs.suspension.rearSuspension": "-",
 
   //athena
 
@@ -1997,24 +2187,6 @@ export const en = {
   "baas.cta.primary": "Request a Quote on WhatsApp",
   "baas.cta.secondary": "Book a Test Ride",
   "baas.cta.limited": "Limited time, limited quantity.",
-
-  // Tank photo descriptions — approved outdoor campaign
-  "tank.productPage.hero.imageAlt":
-    "Rider on a grey Wedison Tank on a rocky trail in warm evening light with a light dust wake",
-  "tank.productPage.productOverview.imageAlt":
-    "Full side view of a grey Wedison Tank on a rocky trail in evening light",
-  "tank.productPage.productHighlight1.imageAlt":
-    "Complete Wedison Tank with a ribbed seat, rear rack and passenger backrest on a rocky trail",
-  "tank.productPage.productHighlight2.imageAlt":
-    "Complete Wedison Tank from a front angle, highlighting the protective frame and lights on a rocky trail",
-  "tank.productPage.productHighlight3.imageAlt":
-    "Complete Wedison Tank with the SuperCharge inlet open below the left dashboard cubby",
-  "tank.productPage.chargingOverview.imageAlt":
-    "Wedison Tank connected to SuperCharge at a paved roadside charging stop, with a coiled home-charger lead nearby",
-  "tank.productPage.chargingHighlight1.imageAlt":
-    "Wedison Tank connected to SuperCharge through the inlet below the left dashboard cubby at a roadside charging stop",
-  "tank.productPage.chargingHighlight2.imageAlt":
-    "Wedison Tank connected to a home charger through the socket on the front of the seat base, with the saddle closed",
 
   // Language
   language: "English",
