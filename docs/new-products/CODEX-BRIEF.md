@@ -4,6 +4,8 @@
 > Branch: `feature/new-products-beespro-tank` (dari `staging`).
 > **Codex: baca dokumen ini sampai habis sebelum mulai, lalu centang checklist di §1 setiap kali satu item selesai.**
 
+> **Revisi terbaru Tank — 3 Des 2026:** gunakan foto asli `New real assets`, foreground motor tidak direkonstruksi. Lihat audit checker, metode komposit dan pengecualian home charging di §7.10.
+
 > **Arahan visual Tank diperbarui user 17 Nov 2026 — lihat §7.4.** Hero outdoor dramatis sedikit warm dengan karakter lensa 50mm dan rider telah **disetujui user**. Tema diterapkan ke seluruh set gambar Tank, dengan tiga highlight menampilkan motor utuh.
 
 ---
@@ -795,6 +797,117 @@ No portable charger in this card; keep exact current SuperCharge-only scene.
 ```
 
 Untuk overview mobile, ganti instruksi terakhir “No portable charger” dengan: retain small BLACK portable HOME charger beside covered outlet on service ledge with thin lead COILED and regular plug disconnected; only station connects to motor. Keep accessory/outlet inside central y29–71% band; move shelf lower/near Tank rear if needed. No third station cable/simultaneous home connection. Semua aturan port dan kedua kabel tetap sama.
+
+</details>
+
+### 7.10 Foto asli dan visual checker independen — 3 Des 2026
+
+**Arahan user terbaru ini menggantikan asumsi bentuk/pose pada hasil generatif §7.4–7.9.** Referensi utama adalah14 foto di `/Users/raihanhaykal/wedison/asset/tank/New real assets/`; PNG lama hanya pembanding tambahan. Lingkungan bukit berbatu kering/jalur gravel dan SPKLU mini tepi highway tetap dipakai, dengan cahaya sore sedikit warm.
+
+**Audit independen:** agent `tank_visual_checker` membandingkan19 aset Tank dengan foto asli.18 aset lama gagal kemiripan model yang ketat: roda belakang hitam berjari menggantikan hub silver, spion tinggi tambahan, geometri rak/panel/jok/lampu dan dashboard berubah. Navbar cutout berasal dari foto dan tetap dipertahankan. Dua uji awal edit generatif langsung terhadap foto asli juga **ditolak**: satu membuat tapak ban berblok, satu menghilangkan visor. Keduanya bukan aset final.
+
+**Keputusan user tentang home charging:** user menyatakan tidak ada foto koneksi lengkap tambahan dan versi home charging sebelumnya sudah benar. Karena itu **kedua `tank-charging-card2*.webp` dipertahankan byte-for-byte**. Ini pengecualian yang disetujui user, bukan klaim bahwa kedua gambar lama dibuat dengan metode foreground asli di bawah.
+
+**Hasil dan metode final:**16 aset diganti —14 gambar halaman selain pasangan home charging, ditambah lifestyle dan OG. Bentuk motor memakai **RGB dari foto asli**, bukan RGB motor hasil imagegen. Imagegen bawaan hanya menghasilkan stencil alpha dan pelat lingkungan kosong. Komposit `sharp` memakai sudut sumber, translasi dan resize seragam, tanpa mirror, warp perspektif, atau menggambar ulang komponen. Warna memakai grading ringan RGB×`[1.025,1.008,0.985]`; background diberi blur0.7px sebelum foreground asli ditempatkan. Piksel interior matte sebelum resize/grading diverifikasi sama persis dengan JPEG sumber yang telah dinormalisasi orientasi/ukuran. Ekspor yang sudah diresize/grading/WebP tentu bukan klaim kesamaan RGB literal.
+
+| Foreground | Foto primer di New real assets | Stencil imagegen |
+|---|---|---|
+| front | `IMG_9437.jpeg` | `exec-266f9680-0525-4060-a764-7398807af3bd.png` |
+| side | `IMG_9436.jpeg` | `exec-62fbc352-d75a-44e3-9756-743d0ac6bddb.png` |
+| rear | `IMG_9435.jpeg` | `exec-7521bbf7-9922-4f37-9b34-c49efed1a6e7.png` |
+| charging | `IMG_9443.jpeg` | `exec-cffead8c-85f0-492d-a06f-291d395641bb.png` |
+
+- Front9437: hero, rangka depan, lifestyle; OG diturunkan dari hero. **Hero kini terparkir tanpa rider**, mengikuti pose asli dan stand; tidak mengarang posisi komponen saat berkendara.
+- Side9436: overview. Roda belakang yang terangkat oleh centre stand dibiarkan sesuai foto, tanpa bayangan kontak ban palsu di tanah.
+- Rear9435: rak/sandaran dan highlight port. **Penutup port tetap tertutup**, persis foto, tanpa menambahkan socket lain atau memindahkan posisi port. Alt text mengikuti keadaan ini.
+- Charging9443: motor, stasiun kanan dan kedua kabel dipertahankan sebagai **satu assembly foto**. Port ada di **dalam satu ceruk dashboard kiri, pada dasar ceruk yang miring**, menghadap pengendara; bukan socket kedua di luar/bawah cubby terpisah. Foto9441/9442 dipakai untuk verifikasi struktur tertutup/terbuka, relatif terhadap ignition kanan dan hook tengah.
+- Jalur aktif/handle asli tidak direkonstruksi; kabel cadangan mempertahankan penyangga atas dan holster bawah asli. Display hitam, ventilasi dan bukaan hitam pada post dipertahankan opaque sesuai foto. Pantulan spion motor tetangga dan serpihan bodi merah tetangga dikeluarkan dari alpha, sambil mempertahankan kontrol oranye Tank. Tepi mask dibersihkan1px sumber untuk mengurangi fringe showroom; lubang nyata di rak/roda tetap transparan.
+- Bayangan kontak ditempatkan pada batas alpha ban/stand/base yang diukur, ditambah bayangan tapak lembut; bukan tebakan posisi kontak. Checker menolak versi awal yang tampak melayang sebelum posisi kontak diperbaiki.
+- Overview charging menambahkan portable charger hitam berkabel tergulung pada ledge/outlet utilitas sebagai alternatif **tidak terhubung**. Fasilitas listrik tetap di shelter/paving tepi aspal; tidak ada stopkontak pada batu.
+
+**Gate checker final:** PASS untuk fitur produk yang terlihat, matte, ketiadaan anomali bentuk/kabel dan bayangan kontak pada15 master komposit; OG adalah turunan dari hero yang sama. Pencahayaan dinilai sebagai foreground teduh/netral dengan lingkungan warm, paling menyatu pada bay bershelter. Hasil ini adalah komposit dari foto, bukan klaim pengambilan foto aksi di lokasi baru atau sertifikasi detail yang terhalang. Home pair dan navbar mengikuti pengecualian di atas.
+
+| File final | Dimensi | KiB | q | Foreground |
+|---|---:|---:|---:|---|
+| `public/tank/tank-product-hero.webp` | 1920×1080 | 291.2 | 85 | front |
+| `public/tank/tank-product-hero-mobile.webp` | 768×960 | 100.9 | 80 | front |
+| `public/tank/tank-product-overview.webp` | 1920×706 | 231.6 | 85 | side |
+| `public/tank/tank-product-overview-mobile.webp` | 768×960 | 96.3 | 80 | side |
+| `public/tank/tank-product-card1.webp` | 1920×1080 | 289.5 | 85 | rear |
+| `public/tank/tank-product-card1-mobile.webp` | 768×960 | 98.3 | 80 | rear |
+| `public/tank/tank-product-card2.webp` | 1920×1080 | 291.0 | 85 | front |
+| `public/tank/tank-product-card2-mobile.webp` | 768×960 | 98.7 | 80 | front |
+| `public/tank/tank-product-card3.webp` | 1920×1080 | 291.0 | 85 | rear |
+| `public/tank/tank-product-card3-mobile.webp` | 768×960 | 98.5 | 80 | rear |
+| `public/tank/tank-charging-card1.webp` | 1920×706 | 219.0 | 85 | charging |
+| `public/tank/tank-charging-card1-mobile.webp` | 768×960 | 90.9 | 80 | charging |
+| `public/tank/tank-charging-overview.webp` | 1920×706 | 207.3 | 85 | charging |
+| `public/tank/tank-charging-overview-mobile.webp` | 768×960 | 87.1 | 80 | charging |
+| `public/lifestyle/model-card-tank.webp` | 3840×2160 | 653.0 | 82 | front |
+| `public/og/tank.jpg` | 1200×630 | 157.2 | 85 | hero crop |
+
+Master final, matte, input JPEG ternormalisasi, resep komposit, manifest provenance dan laporan checker disimpan di `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/tank-real-20261203/`. Master final memakai basename aset `.png`; OG berasal dari `tank-product-hero.png`. Foto user asli tidak diubah. Stencil/pelat asli imagegen tetap pada direktori induk hasil bawaan. Pelat terpilih:
+
+- nature: `exec-d3f86473-4f9b-4d05-8c14-a3c1ccac6c5d.png`
+- charging: `exec-36cfc6e7-4804-4b92-a769-6bf07f994a4c.png`
+- natureMobile: `exec-df70568c-ce10-4b48-acf4-2accdf794d96.png`
+- chargingMobile: `exec-38c4767e-243d-4eb1-b154-9bffe9eed34f.png`
+- overview: `exec-c8744de4-eca7-417c-9fdb-0b84c60c27d3.png`
+- overviewMobile: `exec-87aaeab4-f7ef-4c3d-b309-d414b9dc8514.png`
+
+**Verifikasi teknis:** `NEXT_TELEMETRY_DISABLED=1 npm run build` lulus. Dua warning lama di shared `_product/structure.tsx` (MapPin/useEffect) tetap di luar perubahan. Chrome produksi lokal: ID/EN masing-masing360,768,1440px, HTTP200, delapan gambar termuat, satu H1, canonical sesuai locale, `noindex, nofollow`, tanpa overflow horizontal/error JavaScript.16 respons aset publik identik byte dengan file kerja. Agent checker meninjau42 screenshot adegan ID/EN (7 adegan ×3 lebar ×2 locale) dan2 crop lifestyle16:10/4:5: **PASS**, motor/stand/rak, station/base/plug dan jalur kabel terbingkai; teks hero/CTA terbaca. Catatan sumber `sizes` DPR1 tablet pada §7.2 tetap di luar lingkup.
+
+Hanya tiga imageAlt Tank per locale disesuaikan: hero terparkir, highlight port berpenutup, dan port charging di dalam ceruk. Seluruh copy body, sembilan usulan §5.3, spesifikasi/SEO/flags dan shared UI tidak diubah. Navbar Tank, pasangan home charging dan seluruh aset Bees Pro tidak diubah.
+
+<details>
+<summary>Prompt set final: stencil dan lingkungan kosong</summary>
+
+Stencil memakai foto primer sebagai input1; tidak menyalin RGB motor hasil generatif:
+
+```text
+Use case: background-extraction. Create only a PRECISE binary ALPHA MASK for the actual foreground WEDISON TANK in image1, using image2 as rough segmentation prior. WHITE exactly covers actual motorcycle pixels including thin rack/cage/handlebar/visor/stand, both tyres/rims/body/backrest. BLACK exactly covers all background INCLUDING the holes between cage tubes, holes in rack plate, front wheel spoke gaps and empty spaces under/around stand. Preserve canvas4:3, source1400x1050, EXACT original coordinates of every object and exact object scale. Output a 1408x1056 PNG black/white mask aligned with original image1 (only uniform scaling from source); NOT a photo of scooter, no colours/no grey scene/no text. This mask will be used to retain the ORIGINAL photographed motorcycle pixels without any generative reconstruction. Do not move/rotate/reframe/smooth/modify motorcycle outlines. Do not include neighbouring scooters or showroom. Follow exact fine source silhouette, not coarse blobs of prior.
+```
+
+Untuk side/rear, pilih hanya Tank utama dan keluarkan semua motor tetangga. Untuk charging, stencil mencakup Tank + stasiun paling kanan + dua kabel milik stasiun itu pada koordinat foto asli. Semua interior solid stasiun harus opaque; lubang nyata antartube/spoke tetap transparan. Kekeliruan stencil diperbaiki pada alpha, bukan dengan menggambar ulang RGB produk.
+
+Pelat alam, input kandidat generatif hanya sebagai acuan latar; seluruh motor generatif dibuang:
+
+```text
+Use case: precise-object-edit / background plate. Remove ENTIRE motorcycle from this landscape including all its parts, tyres, handlebar, rack, stand and shadows. Preserve only the SAME real dry rocky hillside/gravel turnout background and warm natural afternoon atmosphere. Reconstruct clean empty firm fine-gravel ground where bike was, with same camera position/perspective. This is EMPTY BACKGROUND PLATE for compositing a source photograph of a real scooter afterwards. Absolutely no vehicle, person, cables, devices, text, graphics, ground markings or object-shaped shadows. Keep centre of frame level and clear, soft neutral open-sky fill lighting on foreground, slight warm side light, believable photographic depth. Landscape16:9 1920x1080. Quiet shaded lower quarter for future page copy; rugged dry hills/tawny grass, not desert fantasy or forest. No change of camera angle or design.
+```
+
+Pelat charging:
+
+```text
+Use case: precise-object-edit / background plate. Remove ENTIRE motorcycle and ENTIRE charging station, ALL black cables, post/base, white handle, and every product-shaped cast shadow from this source photo. Reconstruct clean uninterrupted pavement where they were. Keep exact warm timber service pavilion, utility meter/distribution cabinet/conduit, inset paved parking bay, highway/guardrail and dry rocky hills. This is EMPTY BACKGROUND for later compositing an exact actual source photograph of Tank+station, therefore NO vehicles, NO chargers/devices, NO cables, NO people, NO writing/UI/watermark. Preserve source camera perspective and same scene. Natural slightly warm late-afternoon diffuse side light, open-sky neutral fill on foreground, ground texture proportional. Landscape2.72:1 1920x706; broad clear LEVEL central paved area x20–85% with pavement continuing foreground; fixed utility column towards LEFT. The later whole bike+station will cast their own grounding shadows.
+```
+
+Varian pelat vertikal/overview (tetap tanpa motor/stasiun/kabel utama):
+
+
+nature-mobile:
+
+```text
+Recompose this EMPTY rocky-hills gravel-turnout BACKGROUND as portrait4:5 target768x960. Same dry rocky ochre hills, sparse tawny grass, dramatic slightly warm late-afternoon atmosphere. Keep central x10–90%, y28–76% as clear level firm fine gravel for later actual motorcycle cutout; open sky/distant hills upper third and empty subdued ground lower quarter. Natural diffuse sky fill in foreground, restrained warm side light, correct normal photographic perspective/DOF. Absolutely NO motorcycle/vehicle/person/charger/cable/text or object-shaped shadow. Background plate only, no invented foreground products.
+```
+
+charging-mobile:
+
+```text
+Recompose this EMPTY roadside charging-bay BACKGROUND as portrait4:5 target768x960. Same warm timber service shelter, left-side utility meter/distribution cabinet/metal conduit, paved bay beside asphalt highway, road markings/guardrail and dry rocky hills. Clear central x10–90%, y28–75% paved area for later real Tank+station cutout. Generous sky/shelter above and empty natural pavement below. Slight warm afternoon diffuse sunlight, neutral open-sky fill beneath shelter, no extreme sunset cast. Absolutely NO vehicles/charging station/black cable/people/type/UI/object-shaped shadow. Background only, keep plausible electrical infrastructure.
+```
+
+overview:
+
+```text
+Use case: precise-object-edit, BACKGROUND PLATE ONLY. Preserve this EMPTY roadside shelter/highway/rocky-hills environment and lighting. Add a shallow service ledge at the left utility column holding one small black portable home charger with its thin output cable neatly coiled, small black connector disconnected, and covered mains outlet. Keep this whole small accessory at x24–29%, y45–54%, beside the actual meter/cabinet/conduit. Do NOT add any motorcycle, SuperCharge station or thick cables: an original photographed charging assembly will be composited later across central frame. Clear paved bay remains empty. Same slightly warm dramatic natural afternoon with neutral sky fill. Landscape2.72:1 target1920x706. No text/people/graphics. Accessory is alternative kit, NOT a second charger connected to a bike.
+```
+
+overview-mobile:
+
+```text
+Use case: precise-object-edit, BACKGROUND PLATE ONLY. Preserve this EMPTY roadside shelter/highway/rocky-hills environment and lighting. Add a shallow manufactured service ledge by left utility column holding one small BLACK portable home charger with neatly COILED thin lead and small disconnected black connector, real covered mains outlet alongside metre/cabinet/conduit. Keep entire accessory within x13–26%, y31–40% of portrait so it stays above/left of later photographed bike and central50%height crop still includes it. No motorcycle, no SuperCharge, no thick cables, no people/labels/type. Same natural warm afternoon with neutral sky fill, portrait4:5 target768x960; rest of paved bay remains empty for later source-locked foreground.
+```
 
 </details>
 
