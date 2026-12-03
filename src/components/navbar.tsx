@@ -31,7 +31,7 @@ export default function Navbar() {
   const path = stripLocale(pathname);
   const base = `/${language}`;
 
-  const items = useMemo(() => buildNav(t), [t]);
+  const items = useMemo(() => buildNav(t, language === "en" ? "en" : "id"), [t, language]);
   const activeKey = useMemo(() => activeNavKey(items, path), [items, path]);
 
   const [openKey, setOpenKey] = useState<string | null>(null);

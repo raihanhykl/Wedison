@@ -3,7 +3,9 @@ import { joinCities, listedShowrooms } from "@/lib/seo/showrooms";
 import { getPricing, getShowrooms } from "@/lib/cms/api";
 import { addressLine, closureRange, dayRange, hoursRows, type PublicShowroom } from "@/lib/showrooms/showroom";
 import type { PublicPricing } from "@/lib/pricing/types";
-import { PRODUCT_IDS, PRODUCT_NAMES, entriesFor, pick, schemesFor, sortedRegions, superchargeTariff, variantLabel } from "@/lib/pricing/select";
+import { PRODUCT_NAMES, entriesFor, pick, schemesFor, sortedRegions, superchargeTariff, variantLabel } from "@/lib/pricing/select";
+// Hanya model yang sudah diluncurkan; model pra-peluncuran tidak boleh bocor ke llms.txt.
+import { LIVE_PRODUCT_IDS } from "@/lib/products/catalog";
 
 // /llms.txt — ringkasan situs untuk asisten AI / mesin jawaban (GEO/AEO, spesifikasi
 // llmstxt.org). Disajikan di root seperti robots.txt & sitemap.xml. Next tidak punya konvensi
@@ -20,7 +22,7 @@ function pricingSummary(p: PublicPricing): string {
   const lines: string[] = [];
   for (const region of sortedRegions(p)) {
     const label = pick(region.priceLabel, "en") || `${pick(region.name, "en")} pricing`;
-    for (const model of PRODUCT_IDS) {
+    for (const model of LIVE_PRODUCT_IDS) {
       for (const scheme of schemesFor(p, region.slug, model)) {
         for (const e of entriesFor(p, region.slug, scheme.slug, model)) {
           const v = e.variant === "single" ? "" : ` (${variantLabel(e.variant, "en")})`;
@@ -35,7 +37,7 @@ function pricingSummary(p: PublicPricing): string {
       }
     }
   }
-  const tariff = PRODUCT_IDS.map((m) => [m, superchargeTariff(p, m)] as const).filter(([, t]) => t != null);
+  const tariff = LIVE_PRODUCT_IDS.map((m) => [m, superchargeTariff(p, m)] as const).filter(([, t]) => t != null);
   if (tariff.length) lines.push(`- SuperCharge tariff ${p.settings.supercharge.unitEn}: ${tariff.map(([m, t]) => `${PRODUCT_NAMES[m]} ${idr(t!)}`).join(", ")}. Bees does not support SuperCharge.`);
   if (p.settings.referral.enabled) lines.push(`- Referral programme: ${idr(p.settings.referral.amount)} per qualified referral (${p.settings.referral.regionSlugs.join(", ")} only).`);
   lines.push(`- ${p.settings.disclaimerEn} Full details per region and scheme are shown on each product page (section "Harga").`);

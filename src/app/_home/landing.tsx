@@ -28,23 +28,23 @@ import { BookingTrigger } from "@/components/booking/booking-trigger";
 import { ArtDirectedImage } from "@/components/art-directed-image";
 import { pick, rupiahShort, type StartingPrice } from "@/lib/pricing/select";
 import type { ProductId } from "@/lib/pricing/types";
+import { LIVE_PRODUCT_IDS, PRODUCT_NAMES, isLaunched, liveCountWord } from "@/lib/products/catalog";
 import { whatsappUrl } from "@/lib/seo/site";
 import SuperChargeMapSection from "./supercharge-map-section";
 import type { Site } from "@/app/[locale]/super-charge/locations/types";
 import hero from "./home-hero.module.css";
 
+const capitalize = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
+
 type Lang = "id" | "en";
 
-const NAMES: Record<string, string> = {
-  athena: "Athena",
-  bees: "Bees",
-  victory: "Victory",
-  edpower: "EdPower",
-};
+const NAMES: Record<string, string> = PRODUCT_NAMES;
+/** Running text hero = nama model publik, urut katalog. */
+const LINEUP_MARQUEE = LIVE_PRODUCT_IDS.map((id) => PRODUCT_NAMES[id]).join("|");
 
 // Kartu model: 16:10 di >=640px, 4:5 di mobile -> dua aset terpisah (ArtDirectedImage).
 // SEMENTARA versi mobile = desktop; ganti dengan aset ASET-H2a–d versi 4:5 dari tim GD.
-const MODELS = [
+const ALL_MODELS = [
   {
     id: "athena",
     line: "Style",
@@ -62,11 +62,29 @@ const MODELS = [
     },
   },
   {
+    // Model baru (aset ASET-H2e oleh Codex, lihat docs/new-products/CODEX-BRIEF.md)
+    id: "bees-pro",
+    line: "Sport",
+    productImage: {
+      desktop: "/lifestyle/model-card-bees-pro.webp",
+      mobile: "/lifestyle/model-card-bees-pro.webp",
+    },
+  },
+  {
     id: "victory",
     line: "Fleet",
     productImage: {
       desktop: "/lifestyle/model-card-victory.webp",
       mobile: "/lifestyle/model-card-victory.webp",
+    },
+  },
+  {
+    // Model baru (aset ASET-H2f oleh Codex)
+    id: "tank",
+    line: "Utility",
+    productImage: {
+      desktop: "/lifestyle/model-card-tank.webp",
+      mobile: "/lifestyle/model-card-tank.webp",
     },
   },
   {
@@ -78,6 +96,8 @@ const MODELS = [
     },
   },
 ] as const;
+// Model pra-peluncuran (lib/products/catalog) tidak tampil di beranda.
+const MODELS = ALL_MODELS.filter((m) => isLaunched(m.id));
 
 // Keep the photo selection in sync with the overlay layout in home-hero.module.css.
 const HERO_DESKTOP_MEDIA =
@@ -141,7 +161,7 @@ const COPY: Record<Lang, Record<string, string>> = {
     h_lineup_sub:
       "Untuk rutinitas harian di kota maupun kebutuhan armada, Wedison punya model yang tepat.",
     h_lineup_cta: "Jelajahi Model",
-    h_lineup_mq: "Athena|Bees|Victory|EdPower",
+    h_lineup_mq: LINEUP_MARQUEE,
 
     h_charge_kicker: "Jaringan Pengisian",
     h_charge_alt:
@@ -164,11 +184,13 @@ const COPY: Record<Lang, Record<string, string>> = {
 
     familyLabel: "Jajaran Model",
     from: "Mulai",
-    familyTitle: "Empat model. Satu standar kualitas.",
+    familyTitle: "{count} model. Satu standar kualitas.",
     familySub:
       "Karakter dan peruntukannya berbeda, tetapi semuanya dirancang dan dirakit dengan standar yang sama.",
     learn: "Jelajahi",
     Commute: "Harian",
+    Sport: "Sporty",
+    Utility: "Utilitas",
     Style: "Gaya",
     Performance: "Performa",
     Fleet: "Armada",
@@ -215,7 +237,7 @@ const COPY: Record<Lang, Record<string, string>> = {
     h_lineup_sub:
       "From daily city commuting to fleet duty, there is a model built to suit you.",
     h_lineup_cta: "Explore the Lineup",
-    h_lineup_mq: "Athena|Bees|Victory|EdPower",
+    h_lineup_mq: LINEUP_MARQUEE,
 
     h_charge_kicker: "Charging Network",
     h_charge_alt:
@@ -239,11 +261,13 @@ const COPY: Record<Lang, Record<string, string>> = {
 
     familyLabel: "The Lineup",
     from: "From",
-    familyTitle: "Four motorcycles, one standard.",
+    familyTitle: "{count} motorcycles, one standard.",
     familySub:
       "Distinct characters for different needs, all built to the same standard.",
     learn: "Explore",
     Commute: "Commute",
+    Sport: "Sport",
+    Utility: "Utility",
     Style: "Style",
     Performance: "Performance",
     Fleet: "Fleet",
@@ -286,7 +310,7 @@ export default function Landing({
   prices,
 }: {
   sites: Site[];
-  prices?: Record<ProductId, StartingPrice | null>;
+  prices?: Partial<Record<ProductId, StartingPrice | null>>;
 }) {
   const { t, language } = useLanguage();
   const c = COPY[(language as Lang) ?? "id"];
@@ -447,7 +471,7 @@ export default function Landing({
             {c.familyLabel}
           </p>
           <h2 className="mx-auto mt-3 max-w-[20ch] text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
-            {c.familyTitle}
+            {c.familyTitle.replace("{count}", capitalize(liveCountWord(lang)))}
           </h2>
           <p className="mx-auto mt-4 max-w-[44ch] text-muted-foreground">
             {c.familySub}

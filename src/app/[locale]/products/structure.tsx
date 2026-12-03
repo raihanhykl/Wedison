@@ -10,14 +10,10 @@ import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { whatsappUrl } from "@/lib/seo/site";
 import { pick, rupiahShort, type StartingPrice } from "@/lib/pricing/select";
 import type { ProductId } from "@/lib/pricing/types";
+import { LIVE_PRODUCT_IDS, PRODUCT_NAMES, withLiveCount } from "@/lib/products/catalog";
 
-// Urutan sama dengan navbar (nav-config.ts) agar konsisten di seluruh situs.
-const PRODUCTS = [
-  { id: "bees", name: "Bees" },
-  { id: "athena", name: "Athena" },
-  { id: "victory", name: "Victory" },
-  { id: "edpower", name: "EdPower" },
-] as const;
+// Dari katalog model (hanya yang sudah diluncurkan), urutan sama dengan navbar.
+const PRODUCTS = LIVE_PRODUCT_IDS.map((id) => ({ id, name: PRODUCT_NAMES[id] }));
 
 const WHATSAPP = whatsappUrl();
 
@@ -32,7 +28,7 @@ function compactRange(value: string): string {
   return `${nums[0]}–${nums[nums.length - 1]} km`;
 }
 
-export default function ProductsStructure({ prices }: { prices?: Record<ProductId, StartingPrice | null> }) {
+export default function ProductsStructure({ prices }: { prices?: Partial<Record<ProductId, StartingPrice | null>> }) {
   const { t, language } = useLanguage();
   const lang = language === "en" ? "en" : "id";
 
@@ -50,7 +46,7 @@ export default function ProductsStructure({ prices }: { prices?: Record<ProductI
               <span className="text-primary">{t("products.titleHighlight")}</span>
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
-              {t("products.description")}
+              {withLiveCount(t("products.description"), lang)}
             </p>
             <Link
               href={`/${language}/compare/`}
