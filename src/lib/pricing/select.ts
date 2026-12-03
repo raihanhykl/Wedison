@@ -11,16 +11,15 @@ import type {
   SchemeKind,
   Variant,
 } from "./types";
+import { ALL_PRODUCT_IDS, LIVE_PRODUCT_IDS, PRODUCT_NAMES, isProductId } from "@/lib/products/catalog";
 
 export type Locale = "id" | "en";
 
-export const PRODUCT_IDS: ProductId[] = ["bees", "athena", "victory", "edpower"];
-export const PRODUCT_NAMES: Record<ProductId, string> = { bees: "Bees", athena: "Athena", victory: "Victory", edpower: "EdPower" };
+export const PRODUCT_IDS: ProductId[] = [...ALL_PRODUCT_IDS];
+export { PRODUCT_NAMES };
 const VARIANT_ORDER: Record<Variant, number> = { single: 0, regular: 1, extended: 2 };
 
-export function isProductId(v: string | null | undefined): v is ProductId {
-  return (PRODUCT_IDS as string[]).includes(v ?? "");
-}
+export { isProductId };
 
 export const pick = (b: Bilingual | null | undefined, locale: Locale): string => (b ? (locale === "en" ? b.en || b.id : b.id || b.en) : "");
 export const pickList = (b: { id: string[]; en: string[] } | null | undefined, locale: Locale): string[] =>
@@ -107,9 +106,12 @@ export function startingPrice(p: PublicPricing, model: ProductId): StartingPrice
   return { net: best.netPrice!, otr: best.otrPrice, region, scheme, variant: best.variant };
 }
 
-/** Semua harga "mulai dari" per model (untuk kartu landing / daftar produk). */
-export function startingPrices(p: PublicPricing): Record<ProductId, StartingPrice | null> {
-  return Object.fromEntries(PRODUCT_IDS.map((m) => [m, startingPrice(p, m)])) as Record<ProductId, StartingPrice | null>;
+/**
+ * Harga "mulai dari" per model publik (kartu landing / daftar produk). Model pra-peluncuran
+ * sengaja tidak disertakan supaya harganya tidak ikut terkirim ke payload halaman publik.
+ */
+export function startingPrices(p: PublicPricing): Partial<Record<ProductId, StartingPrice | null>> {
+  return Object.fromEntries(LIVE_PRODUCT_IDS.map((m) => [m, startingPrice(p, m)])) as Partial<Record<ProductId, StartingPrice | null>>;
 }
 
 /** Rentang harga net beli putus (umum) sebuah model di semua wilayah, untuk AggregateOffer. */
