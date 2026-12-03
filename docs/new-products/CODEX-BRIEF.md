@@ -935,6 +935,14 @@ Imagegen bawaan mengedit kanopi pada empat gambar `tank-charging-overview*` dan 
 
 Playwright di localhost memverifikasi ID/EN pada 390, 768 dan 1440 px. Semua aset yang direvisi cocok byte dengan file kerja. Varian responsif sesuai, seluruh gambar termuat, tanpa overflow atau page error. Screenshot sementara dihapus.
 
+### 7.14 Skala visual Tank dan orientasi SuperCharge
+
+Imagegen bawaan memperbarui delapan gambar desktop dan mobile. Pada highlight rak dan port SuperCharge, sudut kamera diturunkan mendekati tinggi jok, pencahayaan dihaluskan, dan fokus diperluas agar motor terbaca pada skala nyata. Foto asli Tank tetap menjadi acuan geometri, rak, dan port di ceruk kiri dashboard.
+
+Pada overview dan kartu SuperCharge, aspal berada di depan dan sisi kanan area pengisian. Panel depan charger dan sisi terbuka kanopi menghadap jalan, dua tiang berada di sisi bukit, dan seluruh area parkir memakai beton polos tanpa garis kuning. Overview menampilkan charger rumah tergulung dan tidak tersambung. Prompt terpilih dan master dicatat di `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/tank-skala-dan-orientasi-jalan/selected.json`.
+
+Playwright di localhost memeriksa ID/EN pada 390, 768 dan 1440 px. Delapan gambar termuat per halaman dan setiap respons untuk aset revisi cocok byte dengan file kerja. Crop keempat section diperiksa pada ketiga ukuran dan screenshot sementara dihapus.
+
 ---
 
 ## 8. Checklist peluncuran (untuk user + Claude, bukan Codex)
