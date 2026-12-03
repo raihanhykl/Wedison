@@ -929,6 +929,12 @@ Playwright di localhost memverifikasi ID/EN pada 390, 768, dan 1440 px dengan DP
 
 Prompt final dan pemetaan semua master PNG tersedia di `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/tank-regenerasi-utuh/selected.json`. File dan parameter ekspor tersedia di `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/tank-regenerasi-utuh/export-report.json`.
 
+### 7.13 Koreksi kanopi SuperCharge Tank
+
+Imagegen bawaan mengedit kanopi pada empat gambar `tank-charging-overview*` dan `tank-charging-card1*`. Bentuk baru memakai satu bidang atap logam, dua tiang baja dengan penyangga diagonal dan dudukan beton. Motor, stasiun, letak port dan jalur kabel mengikuti adegan sumber. Pengecekan crop menunjukkan sambungan dan kaki kedua tiang tetap terlihat, begitu juga motor serta stasiun. Rekaman prompt dan master tersedia di `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/tank-kanopi/selected.json`.
+
+Playwright di localhost memverifikasi ID/EN pada 390, 768 dan 1440 px. Semua aset yang direvisi cocok byte dengan file kerja. Varian responsif sesuai, seluruh gambar termuat, tanpa overflow atau page error. Screenshot sementara dihapus.
+
 ---
 
 ## 8. Checklist peluncuran (untuk user + Claude, bukan Codex)
