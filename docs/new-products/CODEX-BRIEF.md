@@ -911,6 +911,14 @@ Use case: precise-object-edit, BACKGROUND PLATE ONLY. Preserve this EMPTY roadsi
 
 </details>
 
+### 7.11 Finishing cahaya dan bayangan Tank
+
+Playwright di `localhost:3000` memperlihatkan perbedaan pantulan dingin pada motor terhadap latar sore, stand hero di peralihan rumput dan gravel, serta bayangan yang terlalu tipis pada motor dan stasiun. Revisi mencakup 14 gambar halaman, lifestyle dan OG. Dua varian home charging mengikuti pilihan user sebelumnya.
+
+Empat hasil imagegen bawaan dipakai sebagai referensi cahaya. Komposit mengambil perubahan warna dan terang dalam area permukaan, memakai silhouette dan detail foto Tank dari matte §7.10, memindahkan bagian latar hero agar gravel berada di bawah stand, lalu menambahkan bayangan arah matahari dan kontak pada permukaan tanah. Bentuk motor, komponen dan jalur kedua kabel mengikuti sumber yang sama. Bayangan tetap merupakan hasil komposit. Master, prompt lengkap dan resep ada di `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/tank-local-finishing`.
+
+Putaran akhir Playwright di `localhost:3000` pada ID/EN × 360/768/1440 px memuat delapan gambar per halaman, HTTP 200, satu H1, tanpa overflow atau error JavaScript. Entri cache optimizer yang terkait dengan varian Tank yang diuji dibersihkan. Ada 42 screenshot adegan revisi yang berubah dari baseline dan enam screenshot home charging yang sama. Crop dan keterbacaan diperiksa pada halaman. Screenshot dan file sementara pengujian dihapus setelah selesai.
+
 ---
 
 ## 8. Checklist peluncuran (untuk user + Claude, bukan Codex)
