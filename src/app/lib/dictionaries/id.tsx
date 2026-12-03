@@ -1031,7 +1031,7 @@ export const id = {
 
   // ===================== TANK (pra-peluncuran) =====================
   "tank.productPage.hero.imageAlt":
-    "Wedison Tank abu-abu terparkir utuh di jalur berbatu dengan cahaya sore hangat",
+    "Pengendara Wedison Tank abu-abu di jalur berbatu dengan cahaya sore hangat dan debu tipis",
   "tank.productPage.hero.title": "TANK",
   "tank.productPage.hero.description":
     "Karakter tangguh. Fungsional di setiap detail.",
@@ -1067,7 +1067,7 @@ export const id = {
     "Rangka pelindung di depan dan samping membantu menjaga bodi dari benturan ringan, saat parkir di tempat sempit maupun saat melintasi jalan yang kurang mulus.",
 
   "tank.productPage.productHighlight3.imageAlt":
-    "Wedison Tank utuh dari belakang, dengan penutup port SuperCharge di dalam ceruk kiri dashboard",
+    "Wedison Tank tampak belakang dengan port SuperCharge terbuka di dalam ceruk kiri dashboard, di jalur berbatu",
   "tank.productPage.productHighlight3.title": "Siap SuperCharge",
   "tank.productPage.productHighlight3.description":
     "Isi daya dari 15% ke 95% dalam 15 menit di SuperCharge. Jeda singkat, lalu kembali bekerja.",

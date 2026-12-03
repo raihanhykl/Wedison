@@ -919,6 +919,16 @@ Empat hasil imagegen bawaan dipakai sebagai referensi cahaya. Komposit mengambil
 
 Putaran akhir Playwright di `localhost:3000` pada ID/EN × 360/768/1440 px memuat delapan gambar per halaman, HTTP 200, satu H1, tanpa overflow atau error JavaScript. Entri cache optimizer yang terkait dengan varian Tank yang diuji dibersihkan. Ada 42 screenshot adegan revisi yang berubah dari baseline dan enam screenshot home charging yang sama. Crop dan keterbacaan diperiksa pada halaman. Screenshot dan file sementara pengujian dihapus setelah selesai.
 
+### 7.12 Regenerasi adegan Tank dan pemulihan hero rider
+
+Arahan user menggantikan metode komposit di §7.10–7.11. Imagegen bawaan membuat ulang 14 gambar halaman dan satu gambar lifestyle sebagai adegan utuh, mengikuti referensi asli `New real assets` untuk bodi, lampu, visor, roda/hub, rak, dan proporsi. Foto `IMG_9442` dan `IMG_9443` jadi acuan port di ceruk dashboard kiri dan dua jalur kabel SuperCharge. `IMG_9247` dan `IMG_9248` jadi acuan port home charging pada panel depan dudukan jok. Pemeriksaan visual menolak kandidat dengan peralatan charging tambahan pada highlight atau koneksi yang hilang, dan memilih framing yang menampilkan komponen di dalam crop halaman. Ekspor memakai resize, crop dan encoding gambar saja. Hasil generatif dibandingkan secara visual dengan foto sumber, tanpa klaim identik sampai setiap detail kecil.
+
+Hero desktop, hero mobile dan OG dipulihkan persis dari commit `10be79d` yang memuat adegan rider awal yang disetujui. Alt hero kembali menjelaskan rider. Alt highlight SuperCharge menjelaskan port yang terbuka di ceruk dashboard kiri.
+
+Playwright di localhost memverifikasi ID/EN pada 390, 768, dan 1440 px dengan DPR 3, 1 dan 2. Masing-masing HTTP 200 dengan delapan gambar termuat, satu H1, tanpa overflow dan tanpa event pageerror. Respons file publik dari server cocok dengan file kerja. Crop hero, produk dan charging diperiksa pada ketiga lebar. Screenshot pengujian dihapus.
+
+Prompt final dan pemetaan semua master PNG tersedia di `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/tank-regenerasi-utuh/selected.json`. File dan parameter ekspor tersedia di `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/tank-regenerasi-utuh/export-report.json`.
+
 ---
 
 ## 8. Checklist peluncuran (untuk user + Claude, bukan Codex)

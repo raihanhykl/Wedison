@@ -1035,7 +1035,7 @@ export const en = {
 
   // ===================== TANK (pre-launch) =====================
   "tank.productPage.hero.imageAlt":
-    "Complete grey Wedison Tank parked on a rocky trail in warm evening light",
+    "Rider on a grey Wedison Tank on a rocky trail in warm evening light with a light dust wake",
   "tank.productPage.hero.title": "TANK",
   "tank.productPage.hero.description":
     "Rugged character. Utility in every detail.",
@@ -1071,7 +1071,7 @@ export const en = {
     "Protective bars at the front and sides help guard the bodywork against minor knocks, whether you are parking in a tight spot or riding over rough roads.",
 
   "tank.productPage.productHighlight3.imageAlt":
-    "Complete Wedison Tank from behind, with the SuperCharge inlet cover inside the left dashboard recess",
+    "Rear three-quarter view of Wedison Tank on a rocky trail with the SuperCharge inlet open in the left dashboard recess",
   "tank.productPage.productHighlight3.title": "SuperCharge Ready",
   "tank.productPage.productHighlight3.description":
     "Charge from 15% to 95% in 15 minutes at a SuperCharge station. A short break, then back to work.",
