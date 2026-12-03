@@ -43,8 +43,9 @@ export const en = {
   "btn.testRide.product": "Test Ride Now",
   "btn.testRide.short": "Book a Test Ride",
   "btn.findShowroom": "Find a Showroom",
-  "product.brochure.title": "{model} Brochure",
-  "product.brochure.desc": "Full specs and key features in one PDF, handy to save or share.",
+  "product.brochure.title": "Wedison Brochure",
+  "product.brochure.desc":
+    "Every Wedison model, SuperCharge, and warranty in one brochure. Handy to compare, save, or share.",
   "product.colors.title": "Choose Your {model} Color",
   "product.colors.desc": "Available in {count} colors. Tap one to see how it looks.",
   "product.colors.label": "Color",

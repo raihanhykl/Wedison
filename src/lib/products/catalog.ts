@@ -28,19 +28,17 @@ export type ProductMeta = {
   launched: boolean;
   /** Mendukung SuperCharge (memengaruhi section SuperCharge di halaman produk). */
   supercharge: boolean;
-  /** Brosur PDF tersedia di public/brochure/brochure-<id>.pdf. */
-  brochure: boolean;
   /** Buku panduan PDF tersedia di public/user-manual/. */
   manual: boolean;
 };
 
 export const PRODUCTS: Record<ProductId, ProductMeta> = {
-  bees: { name: "Bees", enumKey: "BEES", launched: true, supercharge: false, brochure: true, manual: true },
-  "bees-pro": { name: "Bees Pro", enumKey: "BEES_PRO", launched: false, supercharge: true, brochure: false, manual: false },
-  athena: { name: "Athena", enumKey: "ATHENA", launched: true, supercharge: true, brochure: true, manual: true },
-  victory: { name: "Victory", enumKey: "VICTORY", launched: true, supercharge: true, brochure: true, manual: true },
-  tank: { name: "Tank", enumKey: "TANK", launched: false, supercharge: true, brochure: false, manual: false },
-  edpower: { name: "EdPower", enumKey: "EDPOWER", launched: true, supercharge: true, brochure: true, manual: true },
+  bees: { name: "Bees", enumKey: "BEES", launched: true, supercharge: false, manual: true },
+  "bees-pro": { name: "Bees Pro", enumKey: "BEES_PRO", launched: false, supercharge: true, manual: false },
+  athena: { name: "Athena", enumKey: "ATHENA", launched: true, supercharge: true, manual: true },
+  victory: { name: "Victory", enumKey: "VICTORY", launched: true, supercharge: true, manual: true },
+  tank: { name: "Tank", enumKey: "TANK", launched: false, supercharge: true, manual: false },
+  edpower: { name: "EdPower", enumKey: "EDPOWER", launched: true, supercharge: true, manual: true },
 };
 
 /** Model yang sudah diluncurkan (publik), urut tampil. */

@@ -28,13 +28,12 @@ import { BookingTrigger } from "@/components/booking/booking-trigger";
 import { ArtDirectedImage } from "@/components/art-directed-image";
 import { pick, rupiahShort, type StartingPrice } from "@/lib/pricing/select";
 import type { ProductId } from "@/lib/pricing/types";
-import { LIVE_PRODUCT_IDS, PRODUCT_NAMES, isLaunched, liveCountWord } from "@/lib/products/catalog";
+import { LIVE_PRODUCT_IDS, PRODUCT_NAMES, isLaunched } from "@/lib/products/catalog";
 import { whatsappUrl } from "@/lib/seo/site";
 import SuperChargeMapSection from "./supercharge-map-section";
+import UspPanel from "./usp-panel";
 import type { Site } from "@/app/[locale]/super-charge/locations/types";
 import hero from "./home-hero.module.css";
-
-const capitalize = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
 
 type Lang = "id" | "en";
 
@@ -184,9 +183,9 @@ const COPY: Record<Lang, Record<string, string>> = {
 
     familyLabel: "Jajaran Model",
     from: "Mulai",
-    familyTitle: "{count} model. Satu standar kualitas.",
+    familyTitle: "Beda karakter, satu standar kualitas.",
     familySub:
-      "Karakter dan peruntukannya berbeda, tetapi semuanya dirancang dan dirakit dengan standar yang sama.",
+      "Pilih yang paling pas dengan keseharian Anda. Semuanya dirancang dan dirakit dengan standar yang sama.",
     learn: "Jelajahi",
     Commute: "Harian",
     Sport: "Sporty",
@@ -261,9 +260,9 @@ const COPY: Record<Lang, Record<string, string>> = {
 
     familyLabel: "The Lineup",
     from: "From",
-    familyTitle: "{count} motorcycles, one standard.",
+    familyTitle: "Different characters, one standard.",
     familySub:
-      "Distinct characters for different needs, all built to the same standard.",
+      "Pick the one that fits your day. Every model is designed and built to the same standard.",
     learn: "Explore",
     Commute: "Commute",
     Sport: "Sport",
@@ -461,6 +460,9 @@ export default function Landing({
       {/* Sticky quick-action bar dihapus: keempat tautannya (Test Ride, Bandingkan,
           SuperCharge, Showroom) kini semuanya sudah ada di navbar. */}
 
+      {/* ============ USP 15 95 50 8 (panel instrumen) ============ */}
+      <UspPanel />
+
       {/* ============ ELECTRIC FAMILY (immersive cards) ============ */}
       <section
         id="lineup"
@@ -471,7 +473,7 @@ export default function Landing({
             {c.familyLabel}
           </p>
           <h2 className="mx-auto mt-3 max-w-[20ch] text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
-            {c.familyTitle.replace("{count}", capitalize(liveCountWord(lang)))}
+            {c.familyTitle}
           </h2>
           <p className="mx-auto mt-4 max-w-[44ch] text-muted-foreground">
             {c.familySub}
