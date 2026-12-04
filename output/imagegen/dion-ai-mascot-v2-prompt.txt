@@ -1,0 +1,11 @@
+Mode: built-in image_gen; transparent background.
+
+Use case: precise-object-edit
+Asset type: transparent Dion AI chatbot mascot PNG for upload directly to Cekat.ai.
+Input images: Image 1 is the EDIT TARGET, the existing green-helmet Dion mascot. Image 2 is a LOGO REFERENCE ONLY, the official Wedison logo; do not use its background.
+Edit Image 1 in exactly these three ways only:
+1. Change the mascot's currently dark face/skin surface inside the helmet to bright clean white (#FFFFFF), retaining its original surface contour and subtle 3D shading. Keep the black fabric neck and helmet padding unchanged.
+2. Add the official Wedison logo from Image 2 centered on the front middle forehead panel of the helmet, between the existing two ivory vertical stripes. Preserve the official emblem geometry and WEDISON wordmark. Render this small logo in white so it is legible on the existing deep-green helmet. It should look printed onto the helmet, without a patch, badge, extra panel, or background.
+3. Make the face more cheerful and warmly welcoming: lively happy eyes, friendly raised eyebrows, and a broader warm smile. Because the skin is now white, render the eyes, eyebrows and smile in dark ink for clear contrast. Keep the mascot's original simple stylized facial character and proportions.
+Strict invariants: preserve EVERYTHING else in Image 1 unchanged: identical deep-green helmet design, helmet shape and ivory/sage trim, ear pieces, padding, neck, clothing, body shape, pose, framing, camera, subject size, canvas composition, materials, lighting, 3D render style, and transparent background. Do not add hands, props, accessories, blush, other colors, text outside the requested logo, or any scene. Do not redesign the character. Maintain genuine alpha transparency.
+
