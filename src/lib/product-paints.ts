@@ -34,8 +34,7 @@ const paint = (model: ProductId, slug: string, id: string, en: string, hex: stri
   src: `/paints/${model}-${file}-${finish}.webp`,
 });
 
-// Model tanpa entri (mis. Bees Pro & Tank sebelum nama warna resmi + aset cutout tersedia) →
-// color picker tidak dirender dan JSON-LD tidak mencantumkan warna.
+// Model tanpa entri tidak menampilkan color picker atau warna di JSON-LD.
 export const PRODUCT_PAINTS: Partial<Record<ProductId, ModelPaints>> = {
   athena: {
     aspectRatio: 1100 / 924,
@@ -56,6 +55,13 @@ export const PRODUCT_PAINTS: Partial<Record<ProductId, ModelPaints>> = {
       paint("bees", "black", "Hitam", "Black", "#19191a"),
     ],
   },
+  "bees-pro": {
+    aspectRatio: 1100 / 1019,
+    paints: [
+      paint("bees-pro", "grey", "Abu-abu", "Grey", "#77787a"),
+      paint("bees-pro", "black", "Hitam", "Black", "#19191a"),
+    ],
+  },
   edpower: {
     aspectRatio: 1100 / 924,
     paints: [
@@ -64,6 +70,13 @@ export const PRODUCT_PAINTS: Partial<Record<ProductId, ModelPaints>> = {
       paint("edpower", "white", "Putih", "White", "#eeeff0"),
       paint("edpower", "grey", "Abu-abu", "Grey", "#4a4f57"),
       paint("edpower", "black", "Hitam", "Black", "#161616"),
+    ],
+  },
+  tank: {
+    aspectRatio: 1100 / 733,
+    paints: [
+      paint("tank", "grey", "Abu-abu", "Grey", "#606975"),
+      paint("tank", "black", "Hitam", "Black", "#202224"),
     ],
   },
   victory: {
