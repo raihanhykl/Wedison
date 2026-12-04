@@ -955,7 +955,7 @@ export const id = {
   "bees-pro.productPage.techSpecs3.desc": "Kecepatan Maksimum",
 
   "bees-pro.productPage.productOverview.imageAlt":
-    "Wedison Bees Pro silver tampak tiga perempat belakang di studio",
+    "Wedison Bees Pro silver tampak samping di studio",
   "bees-pro.productPage.productOverview.title": "Sporty di Setiap Sudut",
   "bees-pro.productPage.productOverview.description":
     "Bees Pro dirancang untuk Anda yang ingin tampil tegas di jalanan kota. Garis bodinya tajam, detailnya rapi, dan baterainya siap diisi ulang di SuperCharge saat jadwal sedang padat. Satu motor untuk rutinitas harian maupun rencana yang datang mendadak.",

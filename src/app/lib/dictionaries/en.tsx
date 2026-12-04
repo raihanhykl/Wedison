@@ -960,7 +960,7 @@ export const en = {
   "bees-pro.productPage.techSpecs3.desc": "Top Speed",
 
   "bees-pro.productPage.productOverview.imageAlt":
-    "Silver Wedison Bees Pro in a rear three-quarter studio view",
+    "Side profile of a silver Wedison Bees Pro in a studio",
   "bees-pro.productPage.productOverview.title": "Sporty from Every Angle",
   "bees-pro.productPage.productOverview.description":
     "Bees Pro is made for riders who want to stand out on city streets. Its lines are sharp, its details are clean, and its battery is ready for SuperCharge when your day gets busy. One motorcycle for the daily routine and for plans that come up at short notice.",

@@ -957,6 +957,12 @@ Playwright di localhost memeriksa ID/EN pada 390, 768, dan 1440 px. Masing-masin
 
 Prompt, referensi, dan pemetaan master final ada di `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/bees-pro-silver/selected.json`.
 
+### 7.16 Koreksi foto Sporty di Setiap Sudut
+
+ImageGen bawaan memakai profil samping asli Bees Pro silver dari `mini PRO新配色.png` sebagai acuan geometri. Foto baru menampilkan setang dan roda depan dalam posisi lurus, jarak antarsumbu roda dan pijakan mengikuti referensi, serta pencahayaan studio yang sama. Satu master dipakai untuk crop desktop dan mobile, dengan motor utuh dari spion sampai ban dan standar. Alt ID dan EN mengikuti sudut baru.
+
+Playwright memeriksa crop dan respons aset di localhost untuk ID/EN pada 390, 768, dan 1440 px. Prompt, sumber, dan master tersimpan di `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/bees-pro-overview-profile/selected.json`.
+
 ---
 
 ## 8. Checklist peluncuran (untuk user + Claude, bukan Codex)
