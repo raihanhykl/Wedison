@@ -186,10 +186,16 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
       {pricing && isProductId(motorType) && <PricingSection model={motorType} pricing={pricing} />}
 
       {/* ============ PRODUCT OVERVIEW ============ */}
+      {/* Bees Pro's 1920×706 photo is 1.36× wider than its 2:1 desktop cover box. */}
       <FeatureBlock
         image={product.productOverview.imageUrl}
         imageMobile={product.productOverview.imageUrlMobile}
         imageClass={product.productOverview.className}
+        imageSizes={
+          motorType === "bees-pro"
+            ? "(min-width: 1280px) 1610px, (min-width: 1024px) calc(136vw - 131px), (min-width: 640px) calc(136vw - 87px), calc(100vw - 40px)"
+            : undefined
+        }
         alt={product.productOverview.imageAlt}
         title={product.productOverview.title}
         desc={product.productOverview.desc}
@@ -248,6 +254,7 @@ function FeatureBlock({
   image,
   imageMobile,
   imageClass,
+  imageSizes = "(max-width: 1280px) 100vw, 1200px",
   alt,
   title,
   desc,
@@ -255,6 +262,7 @@ function FeatureBlock({
   image: string;
   imageMobile?: string;
   imageClass?: string;
+  imageSizes?: string;
   alt: string;
   title: string;
   desc: any;
@@ -269,7 +277,7 @@ function FeatureBlock({
           desktop={image}
           mobile={imageMobile}
           alt={alt}
-          sizes="(max-width: 1280px) 100vw, 1200px"
+          sizes={imageSizes}
           className={cn("object-cover object-center", imageClass)}
         />
       </Reveal>

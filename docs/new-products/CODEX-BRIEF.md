@@ -963,6 +963,8 @@ ImageGen bawaan memakai profil samping asli Bees Pro silver dari `mini PRO新配
 
 Playwright memeriksa crop dan respons aset di localhost untuk ID/EN pada 390, 768, dan 1440 px. Prompt, sumber, dan master tersimpan di `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/bees-pro-overview-profile/selected.json`.
 
+Restorasi berikutnya memakai ImageGen bawaan pada crop yang disetujui. Siluet, framing, dan pencahayaan menjadi acuan tetap. Master desktop 2067×761 dan mobile 1122×1402 diekspor sebagai WebP 1920×706 (132 KiB) dan 768×960 (59 KiB). Atribut `sizes` khusus overview Bees Pro memperhitungkan bagian gambar yang dipotong oleh `object-cover`. Pada viewport 1440 px dengan DPR 1, Playwright mengonfirmasi Next.js mengirim AVIF 1920 px dengan ukuran 40 KiB. Uji ID/EN pada 390, 768, dan 1440 px lulus. Screenshot sementara dihapus. Sumber, prompt, master, dan ukuran ekspor tersimpan di `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/bees-pro-overview-hd/selected.json`.
+
 ---
 
 ## 8. Checklist peluncuran (untuk user + Claude, bukan Codex)
