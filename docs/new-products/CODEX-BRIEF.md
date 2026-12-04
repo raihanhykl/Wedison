@@ -10,6 +10,8 @@
 
 > **Revisi Bees Pro — 4 Des 2026:** gunakan referensi Bees Pro silver dan konsep studio tersendiri. Foto asli untuk tiga highlight. Lihat sumber, port charging, dan hasil QA di §7.15.
 
+> **Revisi model Tank — 4 Des 2026:** katalog baru menggantikan acuan geometri Tank untuk seluruh aset web. Gunakan Grey dan Black. Lihat perbedaan model, sumber, dan pemeriksaan di §7.17.
+
 ---
 
 ## 0. Konteks singkat
@@ -965,6 +967,16 @@ Playwright memeriksa crop dan respons aset di localhost untuk ID/EN pada 390, 76
 
 Restorasi berikutnya memakai ImageGen bawaan pada crop yang disetujui. Siluet, framing, dan pencahayaan menjadi acuan tetap. Master desktop 2067×761 dan mobile 1122×1402 diekspor sebagai WebP 1920×706 (132 KiB) dan 768×960 (59 KiB). Atribut `sizes` khusus overview Bees Pro memperhitungkan bagian gambar yang dipotong oleh `object-cover`. Pada viewport 1440 px dengan DPR 1, Playwright mengonfirmasi Next.js mengirim AVIF 1920 px dengan ukuran 40 KiB. Uji ID/EN pada 390, 768, dan 1440 px lulus. Screenshot sementara dihapus. Sumber, prompt, master, dan ukuran ekspor tersimpan di `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/bees-pro-overview-hd/selected.json`.
 
+### 7.17 Pembaruan model Tank berdasarkan katalog September 2026
+
+Sumber utama ada di `/Users/raihanhaykal/Downloads/TANK-01 Sep 2026  (BLACK and GREY)`. Pemeriksaan mencakup enam foto motor utuh pada subfolder 01 Sep serta 20 foto detail pada subfolder 02 Sep. Foto utuh menunjukkan rak tubular terbuka yang menonjol di atas lampu utama asimetris, dua spion, rangka samping yang berlanjut ke pijakan, hub tertutup dan cover belakang hitam, dua bantalan jok, dan sandaran penumpang yang lebih pendek. Lampu belakang memiliki bagian tengah smoked dan ujung merah, dengan dua sein bening terpisah. Foto SuperCharge menunjukkan port di dashboard dalam kiri dengan tutup berengsel kiri. Port reguler berada di depan dudukan jok di atas tiga ventilasi.
+
+Seluruh 21 aset Tank diperbarui. Enam belas gambar halaman, kartu lifestyle, dan OG memakai Tank Grey. ImageGen bawaan memperbarui motor dalam adegan outdoor yang sudah disetujui, termasuk hero dengan rider dan charging di pinggir jalan. SuperCharge dilihat dari belakang-kiri agar konektor putih pada panel dalam kiri terbaca. Kabel cadangan kembali ke dudukan stasiun. Adegan home charging menunjukkan charger portabel dengan kabel tipis menuju dudukan jok. Detail kecil pada adegan generatif dapat berbeda dari foto katalog.
+
+Navbar memakai foto katalog `4.png` dari subfolder 01 Sep. Color picker Grey dan Black memakai foto asli `5.png` dari subfolder yang sama. Warna merah pada panel cat diubah secara selektif. Kedua swatch memiliki dimensi, posisi dan alpha identik, dengan perubahan piksel hanya pada warna panel. Alt highlight depan mengikuti rak yang terlihat. Spesifikasi dan copy penjualan mengikuti data sebelumnya.
+
+Pemeriksaan visual memeriksa rak depan, lampu asimetris, roda belakang, tail lamp, lokasi konektor dan kedua jalur kabel. Bagian muka port SuperCharge tertutup oleh konektor saat pengisian. Playwright membuka halaman Tank ID dan EN di localhost pada 390, 768, dan 1440 px. Delapan gambar per halaman dan pergantian kedua warna termuat dari aset final. Aset navbar, lifestyle, OG, dan kedua cutout juga cocok byte dengan respons localhost. TypeScript lulus. Screenshot pengujian dihapus. Master, prompt, dan laporan ekspor tersimpan di `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/tank-catalog-sep-2026/selected.json`.
+
 ---
 
 ## 8. Checklist peluncuran (untuk user + Claude, bukan Codex)
@@ -974,7 +986,7 @@ Restorasi berikutnya memakai ImageGen bawaan pada crop yang disetujui. Siluet, f
 - [ ] **Benefit & S&K harga** di `/admin/pricing` → tab *Benefits & terms* (Jabodetabek & Bandung · Cash) disesuaikan: saat ini menyebut "Voucher charging Rp3 jt untuk Athena, Victory, dan EdPower" dan garansi 3 tahun/100.000 km. Pastikan berlaku/tidak untuk Bees Pro & Tank.
 - [ ] Tarif SuperCharge Bees Pro & Tank diisi di `/admin/pricing` → *SuperCharge & referral* (default kosong = tidak tampil)
 - [ ] Harga di DB production diisi lewat `/admin/pricing` (Jabodetabek & Bandung · Cash): Bees Pro 36.900.000 − 4.900.000 = 32.000.000; Tank 45.900.000 − 6.400.000 = 39.500.000. Seed hanya berjalan sekali di server, jadi baris baru **tidak** otomatis masuk ke DB yang sudah ada.
-- [ ] Opsional: nama warna resmi + cutout per warna (`public/paints/<id>-<warna>-glossy.webp`) → tambah di `src/lib/product-paints.ts` agar color picker muncul
+- [x] Color picker Grey dan Black untuk Bees Pro dan Tank terdaftar di `src/lib/product-paints.ts` dengan cutout di `public/paints/`.
 - [ ] Opsional: brosur `public/brochure/brochure-<id>.pdf` & buku panduan → set `brochure`/`manual: true` di katalog
 - [ ] Opsional: model di Opening Teasers (`MODEL_KEYS` di `src/lib/teasers/teaser.ts` + server schema). Sengaja belum ditambahkan karena mengubah validasi konten teaser yang sudah ada.
 - [ ] Ubah `launched: true` di `src/lib/products/catalog.ts` → navbar, footer, beranda, `/products`, Bandingkan, sitemap, llms.txt, dan teks "Enam model" ikut otomatis

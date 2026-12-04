@@ -1061,7 +1061,7 @@ export const id = {
     "Rak yang kokoh di bagian belakang siap menampung boks, keranjang, atau tas besar. Sandaran penumpang tetap terpasang, jadi Anda tidak perlu memilih antara barang dan boncengan.",
 
   "tank.productPage.productHighlight2.imageAlt":
-    "Wedison Tank utuh dari sudut depan, menonjolkan rangka pelindung dan lampu di jalur berbatu",
+    "Wedison Tank tampak tiga perempat depan dengan rak tabung di atas lampu dan rangka pelindung di jalur berbatu",
   "tank.productPage.productHighlight2.title": "Rangka Pelindung di Sekeliling Bodi",
   "tank.productPage.productHighlight2.description":
     "Rangka pelindung di depan dan samping membantu menjaga bodi dari benturan ringan, saat parkir di tempat sempit maupun saat melintasi jalan yang kurang mulus.",

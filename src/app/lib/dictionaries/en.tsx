@@ -1065,7 +1065,7 @@ export const en = {
     "A sturdy rear rack takes a box, a basket or a large bag. The passenger backrest stays in place, so you do not have to choose between cargo and a pillion.",
 
   "tank.productPage.productHighlight2.imageAlt":
-    "Complete Wedison Tank from a front angle, highlighting the protective frame and lights on a rocky trail",
+    "Front three-quarter view of the Wedison Tank with its tubular rack above the headlamp and protective frame on a rocky trail",
   "tank.productPage.productHighlight2.title": "A Protective Frame All Around",
   "tank.productPage.productHighlight2.description":
     "Protective bars at the front and sides help guard the bodywork against minor knocks, whether you are parking in a tight spot or riding over rough roads.",
