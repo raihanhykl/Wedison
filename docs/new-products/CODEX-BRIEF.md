@@ -8,6 +8,8 @@
 
 > **Arahan visual Tank diperbarui user 17 Nov 2026 — lihat §7.4.** Hero outdoor dramatis sedikit warm dengan karakter lensa 50mm dan rider telah **disetujui user**. Tema diterapkan ke seluruh set gambar Tank, dengan tiga highlight menampilkan motor utuh.
 
+> **Revisi Bees Pro — 4 Des 2026:** gunakan referensi Bees Pro silver dan konsep studio tersendiri. Foto asli untuk tiga highlight. Lihat sumber, port charging, dan hasil QA di §7.15.
+
 ---
 
 ## 0. Konteks singkat
@@ -43,11 +45,11 @@ Status: kedua model `launched: false` di [`src/lib/products/catalog.ts`](../../s
 
 Centang `[x]` saat selesai; tambahkan catatan singkat di belakang bila perlu (mis. "v2, bodi dirapikan").
 
-### A. Gambar Bees Pro (`public/bees-pro/`, sumber: `/Users/raihanhaykal/wedison/asset/beespro`)
+### A. Gambar Bees Pro (`public/bees-pro/`, sumber revisi: katalog foto silver di §7.15)
 - [x] `bees-pro-product-hero.webp` (1920×1080) + `bees-pro-product-hero-mobile.webp` (768×960)
 - [x] `bees-pro-product-overview.webp` (1920×706) + `-mobile` (768×960)
-- [x] `bees-pro-product-card1.webp` dasbor (1920×1080) + `-mobile`
-- [x] `bees-pro-product-card2.webp` jok & lampu belakang (1920×1080) + `-mobile`
+- [x] `bees-pro-product-card1.webp` lampu depan bersudut (1920×1080) + `-mobile`
+- [x] `bees-pro-product-card2.webp` bagasi di bawah jok (1920×1080) + `-mobile`
 - [x] `bees-pro-product-card3.webp` port SuperCharge (1920×1080) + `-mobile`
 - [x] `bees-pro-charging-overview.webp` (1920×706) + `-mobile`
 - [x] `bees-pro-charging-card1.webp` SuperCharge (1920×706) + `-mobile`
@@ -942,6 +944,18 @@ Imagegen bawaan memperbarui delapan gambar desktop dan mobile. Pada highlight ra
 Pada overview dan kartu SuperCharge, aspal berada di depan dan sisi kanan area pengisian. Panel depan charger dan sisi terbuka kanopi menghadap jalan, dua tiang berada di sisi bukit, dan seluruh area parkir memakai beton polos tanpa garis kuning. Overview menampilkan charger rumah tergulung dan tidak tersambung. Prompt terpilih dan master dicatat di `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/tank-skala-dan-orientasi-jalan/selected.json`.
 
 Playwright di localhost memeriksa ID/EN pada 390, 768 dan 1440 px. Delapan gambar termuat per halaman dan setiap respons untuk aset revisi cocok byte dengan file kerja. Crop keempat section diperiksa pada ketiga ukuran dan screenshot sementara dihapus.
+
+### 7.15 Bees Pro silver, studio baru dan tiga highlight
+
+Referensi utama ada di `/Users/raihanhaykal/Downloads/BeesPro - 02 Sep 2026 (BLACK, BLUE, RED, SILVER)`. Lampiran `侧面.png` dan `mini PRO新配色.png` serta `BeesPro.png` menjadi acuan model. ImageGen bawaan membuat adegan utuh dengan dinding mineral warna gading dan cahaya hangat dari kiri. Kartu lifestyle memakai pintu masuk berpalet sama. Foto katalog asli dipakai untuk navbar transparan. Detail kecil pada adegan generatif dapat berbeda dari foto katalog.
+
+Tiga highlight memakai foto katalog `IMG_3990.JPG` (lampu depan bersudut), `IMG_3997.JPG` (bagasi di bawah jok), dan `IMG_4017.JPG` (port SuperCharge pada panel kiri). Copy dan alt ID/EN mengikuti fitur yang terlihat di foto.
+
+Charging memakai area pengisian beratap dan carport rumah dengan material serta pencahayaan yang selaras dengan studio. `SUPERCHARGE FRONT.png` menjadi referensi kabinet dan `IMG_9443.jpeg` dari foto asli Tank menjadi acuan proporsinya terhadap motor. Pada adegan SuperCharge, kabel aktif terhubung ke panel dalam kiri sesuai `IMG_4017.JPG` dan kabel cadangan kembali ke dudukan samping stasiun. Pada adegan home charging, kabelnya terhubung ke panel depan di bawah jok sesuai `IMG_3985.JPG`.
+
+Playwright di localhost memeriksa ID/EN pada 390, 768, dan 1440 px. Masing-masing memuat delapan gambar dan tiga judul highlight dengan HTTP 200, tanpa overflow atau event `pageerror`. Respons file publik cocok byte dengan file kerja. Hero mobile diperbaiki setelah pengecekan crop. Screenshot sementara dihapus. Seluruh 19 aset memenuhi dimensi dan batas ukuran di §3. Pemeriksaan TypeScript lulus.
+
+Prompt, referensi, dan pemetaan master final ada di `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/bees-pro-silver/selected.json`.
 
 ---
 

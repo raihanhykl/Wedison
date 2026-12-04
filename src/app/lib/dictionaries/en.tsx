@@ -942,7 +942,7 @@ export const en = {
   // Draft copy by Claude 2026-11-16, pending Codex review (docs/new-products/CODEX-BRIEF.md).
   // Spec figures stay "-" until official data is available; never fill in guesses.
   "bees-pro.productPage.hero.imageAlt":
-    "Black Wedison Bees Pro in a dark studio with vertical light strips",
+    "Silver Wedison Bees Pro in a front three-quarter studio view",
   "bees-pro.productPage.hero.title": "BEES PRO",
   "bees-pro.productPage.hero.description": "Sharp lines. A sporty presence.",
 
@@ -960,37 +960,37 @@ export const en = {
   "bees-pro.productPage.techSpecs3.desc": "Top Speed",
 
   "bees-pro.productPage.productOverview.imageAlt":
-    "Black Wedison Bees Pro side view against a concrete wall",
+    "Silver Wedison Bees Pro in a rear three-quarter studio view",
   "bees-pro.productPage.productOverview.title": "Sporty from Every Angle",
   "bees-pro.productPage.productOverview.description":
     "Bees Pro is made for riders who want to stand out on city streets. Its lines are sharp, its details are clean, and its battery is ready for SuperCharge when your day gets busy. One motorcycle for the daily routine and for plans that come up at short notice.",
 
   "bees-pro.productPage.productHighlight1.imageAlt":
-    "Bees Pro digital instrument panel showing speed and riding mode",
-  "bees-pro.productPage.productHighlight1.title": "An Easy-to-Read Display",
+    "Close-up of the angular front light and silver fairing on the Bees Pro",
+  "bees-pro.productPage.productHighlight1.title": "Angular Front Lights",
   "bees-pro.productPage.productHighlight1.description":
-    "Speed, battery level and riding mode are shown clearly on the digital display. Everything you need, in a single glance.",
+    "The front lights follow the sharp lines of the silver bodywork, giving the Bees Pro a sporty face.",
 
   "bees-pro.productPage.productHighlight2.imageAlt":
-    "Bees Pro seat with red stitching and LED tail light",
-  "bees-pro.productPage.productHighlight2.title": "Details, Carefully Finished",
+    "Bees Pro storage compartment with the seat open",
+  "bees-pro.productPage.productHighlight2.title": "Under-Seat Storage",
   "bees-pro.productPage.productHighlight2.description":
-    "A seat with red contrast stitching and an angular LED tail light. Bees Pro looks well put together from front to back.",
+    "Lift the seat to store small items like gloves or folded rain gear and keep the footboard clear.",
 
   "bees-pro.productPage.productHighlight3.imageAlt":
-    "Close-up of the Bees Pro SuperCharge port",
-  "bees-pro.productPage.productHighlight3.title": "SuperCharge Ready",
+    "Open SuperCharge port on the left inner panel of the Bees Pro",
+  "bees-pro.productPage.productHighlight3.title": "SuperCharge Within Reach",
   "bees-pro.productPage.productHighlight3.description":
-    "Charge from 15% to 95% in 15 minutes at a SuperCharge station, or plug in at home when you are not in a hurry.",
+    "Open the port cover on the left inner panel to plug in the SuperCharge cable.",
 
   "bees-pro.productPage.chargingOverview.imageAlt":
-    "Bees Pro front view in a white garage, between a home charger and a SuperCharge station",
+    "Silver Wedison Bees Pro in a charging bay",
   "bees-pro.productPage.chargingOverview.title": "Two Ways to Charge",
   "bees-pro.productPage.chargingOverview.description":
     "Stop at SuperCharge when time is short, or charge gradually at home while you rest. Bees Pro is ready for both.",
 
   "bees-pro.productPage.chargingHighlight1.imageAlt":
-    "Bees Pro at a Wedison SuperCharge station, cable connected",
+    "Wedison SuperCharge cable plugged into the left inner panel of the Bees Pro",
   "bees-pro.productPage.chargingHighlight1.title": "SuperCharge in 15 Minutes",
   "bees-pro.productPage.chargingHighlight1.description": (
     <>
@@ -1003,7 +1003,7 @@ export const en = {
   ),
 
   "bees-pro.productPage.chargingHighlight2.imageAlt":
-    "Bees Pro plugged into a home charger in a white garage",
+    "Home charger connected to the port below the Bees Pro seat in a carport",
   "bees-pro.productPage.chargingHighlight2.title": "Everyday Home Charging",
   "bees-pro.productPage.chargingHighlight2.description":
     "Plug in at home while you rest, then carry on without a detour to recharge.",

@@ -937,7 +937,7 @@ export const id = {
   // Copy draf Claude 2026-11-16, menunggu verifikasi Codex (docs/new-products/CODEX-BRIEF.md).
   // Angka spesifikasi = "-" sampai data resmi tersedia; JANGAN diisi tebakan.
   "bees-pro.productPage.hero.imageAlt":
-    "Wedison Bees Pro hitam di studio gelap dengan garis lampu vertikal",
+    "Wedison Bees Pro silver tampak tiga perempat depan di studio",
   "bees-pro.productPage.hero.title": "BEES PRO",
   "bees-pro.productPage.hero.description": "Garis tegas. Kehadiran yang sporty.",
 
@@ -955,38 +955,38 @@ export const id = {
   "bees-pro.productPage.techSpecs3.desc": "Kecepatan Maksimum",
 
   "bees-pro.productPage.productOverview.imageAlt":
-    "Wedison Bees Pro hitam tampak samping di depan dinding beton",
+    "Wedison Bees Pro silver tampak tiga perempat belakang di studio",
   "bees-pro.productPage.productOverview.title": "Sporty di Setiap Sudut",
   "bees-pro.productPage.productOverview.description":
     "Bees Pro dirancang untuk Anda yang ingin tampil tegas di jalanan kota. Garis bodinya tajam, detailnya rapi, dan baterainya siap diisi ulang di SuperCharge saat jadwal sedang padat. Satu motor untuk rutinitas harian maupun rencana yang datang mendadak.",
 
   "bees-pro.productPage.productHighlight1.imageAlt":
-    "Panel instrumen digital Bees Pro menampilkan kecepatan dan mode berkendara",
-  "bees-pro.productPage.productHighlight1.title":
-    "Panel Instrumen yang Mudah Dibaca",
+    "Detail lampu depan bersudut dan panel silver Bees Pro",
+  "bees-pro.productPage.productHighlight1.title": "Lampu Depan Bersudut",
   "bees-pro.productPage.productHighlight1.description":
-    "Kecepatan, sisa baterai, dan mode berkendara tampil jelas di layar digital. Semua informasi penting terbaca dalam sekali lirik.",
+    "Bentuk lampu depan mengikuti garis tajam bodi silver, memberi Bees Pro tampilan sporty dari depan.",
 
   "bees-pro.productPage.productHighlight2.imageAlt":
-    "Jok Bees Pro dengan jahitan merah dan lampu belakang LED",
-  "bees-pro.productPage.productHighlight2.title": "Detail yang Dibuat Teliti",
+    "Kompartemen penyimpanan Bees Pro dengan jok terbuka",
+  "bees-pro.productPage.productHighlight2.title": "Bagasi di Bawah Jok",
   "bees-pro.productPage.productHighlight2.description":
-    "Jok dengan jahitan kontras merah dan lampu belakang LED bersudut tajam. Bees Pro terlihat rapi dari depan sampai belakang.",
+    "Angkat jok untuk menyimpan barang kecil seperti sarung tangan atau jas hujan lipat, agar pijakan kaki tetap lega.",
 
   "bees-pro.productPage.productHighlight3.imageAlt":
-    "Tampilan dekat port SuperCharge Bees Pro",
-  "bees-pro.productPage.productHighlight3.title": "Siap SuperCharge",
+    "Port SuperCharge terbuka pada panel dalam kiri Bees Pro",
+  "bees-pro.productPage.productHighlight3.title":
+    "Port SuperCharge Mudah Dijangkau",
   "bees-pro.productPage.productHighlight3.description":
-    "Isi daya dari 15% ke 95% dalam 15 menit di SuperCharge, atau colokkan di rumah saat Anda tidak sedang terburu-buru.",
+    "Buka penutup port di panel dalam sebelah kiri untuk menyambungkan kabel SuperCharge.",
 
   "bees-pro.productPage.chargingOverview.imageAlt":
-    "Bees Pro tampak depan di garasi putih, di antara charger rumah dan stasiun SuperCharge",
+    "Wedison Bees Pro silver di area pengisian daya",
   "bees-pro.productPage.chargingOverview.title": "Dua Cara Mengisi Daya",
   "bees-pro.productPage.chargingOverview.description":
     "Mampir ke SuperCharge saat waktu terbatas, atau isi perlahan di rumah saat Anda beristirahat. Bees Pro siap untuk keduanya.",
 
   "bees-pro.productPage.chargingHighlight1.imageAlt":
-    "Bees Pro di stasiun SuperCharge Wedison, kabel terhubung",
+    "Kabel stasiun SuperCharge Wedison terhubung ke panel dalam kiri Bees Pro",
   "bees-pro.productPage.chargingHighlight1.title": "SuperCharge dalam 15 Menit",
   "bees-pro.productPage.chargingHighlight1.description": (
     <>
@@ -999,7 +999,7 @@ export const id = {
   ),
 
   "bees-pro.productPage.chargingHighlight2.imageAlt":
-    "Bees Pro terhubung ke charger rumah di garasi putih",
+    "Charger rumah terhubung ke port di bawah jok Bees Pro di carport",
   "bees-pro.productPage.chargingHighlight2.title": "Isi Daya Harian di Rumah",
   "bees-pro.productPage.chargingHighlight2.description":
     "Colokkan di rumah saat Anda beristirahat, lalu lanjutkan aktivitas tanpa perlu mampir ke mana-mana.",
