@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
+import { formatProductNames, LIVE_PRODUCT_IDS } from "@/lib/products/catalog";
 
 // Web app manifest (dipasang otomatis sebagai <link rel="manifest">). Ikon dari logogram resmi.
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Wedison – Motor Listrik & SuperCharge",
     short_name: "Wedison",
-    description:
-      "Motor listrik Wedison (Athena, Bees, Victory, EdPower) dan jaringan pengisian cepat SuperCharge.",
+    description: `Motor listrik Wedison (${formatProductNames(LIVE_PRODUCT_IDS, "id")}) dan jaringan pengisian cepat SuperCharge.`,
     id: "/id/",
     start_url: "/id/",
     scope: "/",

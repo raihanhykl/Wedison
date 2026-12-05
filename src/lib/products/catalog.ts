@@ -34,10 +34,10 @@ export type ProductMeta = {
 
 export const PRODUCTS: Record<ProductId, ProductMeta> = {
   bees: { name: "Bees", enumKey: "BEES", launched: true, supercharge: false, manual: true },
-  "bees-pro": { name: "Bees Pro", enumKey: "BEES_PRO", launched: false, supercharge: true, manual: false },
+  "bees-pro": { name: "Bees Pro", enumKey: "BEES_PRO", launched: true, supercharge: true, manual: false },
   athena: { name: "Athena", enumKey: "ATHENA", launched: true, supercharge: true, manual: true },
   victory: { name: "Victory", enumKey: "VICTORY", launched: true, supercharge: true, manual: true },
-  tank: { name: "Tank", enumKey: "TANK", launched: false, supercharge: true, manual: false },
+  tank: { name: "Tank", enumKey: "TANK", launched: true, supercharge: true, manual: false },
   edpower: { name: "EdPower", enumKey: "EDPOWER", launched: true, supercharge: true, manual: true },
 };
 
@@ -53,6 +53,12 @@ export function isLaunched(id: string): boolean {
 }
 
 export const PRODUCT_NAMES = Object.fromEntries(ALL_PRODUCT_IDS.map((id) => [id, PRODUCTS[id].name])) as Record<ProductId, string>;
+
+export const LIVE_SUPERCHARGE_PRODUCT_IDS = LIVE_PRODUCT_IDS.filter((id) => PRODUCTS[id].supercharge);
+
+export function formatProductNames(ids: readonly ProductId[], locale: "id" | "en"): string {
+  return new Intl.ListFormat(locale).format(ids.map((id) => PRODUCT_NAMES[id]));
+}
 
 /** "BEES_PRO" → "bees-pro" (bentuk yang dipakai API publik & URL). */
 export function productIdFromEnum(v: string): ProductId | null {

@@ -8,7 +8,7 @@ import { z } from "zod";
 export const TEASER_LOCALES = ["id", "en"] as const;
 export type TeaserLocale = (typeof TEASER_LOCALES)[number];
 
-export const MODEL_KEYS = ["athena", "bees", "victory", "edpower"] as const;
+export const MODEL_KEYS = ["athena", "bees", "bees-pro", "victory", "tank", "edpower"] as const;
 export const IMAGE_SLOTS = ["heroDesktop", "heroMobile", "event", "experienceMain", "experienceLounge", "promo", "og"] as const;
 
 /** Zona waktu Indonesia yang didukung (tanpa DST). */

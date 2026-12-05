@@ -5,18 +5,21 @@
 //   {city} {showroom} {date} {time} {address}
 // sehingga mengganti tanggal/alamat tidak perlu menyunting ulang setiap kalimat.
 
+import { PRODUCT_NAMES, type ProductId } from "@/lib/products/catalog";
+
 export type TeaserLocale = "id" | "en";
 export type TeaserStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
 
-export const MODEL_KEYS = ["athena", "bees", "victory", "edpower"] as const;
+export const MODEL_KEYS = ["athena", "bees", "bees-pro", "victory", "tank", "edpower"] as const satisfies readonly ProductId[];
 export type ModelKey = (typeof MODEL_KEYS)[number];
 
-export const MODEL_CATALOG: Record<ModelKey, { name: string; href: string; image: string }> = {
-  athena: { name: "Athena", href: "/products/athena/", image: "/navbar-product/athena.webp" },
-  bees: { name: "Bees", href: "/products/bees/", image: "/navbar-product/bees.webp" },
-  victory: { name: "Victory", href: "/products/victory/", image: "/navbar-product/victory.webp" },
-  edpower: { name: "EdPower", href: "/products/edpower/", image: "/navbar-product/edpower.webp" },
-};
+export const MODEL_CATALOG = Object.fromEntries(
+  MODEL_KEYS.map((model) => [model, {
+    name: PRODUCT_NAMES[model],
+    href: `/products/${model}/`,
+    image: `/navbar-product/${model}.webp`,
+  }]),
+) as Record<ModelKey, { name: string; href: string; image: string }>;
 
 export const TIME_ZONES = [
   { value: "Asia/Jakarta", label: "WIB", name: "WIB · Jakarta, Surabaya, Bandung, Medan" },
@@ -109,7 +112,7 @@ export type TeaserContent = {
   };
   experience: { title: string; desc: string; items: { title: string; desc: string; linkLabel: string; linkHref: string }[]; imageMainAlt: string; imageLoungeAlt: string };
   promo: { title: string; desc: string; items: { title: string; desc: string }[]; terms: string; cta: string; imageAlt: string };
-  models: { title: string; desc: string; detail: string; taglines: Record<ModelKey, string> };
+  models: { title: string; desc: string; detail: string; taglines: Partial<Record<ModelKey, string>> };
   inquiry: { title: string; desc: string; directTitle: string; directDesc: string; whatsappLabel: string; whatsappText: string; emailLabel: string };
   faq: { title: string; items: { q: string; a: string }[] };
 };

@@ -41,8 +41,7 @@ const NAMES: Record<string, string> = PRODUCT_NAMES;
 /** Running text hero = nama model publik, urut katalog. */
 const LINEUP_MARQUEE = LIVE_PRODUCT_IDS.map((id) => PRODUCT_NAMES[id]).join("|");
 
-// Kartu model: 16:10 di >=640px, 4:5 di mobile -> dua aset terpisah (ArtDirectedImage).
-// SEMENTARA versi mobile = desktop; ganti dengan aset ASET-H2a–d versi 4:5 dari tim GD.
+// Kartu model: 16:10 di >=640px, 4:5 di mobile. Aset portrait dipakai bila tersedia.
 const ALL_MODELS = [
   {
     id: "athena",
@@ -66,7 +65,7 @@ const ALL_MODELS = [
     line: "Sport",
     productImage: {
       desktop: "/lifestyle/model-card-bees-pro.webp",
-      mobile: "/lifestyle/model-card-bees-pro.webp",
+      mobile: "/lifestyle/model-card-bees-pro-mobile.webp",
     },
   },
   {
@@ -83,7 +82,7 @@ const ALL_MODELS = [
     line: "Utility",
     productImage: {
       desktop: "/lifestyle/model-card-tank.webp",
-      mobile: "/lifestyle/model-card-tank.webp",
+      mobile: "/lifestyle/model-card-tank-mobile.webp",
     },
   },
   {

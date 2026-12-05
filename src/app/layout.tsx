@@ -5,6 +5,7 @@
 import type { Metadata, Viewport } from "next";
 import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
 import { robotsFor } from "@/app/lib/seo1";
+import { seoContent } from "@/app/lib/seo-strings";
 
 // Metadata default site-wide (fallback). Tiap halaman [locale] meng-override
 // via generateMetadata (canonical/hreflang/OG per-locale di seo1.ts).
@@ -13,8 +14,7 @@ import { robotsFor } from "@/app/lib/seo1";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Wedison – Motor Listrik & SuperCharge Indonesia",
-  description:
-    "Motor listrik Wedison: Athena, Bees, Victory, dan EdPower. SuperCharge 15% ke 95% dalam 15 menit, garansi baterai 3 tahun/100.000 km. Jadwalkan test ride.",
+  description: seoContent["/"].id.description,
   applicationName: SITE_NAME,
   robots: robotsFor(),
 };

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ShrinkHero } from "@/components/motion/shrink-hero";
 import { Reveal } from "@/components/motion/reveal";
 import { ArtDirectedImage } from "@/components/art-directed-image";
+import { formatProductNames, LIVE_SUPERCHARGE_PRODUCT_IDS } from "@/lib/products/catalog";
 
 /**
  * Hero SuperCharge — page-local (menggantikan HeroSection generik lama).
@@ -15,6 +16,7 @@ import { ArtDirectedImage } from "@/components/art-directed-image";
  */
 export default function SuperChargeHero() {
   const { t, language } = useLanguage();
+  const compatibleModels = formatProductNames(LIVE_SUPERCHARGE_PRODUCT_IDS, language === "en" ? "en" : "id");
 
   return (
     <ShrinkHero>
@@ -42,7 +44,7 @@ export default function SuperChargeHero() {
               </span>
             </h1>
             <p className="mt-5 max-w-[46ch] text-base text-white/85 sm:text-lg">
-              {t("supercharge.hero.description")}
+              {t("supercharge.hero.description").replace("{models}", compatibleModels)}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button

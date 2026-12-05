@@ -979,6 +979,16 @@ Pemeriksaan visual memeriksa rak depan, lampu asimetris, roda belakang, tail lam
 
 ---
 
+### 7.18 Bees Pro dan Tank di katalog publik
+
+Kedua model aktif di katalog bersama untuk navbar, kartu beranda, `/products`, footer, dan Bandingkan. Tautan halaman produk tersedia juga di Bandingkan versi mobile. Daftar kompatibilitas SuperCharge, sitemap, `llms.txt`, dan metadata situs mengikuti katalog. Spesifikasi yang masih berupa placeholder disembunyikan dari kartu katalog dan ringkasan produk.
+
+Kedua model tersedia di pengaturan teaser showroom dan tampil sesuai pilihan model masing-masing acara. Harga, tarif, dan penawaran per program mengikuti pengaturan masing-masing. Validasi teaser menerima data lama dengan empat model dan data baru dengan enam model.
+
+ImageGen membuat dua versi portrait untuk kartu beranda mobile dengan latar masing-masing model. Ekspor WebP 1080×1350 berukuran 131 KiB (Bees Pro) dan 178 KiB (Tank). Prompt dan sumber tersimpan di `/Users/raihanhaykal/.codex/generated_images/01a1e3b7-ce32-7391-9f98-cf901f7c4b25/bees-pro-tank-launch/export-report.json`.
+
+Playwright di localhost memverifikasi alur katalog ID/EN pada 360, 768, 1024, dan 1440 px. Navbar, kartu beranda, katalog, footer, pilihan di Bandingkan, tautan halaman produk, dan aset responsif lulus tanpa overflow atau `pageerror`. Daftar SuperCharge, sitemap, `llms.txt`, dan manifest memuat kedua model. Screenshot pengujian dihapus.
+
 ## 8. Checklist peluncuran (untuk user + Claude, bukan Codex)
 - [ ] Spesifikasi resmi Bees Pro & Tank diterima → isi kunci `bees-pro.specs.*`, `tank.specs.*`, dan `*.productPage.techSpecs1/3` di kamus ID/EN
 - [ ] Copy & SEO final setelah review Codex disetujui user
@@ -988,6 +998,6 @@ Pemeriksaan visual memeriksa rak depan, lampu asimetris, roda belakang, tail lam
 - [ ] Harga di DB production diisi lewat `/admin/pricing` (Jabodetabek & Bandung · Cash): Bees Pro 36.900.000 − 4.900.000 = 32.000.000; Tank 45.900.000 − 6.400.000 = 39.500.000. Seed hanya berjalan sekali di server, jadi baris baru **tidak** otomatis masuk ke DB yang sudah ada.
 - [x] Color picker Grey dan Black untuk Bees Pro dan Tank terdaftar di `src/lib/product-paints.ts` dengan cutout di `public/paints/`.
 - [ ] Opsional: brosur `public/brochure/brochure-<id>.pdf` & buku panduan → set `brochure`/`manual: true` di katalog
-- [ ] Opsional: model di Opening Teasers (`MODEL_KEYS` di `src/lib/teasers/teaser.ts` + server schema). Sengaja belum ditambahkan karena mengubah validasi konten teaser yang sudah ada.
-- [ ] Ubah `launched: true` di `src/lib/products/catalog.ts` → navbar, footer, beranda, `/products`, Bandingkan, sitemap, llms.txt, dan teks "Enam model" ikut otomatis
-- [ ] Deskripsi situs (layout/manifest/site.ts/seo-strings beranda, `/products`, `/compare`) diperbarui dari "Athena, Bees, Victory, EdPower"
+- [x] Bees Pro dan Tank tersedia sebagai pilihan model di Opening Teasers.
+- [x] Katalog publik mengaktifkan kedua model di navbar, footer, beranda, `/products`, Bandingkan, sitemap, dan `llms.txt`.
+- [x] Deskripsi beranda, `/products`, `/compare`, layout, manifest, dan data organisasi mengikuti katalog aktif.

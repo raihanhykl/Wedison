@@ -197,7 +197,7 @@ export const id = {
   "features.title": "Alasan Memilih",
   "features.titleHighlight": "Wedison",
   "features.description":
-    "Empat model, satu jaringan pengisian cepat, dan biaya harian yang jauh lebih ringan dari motor bensin.",
+    "Beragam model, satu jaringan pengisian cepat, dan biaya harian yang jauh lebih ringan dari motor bensin.",
   "features.longRangeBattery": "Jarak Tempuh hingga 200 km",
   "features.longRangeBatteryDesc":
     "Sekali pengisian cukup untuk beberapa hari perjalanan dalam kota, tergantung model dan pilihan baterai Anda.",
@@ -525,7 +525,7 @@ export const id = {
     "Baterai, motor, dan rangka dilindungi garansi 3 tahun atau 100.000 km, mana yang tercapai lebih dulu. Komponen lain bergaransi 1 sampai 2 tahun sesuai daftar resmi. Garansi mencakup kerusakan akibat cacat pabrik.",
   "contact.page.faq.q3": "Berapa lama waktu pengisian dayanya?",
   "contact.page.faq.a3":
-    "Di stasiun SuperCharge, Athena, Victory, dan EdPower terisi dari 15% ke 95% dalam sekitar 15 menit. Dengan charger rumah, pengisian penuh membutuhkan 4 sampai 6 jam untuk Bees, Athena, dan Victory, serta 8 sampai 10 jam untuk EdPower.",
+    "Di stasiun SuperCharge, motor yang kompatibel terisi dari 15% ke 95% dalam sekitar 15 menit. Dengan charger rumah, pengisian penuh membutuhkan 4 sampai 6 jam untuk Bees, Athena, dan Victory, serta 8 sampai 10 jam untuk EdPower.",
   "contact.page.faq.q4": "Apakah tersedia skema cicilan?",
   "contact.page.faq.a4":
     "Tersedia. Kami bekerja sama dengan beberapa mitra pembiayaan, dan tim kami akan membantu Anda memilih skema yang paling sesuai dengan anggaran.",
@@ -1351,7 +1351,7 @@ export const id = {
   "supercharge.hero.title": "Dari 15% ke 95%",
   "supercharge.hero.titleHighlight": "dalam 15 Menit",
   "supercharge.hero.description":
-    "SuperCharge adalah jaringan pengisian cepat yang dibangun Wedison sendiri, kompatibel dengan Athena, Victory, dan EdPower.",
+    "SuperCharge adalah jaringan pengisian cepat Wedison yang kompatibel dengan {models}.",
   "supercharge.hero.ctaPrimary": "Temukan Lokasi",
   "supercharge.hero.ctaSecondary": "Lihat Cara Kerjanya",
   "supercharge.hero.imageAlt":
@@ -1361,7 +1361,7 @@ export const id = {
   "supercharge.how.compare.home": "Isi daya di rumah",
   "supercharge.how.compare.homeValue": "4 - 6 jam",
   "supercharge.how.compare.note":
-    "Isi daya di rumah 0% ke 100%: Bees, Athena, dan Victory 4 - 6 jam, EdPower 8 - 10 jam. SuperCharge kompatibel dengan Athena, Victory, dan EdPower.",
+    "Isi daya di rumah 0% ke 100%: Bees, Athena, dan Victory 4 - 6 jam, EdPower 8 - 10 jam. Waktu pengisian di rumah bergantung pada model dan baterai.",
   "supercharge.how.tariff": "Tarif SuperCharge: Athena dan Victory {av}, EdPower {ed} {unit}.",
   "supercharge.how.step1.title": "Colokkan konektor",
   "supercharge.how.step1.desc":
@@ -1381,7 +1381,7 @@ export const id = {
   "supercharge.safety.fact2.desc":
     "Dirancang sesuai ketentuan keselamatan perangkat listrik Uni Eropa.",
   "supercharge.safety.fact3.title": "Khusus motor Wedison",
-  "supercharge.safety.fact3.desc": "Dibuat untuk sistem baterai Athena, Victory, dan EdPower.",
+  "supercharge.safety.fact3.desc": "Dibuat untuk sistem baterai motor Wedison yang kompatibel dengan SuperCharge.",
   "supercharge.safety.fact4.title": "Menjaga umur baterai",
   "supercharge.safety.fact4.desc":
     "Arus pengisian diatur otomatis, sehingga kecepatan tidak mengorbankan umur baterai.",

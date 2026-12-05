@@ -196,7 +196,7 @@ export const en = {
   "features.title": "Why Choose",
   "features.titleHighlight": "Wedison",
   "features.description":
-    "Four models, one charging network, and running costs substantially lower than petrol.",
+    "A range of models, one charging network, and running costs substantially lower than petrol.",
   "features.longRangeBattery": "Up to 200 km of Range",
   "features.longRangeBatteryDesc":
     "A single charge covers several days of city riding, depending on the model and battery selected.",
@@ -531,7 +531,7 @@ export const en = {
     "The battery, motor, and frame are covered for 3 years or 100,000 km, whichever comes first. Other components carry a 1 to 2 year warranty per the official list. The warranty covers manufacturing defects.",
   "contact.page.faq.q3": "How long does charging take?",
   "contact.page.faq.a3":
-    "At a SuperCharge station, Athena, Victory, and EdPower charge from 15% to 95% in about 15 minutes. On a household outlet, a full charge takes 4 to 6 hours for Bees, Athena, and Victory, and 8 to 10 hours for EdPower.",
+    "At a SuperCharge station, compatible motorcycles charge from 15% to 95% in about 15 minutes. On a household outlet, a full charge takes 4 to 6 hours for Bees, Athena, and Victory, and 8 to 10 hours for EdPower.",
   "contact.page.faq.q4": "Are financing options available?",
   "contact.page.faq.a4":
     "Yes. We offer several installment plans, and our team can help you select the one best suited to your budget.",
@@ -1349,7 +1349,7 @@ export const en = {
   "supercharge.hero.title": "Charge from 15% to 95% in",
   "supercharge.hero.titleHighlight": "Just 15 Minutes",
   "supercharge.hero.description":
-    "SuperCharge is the fast-charging network Wedison builds and operates itself, compatible with Athena, Victory, and EdPower.",
+    "SuperCharge is Wedison's fast-charging network, compatible with {models}.",
   "supercharge.hero.ctaPrimary": "Find a Station",
   "supercharge.hero.ctaSecondary": "See How It Works",
   "supercharge.hero.imageAlt":
@@ -1359,7 +1359,7 @@ export const en = {
   "supercharge.how.compare.home": "Charging at home",
   "supercharge.how.compare.homeValue": "~5 hrs",
   "supercharge.how.compare.note":
-    "Home charging 0% to 100%: Bees, Athena, and Victory 4 - 6 hours, EdPower 8 - 10 hours. SuperCharge works with Athena, Victory and EdPower.",
+    "Home charging 0% to 100%: Bees, Athena, and Victory 4 - 6 hours, EdPower 8 - 10 hours. Home charging times depend on the model and battery.",
   "supercharge.how.tariff": "SuperCharge tariff: Athena and Victory {av}, EdPower {ed} {unit}.",
   "supercharge.how.step1.title": "Plug in",
   "supercharge.how.step1.desc":
@@ -1380,7 +1380,7 @@ export const en = {
     "Designed in line with European Union safety rules for electrical equipment.",
   "supercharge.safety.fact3.title": "Built for Wedison",
   "supercharge.safety.fact3.desc":
-    "Made for the battery systems in Athena, Victory and EdPower.",
+    "Made for the battery systems in SuperCharge-compatible Wedison motorcycles.",
   "supercharge.safety.fact4.title": "Protects battery life",
   "supercharge.safety.fact4.desc":
     "Charging current is managed automatically, so speed doesn't cost battery life.",

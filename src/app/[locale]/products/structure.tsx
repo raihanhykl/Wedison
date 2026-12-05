@@ -79,7 +79,7 @@ export default function ProductsStructure({ prices }: { prices?: Partial<Record<
                 label: t("products.power"),
                 value: getSpecificationValue(p.id, "engine", "motorPower", t),
               },
-            ];
+            ].filter(({ value }) => value !== "-");
             return (
               <StaggerItem key={p.id} className="h-full">
                 <Link
@@ -115,18 +115,20 @@ export default function ProductsStructure({ prices }: { prices?: Partial<Record<
                       </p>
                     )}
 
-                    <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-border pt-5">
-                      {specs.map((s) => (
-                        <div key={s.label} className="flex flex-col justify-between">
-                          <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                            {s.label}
-                          </dt>
-                          <dd className="mt-1 font-display text-base font-semibold text-foreground sm:text-lg">
-                            {s.value}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
+                    {specs.length > 0 && (
+                      <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-border pt-5">
+                        {specs.map((s) => (
+                          <div key={s.label} className="flex flex-col justify-between">
+                            <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                              {s.label}
+                            </dt>
+                            <dd className="mt-1 font-display text-base font-semibold text-foreground sm:text-lg">
+                              {s.value}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
 
                     <span className="mt-auto inline-flex items-center gap-1.5 pt-6 font-display text-sm font-semibold text-primary">
                       {t("products.learnMore")}

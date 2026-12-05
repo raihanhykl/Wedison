@@ -155,10 +155,13 @@ export default function CompareStructure({
           ))}
         </SelectContent>
       </Select>
-      {!opts.compact && (
+      {(!opts.compact || !embedded) && (
         <Link
           href={`/${language}/products/${bike}/`}
-          className="mt-1.5 text-xs font-medium text-primary hover:underline"
+          className={cn(
+            "mt-1.5 text-xs font-medium text-primary hover:underline",
+            opts.compact && "inline-flex min-h-8 items-center",
+          )}
         >
           {t("compare.viewDetails")}
         </Link>

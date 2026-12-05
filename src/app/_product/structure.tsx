@@ -73,6 +73,9 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
 
   if (!product) return null;
   const meta = isProductId(motorType) ? PRODUCTS[motorType] : null;
+  const techSpecs = product.techSpec
+    .map((spec, index) => ({ ...spec, value: counts[index] }))
+    .filter((spec) => spec.title !== "-");
 
   const kicker =
     language === "id" ? "Motor Listrik Wedison" : "Wedison Electric";
@@ -152,18 +155,25 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
 
       {/* ============ TECH SPEC (mono counters) ============ */}
       <section ref={ref} className="main-container py-16 sm:py-24">
-        <Stagger className="grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-6">
-          {product.techSpec.map((s, i) => (
+        <Stagger
+          className={cn(
+            "grid grid-cols-1 gap-10 sm:gap-6",
+            techSpecs.length === 2 && "sm:grid-cols-2",
+            techSpecs.length === 3 && "sm:grid-cols-3",
+          )}
+        >
+          {techSpecs.map((s, i) => (
             <StaggerItem
               key={i}
               className={cn(
-                "flex flex-col items-center text-center sm:items-start sm:text-left",
+                "flex flex-col items-center text-center",
+                techSpecs.length > 1 && "sm:items-start sm:text-left",
                 i > 0 && "sm:border-l sm:border-border sm:pl-6",
               )}
             >
               <div className="flex items-end gap-1">
                 <span className="font-mono text-6xl font-semibold leading-none tracking-tight text-foreground sm:text-7xl">
-                  {counts[i]}
+                  {s.value}
                 </span>
                 {s.unit && (
                   <span className="mb-1 font-mono text-xl font-medium text-primary sm:text-2xl">
