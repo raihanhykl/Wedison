@@ -672,7 +672,7 @@ export const id = {
   "edpower.productPage.techSpecs2.desc":
     "Isi daya 15% ke 95% dengan SuperCharge",
 
-  "edpower.productPage.techSpecs3.title": 85,
+  "edpower.productPage.techSpecs3.title": 90,
   "edpower.productPage.techSpecs3.unit": "km/jam",
   "edpower.productPage.techSpecs3.desc": "Kecepatan Maksimum",
 
@@ -742,8 +742,8 @@ export const id = {
     "Colokkan sebelum tidur, dan baterai sudah penuh saat Anda bangun. Cukup dengan stopkontak biasa di rumah.",
 
   "edpower.specs.engine.motorType": "Brushless DC Motor",
-  "edpower.specs.engine.motorPower": "3 kW",
-  "edpower.specs.engine.topSpeed": "85 km/jam",
+  "edpower.specs.engine.motorPower": "4 kW",
+  "edpower.specs.engine.topSpeed": "90 km/jam",
   "edpower.specs.engine.acceleration": "7.9 detik",
   "edpower.specs.battery.batteryType": "Lithium-ion (LFP)",
   "edpower.specs.battery.batteryCapacity": "5 kWh",
@@ -853,7 +853,7 @@ export const id = {
   "victory.productPage.techSpecs2.desc":
     "Isi daya 15% ke 95% dengan SuperCharge",
 
-  "victory.productPage.techSpecs3.title": 80,
+  "victory.productPage.techSpecs3.title": 85,
   "victory.productPage.techSpecs3.unit": "km/jam",
   "victory.productPage.techSpecs3.desc": "Kecepatan Maksimum",
 
@@ -908,7 +908,7 @@ export const id = {
 
   "victory.specs.engine.motorType": "Brushless DC Motor",
   "victory.specs.engine.motorPower": "3 kW",
-  "victory.specs.engine.topSpeed": "80 km/jam",
+  "victory.specs.engine.topSpeed": "85 km/jam",
   "victory.specs.engine.acceleration": "6.5 detik",
   "victory.specs.battery.batteryType": "Lithium-ion (LFP)",
   "victory.specs.battery.batteryCapacity":
@@ -935,13 +935,13 @@ export const id = {
 
   // ===================== BEES PRO (pra-peluncuran) =====================
   // Copy draf Claude 2026-11-16, menunggu verifikasi Codex (docs/new-products/CODEX-BRIEF.md).
-  // Angka spesifikasi = "-" sampai data resmi tersedia; JANGAN diisi tebakan.
+  // Angka spesifikasi dari EV specifications 18 Nov 2026 (dikonfirmasi tim product 2026-12-05).
   "bees-pro.productPage.hero.imageAlt":
     "Wedison Bees Pro silver tampak tiga perempat depan di studio",
   "bees-pro.productPage.hero.title": "BEES PRO",
   "bees-pro.productPage.hero.description": "Garis tegas. Kehadiran yang sporty.",
 
-  "bees-pro.productPage.techSpecs1.title": "-",
+  "bees-pro.productPage.techSpecs1.title": 100,
   "bees-pro.productPage.techSpecs1.unit": "km",
   "bees-pro.productPage.techSpecs1.desc": "Jarak Tempuh",
 
@@ -950,7 +950,7 @@ export const id = {
   "bees-pro.productPage.techSpecs2.desc":
     "Isi daya 15% ke 95% dengan SuperCharge",
 
-  "bees-pro.productPage.techSpecs3.title": "-",
+  "bees-pro.productPage.techSpecs3.title": 60,
   "bees-pro.productPage.techSpecs3.unit": "km/jam",
   "bees-pro.productPage.techSpecs3.desc": "Kecepatan Maksimum",
 
@@ -1004,30 +1004,30 @@ export const id = {
   "bees-pro.productPage.chargingHighlight2.description":
     "Colokkan di rumah saat Anda beristirahat, lalu lanjutkan aktivitas tanpa perlu mampir ke mana-mana.",
 
-  "bees-pro.specs.engine.motorType": "-",
-  "bees-pro.specs.engine.motorPower": "-",
-  "bees-pro.specs.engine.topSpeed": "-",
-  "bees-pro.specs.engine.acceleration": "-",
-  "bees-pro.specs.battery.batteryType": "-",
-  "bees-pro.specs.battery.batteryCapacity": "-",
-  "bees-pro.specs.battery.voltage": "-",
+  "bees-pro.specs.engine.motorType": "Brushless DC Motor",
+  "bees-pro.specs.engine.motorPower": "1.5 kW",
+  "bees-pro.specs.engine.topSpeed": "60 km/jam",
+  "bees-pro.specs.engine.acceleration": "19.3 detik",
+  "bees-pro.specs.battery.batteryType": "Lithium-ion (LFP)",
+  "bees-pro.specs.battery.batteryCapacity": "2.5 kWh",
+  "bees-pro.specs.battery.voltage": "76.8 Volt",
   "bees-pro.specs.battery.chargingTimeSuperCharge": "15 menit",
-  "bees-pro.specs.battery.chargingTimeHome": "-",
-  "bees-pro.specs.battery.range": "-",
-  "bees-pro.specs.brake.frontBrake": "-",
-  "bees-pro.specs.brake.rearBrake": "-",
-  "bees-pro.specs.brake.cbsSupport": "-",
-  "bees-pro.specs.dimension.length": "-",
-  "bees-pro.specs.dimension.width": "-",
-  "bees-pro.specs.dimension.height": "-",
-  "bees-pro.specs.dimension.wheelbase": "-",
-  "bees-pro.specs.dimension.groundClearance": "-",
-  "bees-pro.specs.dimension.seatHeight": "-",
-  "bees-pro.specs.dimension.weight": "-",
-  "bees-pro.specs.tire.frontTire": "-",
-  "bees-pro.specs.tire.rearTire": "-",
-  "bees-pro.specs.suspension.frontSuspension": "-",
-  "bees-pro.specs.suspension.rearSuspension": "-",
+  "bees-pro.specs.battery.chargingTimeHome": "4 - 6 jam",
+  "bees-pro.specs.battery.range": "100 km",
+  "bees-pro.specs.brake.frontBrake": "Rem Cakram",
+  "bees-pro.specs.brake.rearBrake": "Rem Cakram",
+  "bees-pro.specs.brake.cbsSupport": "Tidak",
+  "bees-pro.specs.dimension.length": "1.790 mm",
+  "bees-pro.specs.dimension.width": "670 mm",
+  "bees-pro.specs.dimension.height": "1.110 mm",
+  "bees-pro.specs.dimension.wheelbase": "1.370 mm",
+  "bees-pro.specs.dimension.groundClearance": "180 mm",
+  "bees-pro.specs.dimension.seatHeight": "780 mm",
+  "bees-pro.specs.dimension.weight": "80 kg",
+  "bees-pro.specs.tire.frontTire": "100/80-12",
+  "bees-pro.specs.tire.rearTire": "100/80-12",
+  "bees-pro.specs.suspension.frontSuspension": "Hidrolik Teleskopik",
+  "bees-pro.specs.suspension.rearSuspension": "Hidrolik Teleskopik",
 
   // ===================== TANK (pra-peluncuran) =====================
   "tank.productPage.hero.imageAlt":
@@ -1036,7 +1036,7 @@ export const id = {
   "tank.productPage.hero.description":
     "Karakter tangguh. Fungsional di setiap detail.",
 
-  "tank.productPage.techSpecs1.title": "-",
+  "tank.productPage.techSpecs1.title": 100,
   "tank.productPage.techSpecs1.unit": "km",
   "tank.productPage.techSpecs1.desc": "Jarak Tempuh",
 
@@ -1044,7 +1044,7 @@ export const id = {
   "tank.productPage.techSpecs2.unit": "menit",
   "tank.productPage.techSpecs2.desc": "Isi daya 15% ke 95% dengan SuperCharge",
 
-  "tank.productPage.techSpecs3.title": "-",
+  "tank.productPage.techSpecs3.title": 70,
   "tank.productPage.techSpecs3.unit": "km/jam",
   "tank.productPage.techSpecs3.desc": "Kecepatan Maksimum",
 
@@ -1097,30 +1097,30 @@ export const id = {
   "tank.productPage.chargingHighlight2.description":
     "Colokkan Tank di rumah setelah hari kerja selesai, dan mulai hari berikutnya dengan baterai terisi.",
 
-  "tank.specs.engine.motorType": "-",
-  "tank.specs.engine.motorPower": "-",
-  "tank.specs.engine.topSpeed": "-",
-  "tank.specs.engine.acceleration": "-",
-  "tank.specs.battery.batteryType": "-",
-  "tank.specs.battery.batteryCapacity": "-",
-  "tank.specs.battery.voltage": "-",
+  "tank.specs.engine.motorType": "Brushless DC Motor",
+  "tank.specs.engine.motorPower": "3 kW",
+  "tank.specs.engine.topSpeed": "70 km/jam",
+  "tank.specs.engine.acceleration": "6.5 detik",
+  "tank.specs.battery.batteryType": "Lithium-ion (LFP)",
+  "tank.specs.battery.batteryCapacity": "3.4 kWh",
+  "tank.specs.battery.voltage": "76.8 Volt",
   "tank.specs.battery.chargingTimeSuperCharge": "15 menit",
-  "tank.specs.battery.chargingTimeHome": "-",
-  "tank.specs.battery.range": "-",
-  "tank.specs.brake.frontBrake": "-",
-  "tank.specs.brake.rearBrake": "-",
-  "tank.specs.brake.cbsSupport": "-",
-  "tank.specs.dimension.length": "-",
-  "tank.specs.dimension.width": "-",
-  "tank.specs.dimension.height": "-",
-  "tank.specs.dimension.wheelbase": "-",
-  "tank.specs.dimension.groundClearance": "-",
-  "tank.specs.dimension.seatHeight": "-",
-  "tank.specs.dimension.weight": "-",
-  "tank.specs.tire.frontTire": "-",
-  "tank.specs.tire.rearTire": "-",
-  "tank.specs.suspension.frontSuspension": "-",
-  "tank.specs.suspension.rearSuspension": "-",
+  "tank.specs.battery.chargingTimeHome": "4 - 6 jam",
+  "tank.specs.battery.range": "100 km",
+  "tank.specs.brake.frontBrake": "Rem Cakram",
+  "tank.specs.brake.rearBrake": "Rem Cakram",
+  "tank.specs.brake.cbsSupport": "Ya",
+  "tank.specs.dimension.length": "1.880 mm",
+  "tank.specs.dimension.width": "730 mm",
+  "tank.specs.dimension.height": "1.195 mm",
+  "tank.specs.dimension.wheelbase": "1.380 mm",
+  "tank.specs.dimension.groundClearance": "150 mm",
+  "tank.specs.dimension.seatHeight": "775 mm",
+  "tank.specs.dimension.weight": "130 kg",
+  "tank.specs.tire.frontTire": "100/80-12",
+  "tank.specs.tire.rearTire": "100/80-12",
+  "tank.specs.suspension.frontSuspension": "Hidrolik Teleskopik",
+  "tank.specs.suspension.rearSuspension": "Hidrolik Teleskopik",
 
   //athena
 
@@ -1167,7 +1167,7 @@ export const id = {
   "athena.productPage.techSpecs2.desc":
     "Isi daya 15% ke 95% dengan SuperCharge",
 
-  "athena.productPage.techSpecs3.title": 75,
+  "athena.productPage.techSpecs3.title": 85,
   "athena.productPage.techSpecs3.unit": "km/jam",
   "athena.productPage.techSpecs3.desc": "Kecepatan Maksimum",
 
@@ -1218,8 +1218,8 @@ export const id = {
     "Colokkan semalaman, atau kapan pun Anda sempat. Charger rumah sudah termasuk, dan pengisiannya berlangsung nyaris tanpa suara.",
 
   "athena.specs.engine.motorType": "Brushless DC Motor",
-  "athena.specs.engine.motorPower": "2.5 kW",
-  "athena.specs.engine.topSpeed": "75 km/jam",
+  "athena.specs.engine.motorPower": "3 kW",
+  "athena.specs.engine.topSpeed": "85 km/jam",
   "athena.specs.engine.acceleration": "6.5 detik",
   "athena.specs.battery.batteryType": "Lithium-ion (LFP)",
   "athena.specs.battery.batteryCapacity":
@@ -1285,7 +1285,7 @@ export const id = {
   "bees.productPage.techSpecs2.title": "LED",
   "bees.productPage.techSpecs2.desc": "Tampilan Head Unit",
 
-  "bees.productPage.techSpecs3.title": 55,
+  "bees.productPage.techSpecs3.title": 60,
   "bees.productPage.techSpecs3.unit": "km/jam",
   "bees.productPage.techSpecs3.desc": "Kecepatan Maksimum",
 
@@ -1319,7 +1319,7 @@ export const id = {
 
   "bees.specs.engine.motorType": "Brushless DC Motor",
   "bees.specs.engine.motorPower": "1.2 kW",
-  "bees.specs.engine.topSpeed": "55 km/jam",
+  "bees.specs.engine.topSpeed": "60 km/jam",
   "bees.specs.engine.acceleration": "19.3 detik",
   "bees.specs.battery.batteryType": "Lithium-ion (LFP)",
   "bees.specs.battery.batteryCapacity": "1.6 kWh",
@@ -1711,7 +1711,7 @@ export const id = {
   // Performance Questions
   "faq.Performance.questions.0.question": "Berapa kecepatan maksimalnya?",
   "faq.Performance.questions.0.answer":
-    "Tergantung modelnya, kecepatan maksimal berkisar antara 55 km/jam hingga 85 km/jam.",
+    "Tergantung modelnya, kecepatan maksimal berkisar antara 60 km/jam hingga 90 km/jam.",
   "faq.Performance.questions.1.question": "Berapa besar daya motornya?",
   "faq.Performance.questions.1.answer":
     "Daya motor berbeda di setiap model, mulai dari 1,2 kW hingga 6 kW.",
@@ -1740,7 +1740,7 @@ export const id = {
   "faq.Safety.questions.2.question":
     "Motor penggerak jenis apa yang digunakan?",
   "faq.Safety.questions.2.answer":
-    "Semua model Wedison menggunakan motor DC brushless (BLDC), yang dikenal efisien, bertorsi besar, dan berumur panjang.\n\nTipenya satu:\nDC Brushless Rear Hub Motor, dengan kecepatan hingga 85 km/jam (Bees, Athena, Victory, EdPower).",
+    "Semua model Wedison menggunakan motor DC brushless (BLDC), yang dikenal efisien, bertorsi besar, dan berumur panjang.\n\nTipenya satu:\nDC Brushless Rear Hub Motor, dengan kecepatan hingga 90 km/jam (Bees, Athena, Victory, EdPower).",
 
   // Servicing Questions
   "faq.Servicing.questions.0.question": "Apakah ada servis gratis?",

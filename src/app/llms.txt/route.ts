@@ -18,27 +18,27 @@ export const revalidate = 86400;
 
 const modelDescriptions: Record<ProductId, Record<"id" | "en", string>> = {
   bees: {
-    en: "Compact and agile electric motorcycle for urban mobility. 1.2 kW motor, 55 km/h top speed, and up to 90 km claimed range. 1.6 kWh LFP battery, 78.5 kg, home charging in 4 to 6 hours. Not SuperCharge compatible.",
+    en: "Compact and agile electric motorcycle for urban mobility. 1.2 kW motor, 60 km/h top speed, and up to 90 km claimed range. 1.6 kWh LFP battery, 78.5 kg, home charging in 4 to 6 hours. Not SuperCharge compatible.",
     id: "Motor listrik kompak untuk mobilitas sehari-hari.",
   },
   "bees-pro": {
-    en: "Sporty electric scooter with angular front lights and under-seat storage. Supports SuperCharge and home charging.",
+    en: "Sporty electric scooter with angular front lights and under-seat storage. 1.5 kW motor, 60 km/h top speed, and up to 100 km claimed range. 2.5 kWh LFP battery, 80 kg, home charging in 4 to 6 hours. SuperCharge compatible.",
     id: "Skuter listrik sporty dengan lampu depan bersudut dan bagasi bawah jok. Mendukung SuperCharge dan pengisian daya di rumah.",
   },
   athena: {
-    en: "Retro-style electric motorcycle focused on comfort and urban riding. 2.5 kW motor, 75 km/h top speed, and up to 120 km claimed range with the Extended Battery. 2.5 kWh (Regular) or 3.4 kWh (Extended) LFP battery, home charging in 4 to 6 hours. SuperCharge compatible.",
+    en: "Retro-style electric motorcycle focused on comfort and urban riding. 3 kW motor, 85 km/h top speed, and up to 120 km claimed range with the Extended Battery. 2.5 kWh (Regular) or 3.4 kWh (Extended) LFP battery, home charging in 4 to 6 hours. SuperCharge compatible.",
     id: "Motor listrik bergaya retro dengan fokus pada kenyamanan.",
   },
   victory: {
-    en: "Sporty and versatile electric motorcycle for everyday urban riding. 3 kW motor, 80 km/h top speed, and up to 120 km claimed range with the Extended Battery. 2.5 kWh (Regular) or 3.4 kWh (Extended) LFP battery, home charging in 4 to 6 hours. SuperCharge compatible.",
+    en: "Sporty and versatile electric motorcycle for everyday urban riding. 3 kW motor, 85 km/h top speed, and up to 120 km claimed range with the Extended Battery. 2.5 kWh (Regular) or 3.4 kWh (Extended) LFP battery, home charging in 4 to 6 hours. SuperCharge compatible.",
     id: "Motor listrik sporty untuk penggunaan sehari-hari.",
   },
   tank: {
-    en: "Utility electric scooter with front and rear racks, a passenger backrest, and a protective frame. Supports SuperCharge and home charging.",
+    en: "Utility electric scooter with front and rear racks, a passenger backrest, and a protective frame. 3 kW motor, 70 km/h top speed, and up to 100 km claimed range. 3.4 kWh LFP battery, 130 kg, home charging in 4 to 6 hours. SuperCharge compatible.",
     id: "Skuter listrik utilitas dengan rak depan dan belakang, sandaran penumpang, serta rangka pelindung. Mendukung SuperCharge dan pengisian daya di rumah.",
   },
   edpower: {
-    en: "Premium long-range electric motorcycle for longer journeys. 3 kW motor, 85 km/h top speed, and up to 200 km claimed range. 5 kWh LFP battery, home charging in 8 to 10 hours, suited to touring and fleet use. SuperCharge compatible.",
+    en: "Premium long-range electric motorcycle for longer journeys. 4 kW motor, 90 km/h top speed, and up to 200 km claimed range. 5 kWh LFP battery, home charging in 8 to 10 hours, suited to touring and fleet use. SuperCharge compatible.",
     id: "Motor listrik premium dengan jarak tempuh hingga 200 km.",
   },
 };
