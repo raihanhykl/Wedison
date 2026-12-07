@@ -104,6 +104,26 @@ describe("pricing admin", () => {
     expect(shown.body.settings.supercharge.tariff.edpower).toBeGreaterThan(0);
   });
 
+  it("accepts the new models (Bees Pro, Tank) and exposes them with URL-style ids", async () => {
+    const res = await admin.put("/api/v1/admin/pricing/entries").send({
+      regionId,
+      schemeId,
+      rows: [
+        { model: "BEES_PRO", variant: "SINGLE", otrPrice: 36900000, discount: 4900000, netPrice: 32000000 },
+        { model: "TANK", variant: "SINGLE", otrPrice: 45900000, discount: 6400000, netPrice: 39500000 },
+      ],
+    });
+    expect(res.status).toBe(200);
+    const pub = await request(app).get("/api/v1/public/pricing/");
+    const mine = pub.body.entries.filter((e: { scheme: string }) => e.scheme === `${RUN}-promo`);
+    expect(mine.find((e: { model: string }) => e.model === "bees-pro")).toMatchObject({ netPrice: 32000000, variant: "single" });
+    expect(mine.find((e: { model: string }) => e.model === "tank")).toMatchObject({ netPrice: 39500000 });
+    expect(mine.some((e: { model: string }) => e.model === "bees_pro")).toBe(false);
+    // Tarif SuperCharge model baru belum ditetapkan → null sampai diisi di admin.
+    expect(pub.body.settings.supercharge.tariff).toHaveProperty("bees-pro");
+    expect(pub.body.settings.supercharge.tariff).toHaveProperty("tank");
+  });
+
   it("saves settings with validation", async () => {
     const current = await admin.get("/api/v1/admin/pricing/settings");
     expect(current.status).toBe(200);

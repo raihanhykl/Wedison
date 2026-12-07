@@ -205,7 +205,7 @@ Satu sumber kebenaran harga publik, dikelola di **/admin/pricing** (izin `pricin
 **Model data** (`server/prisma/schema.prisma`):
 - `PriceRegion` — wilayah (Jabodetabek, Bali, Bandung Raya, …): nama ID/EN, label harga ("Harga OTR Jabodetabek"), cakupan kota, WA sales, `isDefault` (dipakai untuk "mulai dari" di landing), `isActive`, urutan. Wilayah **tanpa baris harga** tampil sebagai panel "Hubungi Sales {wilayah}".
 - `PricingScheme` — skema dengan `kind`: `PURCHASE` ("Cash": OTR, diskon, net), `RENT_TO_OWN` / `RENTAL` (biaya harian, DP, masa kontrak), `B2B_CREDIT` (angsuran 24/36 bln), `BAAS` (harga unit + langganan baterai). `audience` (ALL/OJOL/B2B) jadi label kecil; `isPublic=false` = tersimpan tapi tidak tampil (default untuk B2B Bali).
-- `PriceEntry` — baris harga unik per wilayah × skema × model (`BEES|ATHENA|VICTORY|EDPOWER`) × varian (`SINGLE|REGULAR|EXTENDED`). Beli putus divalidasi `net = OTR − diskon`.
+- `PriceEntry` — baris harga unik per wilayah × skema × model (`BEES|BEES_PRO|ATHENA|VICTORY|TANK|EDPOWER`) × varian (`SINGLE|REGULAR|EXTENDED`). Beli putus divalidasi `net = OTR − diskon`. Di API publik enum menjadi id URL (`BEES_PRO` → `bees-pro`). Model yang belum diluncurkan (`launched: false` di `src/lib/products/catalog.ts`) tetap tampil di admin dengan badge *Not launched yet* sehingga harganya bisa diisi lebih dulu, tetapi tidak ditampilkan di beranda, `/products`, maupun llms.txt.
 - `PricingTerms` — per wilayah × skema: "Setiap unit termasuk", S&K, mitra pembiayaan, masa berlaku, catatan (ID/EN).
 - `Setting` key `pricing_settings` — disclaimer, tarif SuperCharge per model + satuan + catatan, program referral (nominal, wilayah, deskripsi).
 
@@ -225,7 +225,7 @@ node server/prisma/pricing-sync.mjs > /tmp/pricing-sync.sql     # tinjau dulu is
 ~/wedison-prod/bin/backup-db.sh pre-pricing-sync
 psql "${DATABASE_URL%%\?*}" -v ON_ERROR_STOP=1 -f /tmp/pricing-sync.sql
 ```
-Nilai di seed menimpa baris dengan kunci yang sama (slug wilayah/skema, wilayah × skema × model × varian); baris tambahan dari admin dibiarkan. Cache API publik habis dalam `CACHE_TTL_PUBLIC` (300 dtk), lalu panggil `/api/revalidate` dengan tag `pricing` atau tunggu ISR. Tes: `server/test/pricing.api.test.ts`.
+⚠️ Skrip ini juga menimpa baris model lama dengan nilai seed; untuk menambah satu model saja (mis. Bees Pro & Tank, Nov 2026) lebih aman isi lewat `/admin/pricing`. Nilai di seed menimpa baris dengan kunci yang sama (slug wilayah/skema, wilayah × skema × model × varian); baris tambahan dari admin dibiarkan. Cache API publik habis dalam `CACHE_TTL_PUBLIC` (300 dtk), lalu panggil `/api/revalidate` dengan tag `pricing` atau tunggu ISR. Tes: `server/test/pricing.api.test.ts`.
 
 ## Modul Showroom Locations (Showrooms › Locations)
 

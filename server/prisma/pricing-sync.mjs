@@ -28,7 +28,7 @@ const SETTINGS = {
     enabled: true,
     unitId: "per sekali charge",
     unitEn: "per charging session",
-    tariff: { bees: null, athena: 16500, victory: 16500, edpower: 27000 },
+    tariff: { bees: null, "bees-pro": null, athena: 16500, victory: 16500, tank: null, edpower: 27000 },
     noteId: "±15 menit dari 15% ke 95%. Tarif sama di semua stasiun SuperCharge.",
     noteEn: "About 15 minutes from 15% to 95%. The same tariff applies at every SuperCharge station.",
   },
@@ -108,7 +108,7 @@ function writeFallback() {
   const snapshot = {
     regions: seed.regions.map((r) => ({ slug: r.slug, name: { id: r.nameId, en: r.nameEn }, priceLabel: { id: r.priceLabelId, en: r.priceLabelEn }, coverage: bi(r.coverageId, r.coverageEn), salesWhatsapp: r.salesWhatsapp ?? null, isDefault: r.isDefault, sortOrder: r.sortOrder })),
     schemes: publicSchemes.map((s) => ({ slug: s.slug, kind: s.kind.toLowerCase(), name: { id: s.nameId, en: s.nameEn }, tagline: bi(s.taglineId, s.taglineEn), description: bi(s.descriptionId, s.descriptionEn), audience: s.audience.toLowerCase(), sortOrder: s.sortOrder })),
-    entries: seed.entries.filter((e) => pub.has(e.scheme)).map((e) => ({ region: e.region, scheme: e.scheme, model: e.model.toLowerCase(), variant: (e.variant ?? "SINGLE").toLowerCase(), ...Object.fromEntries(NUM.map((k) => [k, e[k] ?? null])), note: null })),
+    entries: seed.entries.filter((e) => pub.has(e.scheme)).map((e) => ({ region: e.region, scheme: e.scheme, model: e.model.toLowerCase().replace(/_/g, "-"), variant: (e.variant ?? "SINGLE").toLowerCase(), ...Object.fromEntries(NUM.map((k) => [k, e[k] ?? null])), note: null })),
     terms: seed.terms.filter((t) => pub.has(t.scheme)).map((t) => ({ region: t.region, scheme: t.scheme, included: { id: t.includedId, en: t.includedEn }, terms: { id: t.termsId, en: t.termsEn }, partners: t.partners, validFrom: t.validFrom, validUntil: t.validUntil, note: bi(t.noteId, t.noteEn) })),
     settings: SETTINGS,
     updatedAt: new Date().toISOString().slice(0, 10) + "T00:00:00.000Z",

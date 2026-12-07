@@ -99,12 +99,14 @@ export const id = {
   "nav.menu.models": "Produk",
   "nav.menu.services": "Layanan",
   "nav.menu.company": "Perusahaan",
-  "nav.models.hint": "Empat model, satu jaringan pengisian yang sama.",
+  "nav.models.hint": "{count} model, satu jaringan pengisian yang sama.",
   "nav.models.compare": "Bandingkan semua model",
   "nav.models.all": "Lihat semua model",
   "nav.model.bees.tagline": "Ringkas dan lincah",
   "nav.model.athena.tagline": "Klasik dan nyaman",
   "nav.model.victory.tagline": "Sporty dan bertenaga",
+  "nav.model.bees-pro.tagline": "Tajam dan sporty",
+  "nav.model.tank.tagline": "Kokoh dan serbaguna",
   "nav.model.edpower.tagline": "Tangguh untuk jarak jauh",
   "nav.superCharge.network": "Jaringan SuperCharge",
   "nav.superCharge.network.description":
@@ -195,7 +197,7 @@ export const id = {
   "features.title": "Alasan Memilih",
   "features.titleHighlight": "Wedison",
   "features.description":
-    "Empat model, satu jaringan pengisian cepat, dan biaya harian yang jauh lebih ringan dari motor bensin.",
+    "Beragam model, satu jaringan pengisian cepat, dan biaya harian yang jauh lebih ringan dari motor bensin.",
   "features.longRangeBattery": "Jarak Tempuh hingga 200 km",
   "features.longRangeBatteryDesc":
     "Sekali pengisian cukup untuk beberapa hari perjalanan dalam kota, tergantung model dan pilihan baterai Anda.",
@@ -226,7 +228,7 @@ export const id = {
   "products.title": "Motor Listrik",
   "products.titleHighlight": "Wedison",
   "products.description":
-    "Empat model dengan karakter berbeda, dari komuter ringkas untuk jalanan kota hingga maxi-scooter untuk perjalanan jauh.",
+    "{count} model dengan karakter berbeda, dari komuter ringkas untuk jalanan kota hingga maxi-scooter untuk perjalanan jauh.",
   "products.learnMore": "Pelajari Lebih Lanjut",
   "products.orderNow": "Pesan Sekarang",
   "products.range": "Jarak Tempuh",
@@ -523,7 +525,7 @@ export const id = {
     "Baterai, motor, dan rangka dilindungi garansi 3 tahun atau 100.000 km, mana yang tercapai lebih dulu. Komponen lain bergaransi 1 sampai 2 tahun sesuai daftar resmi. Garansi mencakup kerusakan akibat cacat pabrik.",
   "contact.page.faq.q3": "Berapa lama waktu pengisian dayanya?",
   "contact.page.faq.a3":
-    "Di stasiun SuperCharge, Athena, Victory, dan EdPower terisi dari 15% ke 95% dalam sekitar 15 menit. Dengan charger rumah, pengisian penuh membutuhkan 4 sampai 6 jam untuk Bees, Athena, dan Victory, serta 8 sampai 10 jam untuk EdPower.",
+    "Di stasiun SuperCharge, motor yang kompatibel terisi dari 15% ke 95% dalam sekitar 15 menit. Dengan charger rumah, pengisian penuh membutuhkan 4 sampai 6 jam untuk Bees, Athena, dan Victory, serta 8 sampai 10 jam untuk EdPower.",
   "contact.page.faq.q4": "Apakah tersedia skema cicilan?",
   "contact.page.faq.a4":
     "Tersedia. Kami bekerja sama dengan beberapa mitra pembiayaan, dan tim kami akan membantu Anda memilih skema yang paling sesuai dengan anggaran.",
@@ -670,7 +672,7 @@ export const id = {
   "edpower.productPage.techSpecs2.desc":
     "Isi daya 15% ke 95% dengan SuperCharge",
 
-  "edpower.productPage.techSpecs3.title": 85,
+  "edpower.productPage.techSpecs3.title": 90,
   "edpower.productPage.techSpecs3.unit": "km/jam",
   "edpower.productPage.techSpecs3.desc": "Kecepatan Maksimum",
 
@@ -740,8 +742,8 @@ export const id = {
     "Colokkan sebelum tidur, dan baterai sudah penuh saat Anda bangun. Cukup dengan stopkontak biasa di rumah.",
 
   "edpower.specs.engine.motorType": "Brushless DC Motor",
-  "edpower.specs.engine.motorPower": "3 kW",
-  "edpower.specs.engine.topSpeed": "85 km/jam",
+  "edpower.specs.engine.motorPower": "4 kW",
+  "edpower.specs.engine.topSpeed": "90 km/jam",
   "edpower.specs.engine.acceleration": "7.9 detik",
   "edpower.specs.battery.batteryType": "Lithium-ion (LFP)",
   "edpower.specs.battery.batteryCapacity": "5 kWh",
@@ -851,7 +853,7 @@ export const id = {
   "victory.productPage.techSpecs2.desc":
     "Isi daya 15% ke 95% dengan SuperCharge",
 
-  "victory.productPage.techSpecs3.title": 80,
+  "victory.productPage.techSpecs3.title": 85,
   "victory.productPage.techSpecs3.unit": "km/jam",
   "victory.productPage.techSpecs3.desc": "Kecepatan Maksimum",
 
@@ -906,7 +908,7 @@ export const id = {
 
   "victory.specs.engine.motorType": "Brushless DC Motor",
   "victory.specs.engine.motorPower": "3 kW",
-  "victory.specs.engine.topSpeed": "80 km/jam",
+  "victory.specs.engine.topSpeed": "85 km/jam",
   "victory.specs.engine.acceleration": "6.5 detik",
   "victory.specs.battery.batteryType": "Lithium-ion (LFP)",
   "victory.specs.battery.batteryCapacity":
@@ -930,6 +932,195 @@ export const id = {
   "victory.specs.tire.rearTire": "100/80-14",
   "victory.specs.suspension.frontSuspension": "Hidrolik Teleskopik",
   "victory.specs.suspension.rearSuspension": "Hidrolik Teleskopik",
+
+  // ===================== BEES PRO (pra-peluncuran) =====================
+  // Copy draf Claude 2026-11-16, menunggu verifikasi Codex (docs/new-products/CODEX-BRIEF.md).
+  // Angka spesifikasi dari EV specifications 18 Nov 2026 (dikonfirmasi tim product 2026-12-05).
+  "bees-pro.productPage.hero.imageAlt":
+    "Wedison Bees Pro silver tampak tiga perempat depan di studio",
+  "bees-pro.productPage.hero.title": "BEES PRO",
+  "bees-pro.productPage.hero.description": "Garis tegas. Kehadiran yang sporty.",
+
+  "bees-pro.productPage.techSpecs1.title": 100,
+  "bees-pro.productPage.techSpecs1.unit": "km",
+  "bees-pro.productPage.techSpecs1.desc": "Jarak Tempuh",
+
+  "bees-pro.productPage.techSpecs2.title": 15,
+  "bees-pro.productPage.techSpecs2.unit": "menit",
+  "bees-pro.productPage.techSpecs2.desc":
+    "Isi daya 15% ke 95% dengan SuperCharge",
+
+  "bees-pro.productPage.techSpecs3.title": 60,
+  "bees-pro.productPage.techSpecs3.unit": "km/jam",
+  "bees-pro.productPage.techSpecs3.desc": "Kecepatan Maksimum",
+
+  "bees-pro.productPage.productOverview.imageAlt":
+    "Wedison Bees Pro silver tampak samping di studio",
+  "bees-pro.productPage.productOverview.title": "Sporty di Setiap Sudut",
+  "bees-pro.productPage.productOverview.description":
+    "Bees Pro dirancang untuk Anda yang ingin tampil tegas di jalanan kota. Garis bodinya tajam, detailnya rapi, dan baterainya siap diisi ulang di SuperCharge saat jadwal sedang padat. Satu motor untuk rutinitas harian maupun rencana yang datang mendadak.",
+
+  "bees-pro.productPage.productHighlight1.imageAlt":
+    "Detail lampu depan bersudut dan panel silver Bees Pro",
+  "bees-pro.productPage.productHighlight1.title": "Lampu Depan Bersudut",
+  "bees-pro.productPage.productHighlight1.description":
+    "Bentuk lampu depan mengikuti garis tajam bodi silver, memberi Bees Pro tampilan sporty dari depan.",
+
+  "bees-pro.productPage.productHighlight2.imageAlt":
+    "Kompartemen penyimpanan Bees Pro dengan jok terbuka",
+  "bees-pro.productPage.productHighlight2.title": "Bagasi di Bawah Jok",
+  "bees-pro.productPage.productHighlight2.description":
+    "Angkat jok untuk menyimpan barang kecil seperti sarung tangan atau jas hujan lipat, agar pijakan kaki tetap lega.",
+
+  "bees-pro.productPage.productHighlight3.imageAlt":
+    "Port SuperCharge terbuka pada panel dalam kiri Bees Pro",
+  "bees-pro.productPage.productHighlight3.title":
+    "Port SuperCharge Mudah Dijangkau",
+  "bees-pro.productPage.productHighlight3.description":
+    "Buka penutup port di panel dalam sebelah kiri untuk menyambungkan kabel SuperCharge.",
+
+  "bees-pro.productPage.chargingOverview.imageAlt":
+    "Wedison Bees Pro silver di area pengisian daya",
+  "bees-pro.productPage.chargingOverview.title": "Dua Cara Mengisi Daya",
+  "bees-pro.productPage.chargingOverview.description":
+    "Mampir ke SuperCharge saat waktu terbatas, atau isi perlahan di rumah saat Anda beristirahat. Bees Pro siap untuk keduanya.",
+
+  "bees-pro.productPage.chargingHighlight1.imageAlt":
+    "Kabel stasiun SuperCharge Wedison terhubung ke panel dalam kiri Bees Pro",
+  "bees-pro.productPage.chargingHighlight1.title": "SuperCharge dalam 15 Menit",
+  "bees-pro.productPage.chargingHighlight1.description": (
+    <>
+      Dari 15% ke 95% dalam 15 menit, cukup untuk jeda kopi di tengah hari yang
+      padat. Tersedia di showroom Jakarta, Bandung Barat, dan Bekasi.{" "}
+      <LocaleLink href="/super-charge" className="underline text-primary">
+        Pelajari Lebih Lanjut
+      </LocaleLink>
+    </>
+  ),
+
+  "bees-pro.productPage.chargingHighlight2.imageAlt":
+    "Charger rumah terhubung ke port di bawah jok Bees Pro di carport",
+  "bees-pro.productPage.chargingHighlight2.title": "Isi Daya Harian di Rumah",
+  "bees-pro.productPage.chargingHighlight2.description":
+    "Colokkan di rumah saat Anda beristirahat, lalu lanjutkan aktivitas tanpa perlu mampir ke mana-mana.",
+
+  "bees-pro.specs.engine.motorType": "Brushless DC Motor",
+  "bees-pro.specs.engine.motorPower": "1.5 kW",
+  "bees-pro.specs.engine.topSpeed": "60 km/jam",
+  "bees-pro.specs.engine.acceleration": "19.3 detik",
+  "bees-pro.specs.battery.batteryType": "Lithium-ion (LFP)",
+  "bees-pro.specs.battery.batteryCapacity": "2.5 kWh",
+  "bees-pro.specs.battery.voltage": "76.8 Volt",
+  "bees-pro.specs.battery.chargingTimeSuperCharge": "15 menit",
+  "bees-pro.specs.battery.chargingTimeHome": "4 - 6 jam",
+  "bees-pro.specs.battery.range": "100 km",
+  "bees-pro.specs.brake.frontBrake": "Rem Cakram",
+  "bees-pro.specs.brake.rearBrake": "Rem Cakram",
+  "bees-pro.specs.brake.cbsSupport": "Tidak",
+  "bees-pro.specs.dimension.length": "1.790 mm",
+  "bees-pro.specs.dimension.width": "670 mm",
+  "bees-pro.specs.dimension.height": "1.110 mm",
+  "bees-pro.specs.dimension.wheelbase": "1.370 mm",
+  "bees-pro.specs.dimension.groundClearance": "180 mm",
+  "bees-pro.specs.dimension.seatHeight": "780 mm",
+  "bees-pro.specs.dimension.weight": "80 kg",
+  "bees-pro.specs.tire.frontTire": "100/80-12",
+  "bees-pro.specs.tire.rearTire": "100/80-12",
+  "bees-pro.specs.suspension.frontSuspension": "Hidrolik Teleskopik",
+  "bees-pro.specs.suspension.rearSuspension": "Hidrolik Teleskopik",
+
+  // ===================== TANK (pra-peluncuran) =====================
+  "tank.productPage.hero.imageAlt":
+    "Pengendara Wedison Tank abu-abu di jalur berbatu dengan cahaya sore hangat dan debu tipis",
+  "tank.productPage.hero.title": "TANK",
+  "tank.productPage.hero.description":
+    "Karakter tangguh. Fungsional di setiap detail.",
+
+  "tank.productPage.techSpecs1.title": 100,
+  "tank.productPage.techSpecs1.unit": "km",
+  "tank.productPage.techSpecs1.desc": "Jarak Tempuh",
+
+  "tank.productPage.techSpecs2.title": 15,
+  "tank.productPage.techSpecs2.unit": "menit",
+  "tank.productPage.techSpecs2.desc": "Isi daya 15% ke 95% dengan SuperCharge",
+
+  "tank.productPage.techSpecs3.title": 70,
+  "tank.productPage.techSpecs3.unit": "km/jam",
+  "tank.productPage.techSpecs3.desc": "Kecepatan Maksimum",
+
+  "tank.productPage.productOverview.imageAlt":
+    "Wedison Tank abu-abu tampak samping utuh di jalur berbatu saat sore",
+  "tank.productPage.productOverview.title": "Dibuat untuk Bekerja Keras",
+  "tank.productPage.productOverview.description":
+    "Tank dirancang untuk Anda yang membawa lebih banyak setiap hari: barang dagangan, perlengkapan kerja, atau bekal perjalanan. Rak belakang, sandaran penumpang, dan rangka pelindung sudah menjadi bagian dari desainnya, sementara SuperCharge membuat jeda pengisian tetap singkat.",
+
+  "tank.productPage.productHighlight1.imageAlt":
+    "Wedison Tank utuh dengan jok bergaris, rak dan sandaran penumpang di jalur berbatu",
+  "tank.productPage.productHighlight1.title": "Rak Belakang untuk Muatan Harian",
+  "tank.productPage.productHighlight1.description":
+    "Rak yang kokoh di bagian belakang siap menampung boks, keranjang, atau tas besar. Sandaran penumpang tetap terpasang, jadi Anda tidak perlu memilih antara barang dan boncengan.",
+
+  "tank.productPage.productHighlight2.imageAlt":
+    "Wedison Tank tampak tiga perempat depan dengan rak tabung di atas lampu dan rangka pelindung di jalur berbatu",
+  "tank.productPage.productHighlight2.title": "Rangka Pelindung di Sekeliling Bodi",
+  "tank.productPage.productHighlight2.description":
+    "Rangka pelindung di depan dan samping membantu menjaga bodi dari benturan ringan, saat parkir di tempat sempit maupun saat melintasi jalan yang kurang mulus.",
+
+  "tank.productPage.productHighlight3.imageAlt":
+    "Wedison Tank tampak belakang dengan port SuperCharge terbuka di dalam ceruk kiri dashboard, di jalur berbatu",
+  "tank.productPage.productHighlight3.title": "Siap SuperCharge",
+  "tank.productPage.productHighlight3.description":
+    "Isi daya dari 15% ke 95% dalam 15 menit di SuperCharge. Jeda singkat, lalu kembali bekerja.",
+
+  "tank.productPage.chargingOverview.imageAlt":
+    "Wedison Tank terhubung ke SuperCharge di SPKLU mini tepi jalan aspal, dengan charger rumah berkabel tergulung",
+  "tank.productPage.chargingOverview.title": "Isi Daya Tanpa Mengganggu Jadwal",
+  "tank.productPage.chargingOverview.description":
+    "Saat jadwal sedang padat, SuperCharge di showroom Wedison mengisi baterai dalam 15 menit. Di luar jam kerja, cukup isi daya di rumah.",
+
+  "tank.productPage.chargingHighlight1.imageAlt":
+    "Wedison Tank terhubung ke SuperCharge melalui port di dalam ceruk kiri dashboard di SPKLU mini tepi jalan",
+  "tank.productPage.chargingHighlight1.title": "Jeda 15 Menit, Lanjut Lagi",
+  "tank.productPage.chargingHighlight1.description": (
+    <>
+      Dari 15% ke 95% dalam 15 menit, sementara Anda beristirahat sejenak.
+      Tersedia di showroom Jakarta, Bandung Barat, dan Bekasi.{" "}
+      <LocaleLink href="/super-charge" className="underline text-primary">
+        Pelajari Lebih Lanjut
+      </LocaleLink>
+    </>
+  ),
+
+  "tank.productPage.chargingHighlight2.imageAlt":
+    "Wedison Tank terhubung ke charger rumah melalui port pada panel depan dudukan jok, dengan jok tetap tertutup",
+  "tank.productPage.chargingHighlight2.title": "Isi Daya di Rumah Saat Istirahat",
+  "tank.productPage.chargingHighlight2.description":
+    "Colokkan Tank di rumah setelah hari kerja selesai, dan mulai hari berikutnya dengan baterai terisi.",
+
+  "tank.specs.engine.motorType": "Brushless DC Motor",
+  "tank.specs.engine.motorPower": "3 kW",
+  "tank.specs.engine.topSpeed": "70 km/jam",
+  "tank.specs.engine.acceleration": "6.5 detik",
+  "tank.specs.battery.batteryType": "Lithium-ion (LFP)",
+  "tank.specs.battery.batteryCapacity": "3.4 kWh",
+  "tank.specs.battery.voltage": "76.8 Volt",
+  "tank.specs.battery.chargingTimeSuperCharge": "15 menit",
+  "tank.specs.battery.chargingTimeHome": "4 - 6 jam",
+  "tank.specs.battery.range": "100 km",
+  "tank.specs.brake.frontBrake": "Rem Cakram",
+  "tank.specs.brake.rearBrake": "Rem Cakram",
+  "tank.specs.brake.cbsSupport": "Ya",
+  "tank.specs.dimension.length": "1.880 mm",
+  "tank.specs.dimension.width": "730 mm",
+  "tank.specs.dimension.height": "1.195 mm",
+  "tank.specs.dimension.wheelbase": "1.380 mm",
+  "tank.specs.dimension.groundClearance": "150 mm",
+  "tank.specs.dimension.seatHeight": "775 mm",
+  "tank.specs.dimension.weight": "130 kg",
+  "tank.specs.tire.frontTire": "100/80-12",
+  "tank.specs.tire.rearTire": "100/80-12",
+  "tank.specs.suspension.frontSuspension": "Hidrolik Teleskopik",
+  "tank.specs.suspension.rearSuspension": "Hidrolik Teleskopik",
 
   //athena
 
@@ -976,7 +1167,7 @@ export const id = {
   "athena.productPage.techSpecs2.desc":
     "Isi daya 15% ke 95% dengan SuperCharge",
 
-  "athena.productPage.techSpecs3.title": 75,
+  "athena.productPage.techSpecs3.title": 85,
   "athena.productPage.techSpecs3.unit": "km/jam",
   "athena.productPage.techSpecs3.desc": "Kecepatan Maksimum",
 
@@ -1027,8 +1218,8 @@ export const id = {
     "Colokkan semalaman, atau kapan pun Anda sempat. Charger rumah sudah termasuk, dan pengisiannya berlangsung nyaris tanpa suara.",
 
   "athena.specs.engine.motorType": "Brushless DC Motor",
-  "athena.specs.engine.motorPower": "2.5 kW",
-  "athena.specs.engine.topSpeed": "75 km/jam",
+  "athena.specs.engine.motorPower": "3 kW",
+  "athena.specs.engine.topSpeed": "85 km/jam",
   "athena.specs.engine.acceleration": "6.5 detik",
   "athena.specs.battery.batteryType": "Lithium-ion (LFP)",
   "athena.specs.battery.batteryCapacity":
@@ -1094,7 +1285,7 @@ export const id = {
   "bees.productPage.techSpecs2.title": "LED",
   "bees.productPage.techSpecs2.desc": "Tampilan Head Unit",
 
-  "bees.productPage.techSpecs3.title": 55,
+  "bees.productPage.techSpecs3.title": 60,
   "bees.productPage.techSpecs3.unit": "km/jam",
   "bees.productPage.techSpecs3.desc": "Kecepatan Maksimum",
 
@@ -1128,7 +1319,7 @@ export const id = {
 
   "bees.specs.engine.motorType": "Brushless DC Motor",
   "bees.specs.engine.motorPower": "1.2 kW",
-  "bees.specs.engine.topSpeed": "55 km/jam",
+  "bees.specs.engine.topSpeed": "60 km/jam",
   "bees.specs.engine.acceleration": "19.3 detik",
   "bees.specs.battery.batteryType": "Lithium-ion (LFP)",
   "bees.specs.battery.batteryCapacity": "1.6 kWh",
@@ -1160,7 +1351,7 @@ export const id = {
   "supercharge.hero.title": "Dari 15% ke 95%",
   "supercharge.hero.titleHighlight": "dalam 15 Menit",
   "supercharge.hero.description":
-    "SuperCharge adalah jaringan pengisian cepat yang dibangun Wedison sendiri, kompatibel dengan Athena, Victory, dan EdPower.",
+    "SuperCharge adalah jaringan pengisian cepat Wedison yang kompatibel dengan {models}.",
   "supercharge.hero.ctaPrimary": "Temukan Lokasi",
   "supercharge.hero.ctaSecondary": "Lihat Cara Kerjanya",
   "supercharge.hero.imageAlt":
@@ -1170,7 +1361,7 @@ export const id = {
   "supercharge.how.compare.home": "Isi daya di rumah",
   "supercharge.how.compare.homeValue": "4 - 6 jam",
   "supercharge.how.compare.note":
-    "Isi daya di rumah 0% ke 100%: Bees, Athena, dan Victory 4 - 6 jam, EdPower 8 - 10 jam. SuperCharge kompatibel dengan Athena, Victory, dan EdPower.",
+    "Isi daya di rumah 0% ke 100%: Bees, Athena, dan Victory 4 - 6 jam, EdPower 8 - 10 jam. Waktu pengisian di rumah bergantung pada model dan baterai.",
   "supercharge.how.tariff": "Tarif SuperCharge: Athena dan Victory {av}, EdPower {ed} {unit}.",
   "supercharge.how.step1.title": "Colokkan konektor",
   "supercharge.how.step1.desc":
@@ -1190,7 +1381,7 @@ export const id = {
   "supercharge.safety.fact2.desc":
     "Dirancang sesuai ketentuan keselamatan perangkat listrik Uni Eropa.",
   "supercharge.safety.fact3.title": "Khusus motor Wedison",
-  "supercharge.safety.fact3.desc": "Dibuat untuk sistem baterai Athena, Victory, dan EdPower.",
+  "supercharge.safety.fact3.desc": "Dibuat untuk sistem baterai motor Wedison yang kompatibel dengan SuperCharge.",
   "supercharge.safety.fact4.title": "Menjaga umur baterai",
   "supercharge.safety.fact4.desc":
     "Arus pengisian diatur otomatis, sehingga kecepatan tidak mengorbankan umur baterai.",
@@ -1520,7 +1711,7 @@ export const id = {
   // Performance Questions
   "faq.Performance.questions.0.question": "Berapa kecepatan maksimalnya?",
   "faq.Performance.questions.0.answer":
-    "Tergantung modelnya, kecepatan maksimal berkisar antara 55 km/jam hingga 85 km/jam.",
+    "Tergantung modelnya, kecepatan maksimal berkisar antara 60 km/jam hingga 90 km/jam.",
   "faq.Performance.questions.1.question": "Berapa besar daya motornya?",
   "faq.Performance.questions.1.answer":
     "Daya motor berbeda di setiap model, mulai dari 1,2 kW hingga 6 kW.",
@@ -1549,7 +1740,7 @@ export const id = {
   "faq.Safety.questions.2.question":
     "Motor penggerak jenis apa yang digunakan?",
   "faq.Safety.questions.2.answer":
-    "Semua model Wedison menggunakan motor DC brushless (BLDC), yang dikenal efisien, bertorsi besar, dan berumur panjang.\n\nTipenya satu:\nDC Brushless Rear Hub Motor, dengan kecepatan hingga 85 km/jam (Bees, Athena, Victory, EdPower).",
+    "Semua model Wedison menggunakan motor DC brushless (BLDC), yang dikenal efisien, bertorsi besar, dan berumur panjang.\n\nTipenya satu:\nDC Brushless Rear Hub Motor, dengan kecepatan hingga 90 km/jam (Bees, Athena, Victory, EdPower).",
 
   // Servicing Questions
   "faq.Servicing.questions.0.question": "Apakah ada servis gratis?",

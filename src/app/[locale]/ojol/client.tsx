@@ -171,7 +171,7 @@ export default function OjolClient({ programs }: { programs?: OjolPrograms }) {
       link: "/products/bees/",
       specs: [
         { labelKey: "ojol.models.spec.range", value: "90 km" },
-        { labelKey: "ojol.models.spec.maxSpeed", value: "55 km/h" },
+        { labelKey: "ojol.models.spec.maxSpeed", value: "60 km/h" },
         { labelKey: "ojol.models.spec.battery", value: "1600Wh" },
       ],
     },
@@ -202,7 +202,7 @@ export default function OjolClient({ programs }: { programs?: OjolPrograms }) {
           labelKey: "ojol.models.spec.supercharge",
           valueKey: "ojol.models.value.minutes",
         },
-        { labelKey: "ojol.models.spec.motor", value: "2.5kW" },
+        { labelKey: "ojol.models.spec.motor", value: "3kW" },
       ],
     },
     {
@@ -217,7 +217,7 @@ export default function OjolClient({ programs }: { programs?: OjolPrograms }) {
           labelKey: "ojol.models.spec.supercharge",
           valueKey: "ojol.models.value.minutes",
         },
-        { labelKey: "ojol.models.spec.motor", value: "3kW" },
+        { labelKey: "ojol.models.spec.motor", value: "4kW" },
       ],
     },
   ];

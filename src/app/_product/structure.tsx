@@ -18,8 +18,9 @@ import { LocaleLink } from "@/components/locale-link";
 import { ArtDirectedImage } from "@/components/art-directed-image";
 import { PricingSection } from "./pricing-section";
 import { ColorPicker } from "./color-picker";
+import { hasPaints } from "@/lib/product-paints";
 import type { PublicPricing } from "@/lib/pricing/types";
-import { isProductId } from "@/lib/pricing/select";
+import { PRODUCTS, isProductId } from "@/lib/products/catalog";
 
 type Props = {
   motorType: string;
@@ -71,6 +72,10 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
   }, [inView]);
 
   if (!product) return null;
+  const meta = isProductId(motorType) ? PRODUCTS[motorType] : null;
+  const techSpecs = product.techSpec
+    .map((spec, index) => ({ ...spec, value: counts[index] }))
+    .filter((spec) => spec.title !== "-");
 
   const kicker =
     language === "id" ? "Motor Listrik Wedison" : "Wedison Electric";
@@ -150,18 +155,25 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
 
       {/* ============ TECH SPEC (mono counters) ============ */}
       <section ref={ref} className="main-container py-16 sm:py-24">
-        <Stagger className="grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-6">
-          {product.techSpec.map((s, i) => (
+        <Stagger
+          className={cn(
+            "grid grid-cols-1 gap-10 sm:gap-6",
+            techSpecs.length === 2 && "sm:grid-cols-2",
+            techSpecs.length === 3 && "sm:grid-cols-3",
+          )}
+        >
+          {techSpecs.map((s, i) => (
             <StaggerItem
               key={i}
               className={cn(
-                "flex flex-col items-center text-center sm:items-start sm:text-left",
+                "flex flex-col items-center text-center",
+                techSpecs.length > 1 && "sm:items-start sm:text-left",
                 i > 0 && "sm:border-l sm:border-border sm:pl-6",
               )}
             >
               <div className="flex items-end gap-1">
                 <span className="font-mono text-6xl font-semibold leading-none tracking-tight text-foreground sm:text-7xl">
-                  {counts[i]}
+                  {s.value}
                 </span>
                 {s.unit && (
                   <span className="mb-1 font-mono text-xl font-medium text-primary sm:text-2xl">
@@ -178,16 +190,22 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
       </section>
 
       {/* ============ PILIHAN WARNA ============ */}
-      {isProductId(motorType) && <ColorPicker model={motorType} />}
+      {isProductId(motorType) && hasPaints(motorType) && <ColorPicker model={motorType} />}
 
       {/* ============ HARGA & SKEMA (modul Pricing) ============ */}
       {pricing && isProductId(motorType) && <PricingSection model={motorType} pricing={pricing} />}
 
       {/* ============ PRODUCT OVERVIEW ============ */}
+      {/* Bees Pro's 1920×706 photo is 1.36× wider than its 2:1 desktop cover box. */}
       <FeatureBlock
         image={product.productOverview.imageUrl}
         imageMobile={product.productOverview.imageUrlMobile}
         imageClass={product.productOverview.className}
+        imageSizes={
+          motorType === "bees-pro"
+            ? "(min-width: 1280px) 1610px, (min-width: 1024px) calc(136vw - 131px), (min-width: 640px) calc(136vw - 87px), calc(100vw - 40px)"
+            : undefined
+        }
         alt={product.productOverview.imageAlt}
         title={product.productOverview.title}
         desc={product.productOverview.desc}
@@ -231,11 +249,13 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
       {/* ============ BROSUR (sekunder, sengaja kalem) ============ */}
       <BrochureStrip />
 
-      {/* ============ USER MANUAL ============ */}
-      <UserManualSection
-        variant="single"
-        motorType={motorType as "bees" | "athena" | "victory" | "edpower"}
-      />
+      {/* ============ USER MANUAL (hanya model yang PDF-nya sudah ada) ============ */}
+      {meta?.manual && (
+        <UserManualSection
+          variant="single"
+          motorType={motorType as "bees" | "athena" | "victory" | "edpower"}
+        />
+      )}
     </div>
   );
 }
@@ -244,6 +264,7 @@ function FeatureBlock({
   image,
   imageMobile,
   imageClass,
+  imageSizes = "(max-width: 1280px) 100vw, 1200px",
   alt,
   title,
   desc,
@@ -251,6 +272,7 @@ function FeatureBlock({
   image: string;
   imageMobile?: string;
   imageClass?: string;
+  imageSizes?: string;
   alt: string;
   title: string;
   desc: any;
@@ -265,7 +287,7 @@ function FeatureBlock({
           desktop={image}
           mobile={imageMobile}
           alt={alt}
-          sizes="(max-width: 1280px) 100vw, 1200px"
+          sizes={imageSizes}
           className={cn("object-cover object-center", imageClass)}
         />
       </Reveal>

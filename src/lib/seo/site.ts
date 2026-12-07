@@ -3,6 +3,7 @@
 // Semua nilai NEXT_PUBLIC_* di-inline saat build per environment (lihat .github/workflows).
 
 import { LOCALES, type Locale } from "@/app/lib/locale";
+import { formatProductNames, LIVE_PRODUCT_IDS } from "@/lib/products/catalog";
 
 function trimSlash(u: string) {
   return u.replace(/\/+$/, "");
@@ -97,8 +98,8 @@ export const ID_MAIN_OFFICE_ADDRESS = {
 } as const;
 
 export const ORG_DESCRIPTION: Record<Locale, string> = {
-  id: "Wedison adalah perusahaan motor listrik pengisian cepat pertama di Indonesia: motor listrik Athena, Bees, Victory, EdPower, dan jaringan pengisian SuperCharge (15% ke 95% dalam 15 menit).",
-  en: "Wedison is Indonesia's first fast-charging electric motorcycle company: the Athena, Bees, Victory and EdPower electric motorcycles plus the SuperCharge charging network (15% to 95% in 15 minutes).",
+  id: `Wedison adalah perusahaan motor listrik pengisian cepat pertama di Indonesia. Jajaran motor listriknya meliputi ${formatProductNames(LIVE_PRODUCT_IDS, "id")}, didukung jaringan pengisian SuperCharge.`,
+  en: `Wedison is Indonesia's first fast-charging electric motorcycle company. Its electric motorcycle lineup includes ${formatProductNames(LIVE_PRODUCT_IDS, "en")}, supported by the SuperCharge network.`,
 };
 
 export const LOGO_URL = `${SITE_URL}/logo/wedison-logo.png`;

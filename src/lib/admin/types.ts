@@ -1,4 +1,5 @@
 import type { Audited } from "@/components/admin/audit";
+import type { ProductId } from "@/lib/products/catalog";
 
 /** createdAt / updatedAt / createdById / updatedById + resolved createdBy / updatedBy (admin API). */
 export type AuditFields = Audited;
@@ -348,7 +349,7 @@ export const STATION_AMENITIES: { key: string; label: string }[] = [
 ];
 
 // ─── Pricing ───────────────────────────────────────────────────────────────
-export type PricingModel = "BEES" | "ATHENA" | "VICTORY" | "EDPOWER";
+export type PricingModel = "BEES" | "BEES_PRO" | "ATHENA" | "VICTORY" | "TANK" | "EDPOWER";
 export type PricingVariant = "SINGLE" | "REGULAR" | "EXTENDED";
 export type PricingKind = "PURCHASE" | "RENT_TO_OWN" | "RENTAL" | "B2B_CREDIT" | "BAAS";
 export type PricingAudience = "ALL" | "OJOL" | "B2B";
@@ -375,12 +376,12 @@ export type PricingTerms = AuditFields & {
 };
 export type PricingSettings = {
   disclaimerId: string; disclaimerEn: string;
-  supercharge: { enabled: boolean; unitId: string; unitEn: string; tariff: Record<"bees" | "athena" | "victory" | "edpower", number | null>; noteId: string | null; noteEn: string | null };
+  supercharge: { enabled: boolean; unitId: string; unitEn: string; tariff: Record<ProductId, number | null>; noteId: string | null; noteEn: string | null };
   referral: { enabled: boolean; amount: number; regionSlugs: string[]; titleId: string; titleEn: string; descriptionId: string; descriptionEn: string };
 };
 export type PricingData = { regions: PriceRegion[]; schemes: PricingScheme[]; entries: PriceEntry[]; terms: PricingTerms[]; settings: PricingSettings; settingsMeta: AuditFields | null };
 
-export const PRICING_MODEL_LABEL: Record<PricingModel, string> = { BEES: "Bees", ATHENA: "Athena", VICTORY: "Victory", EDPOWER: "EdPower" };
+export const PRICING_MODEL_LABEL: Record<PricingModel, string> = { BEES: "Bees", BEES_PRO: "Bees Pro", ATHENA: "Athena", VICTORY: "Victory", TANK: "Tank", EDPOWER: "EdPower" };
 export const PRICING_VARIANT_LABEL: Record<PricingVariant, string> = { SINGLE: "Single variant", REGULAR: "Regular battery", EXTENDED: "Extended battery" };
 export const PRICING_KIND_LABEL: Record<PricingKind, string> = { PURCHASE: "Cash", RENT_TO_OWN: "Rent To Own", RENTAL: "Rental", B2B_CREDIT: "B2B credit (installments)", BAAS: "Battery as a Service" };
 export const PRICING_AUDIENCE_LABEL: Record<PricingAudience, string> = { ALL: "Everyone", OJOL: "Ojol drivers", B2B: "Business (B2B)" };

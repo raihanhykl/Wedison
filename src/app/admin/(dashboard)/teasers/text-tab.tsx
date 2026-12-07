@@ -145,7 +145,7 @@ export function TextTab(props: EditorProps & {
             <TextField
               key={k}
               label={`${MODEL_CATALOG[k].name} tagline${s.models.includes(k) ? "" : " (hidden)"}`}
-              value={c.models.taglines[k]}
+              value={c.models.taglines[k] ?? ""}
               onChange={(v) => up((d) => { d.models.taglines[k] = v; })}
               max={60}
               optional

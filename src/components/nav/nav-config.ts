@@ -2,7 +2,7 @@
 // maupun mobile sheet. Perubahan IA cukup dilakukan di sini.
 //
 // Prinsip pengelompokan:
-//  · Produk      -> apa yang dibeli (4 model + pintu ke halaman semua produk & bandingkan)
+//  · Produk      -> apa yang dibeli (model dari lib/products/catalog + pintu ke semua produk & bandingkan)
 //  · SuperCharge -> apa yang membuat motornya masuk akal (jaringan + peta lokasi)
 //  · Layanan     -> apa yang didapat setelah/menjelang beli (BaaS, showroom, ojol, bantuan)
 //  · Perusahaan  -> siapa di balik semuanya (tentang, media, karier, kontak)
@@ -10,6 +10,8 @@
 // Grup "Jelajahi" yang lama dibubarkan karena isinya campur aduk (showroom +
 // berita + FAQ + program sewa). Halaman /compare dan /super-charge/locations yang
 // sebelumnya tidak pernah muncul di navbar sekarang punya tempat.
+
+import { LIVE_PRODUCT_IDS, PRODUCT_NAMES, withLiveCount } from "@/lib/products/catalog";
 
 export type NavLink = {
   href: string;
@@ -50,42 +52,23 @@ export type NavItem =
 
 export type Translate = (key: string) => string;
 
-export function buildNav(t: Translate): NavItem[] {
+export function buildNav(t: Translate, locale: "id" | "en" = "id"): NavItem[] {
   return [
     {
       key: "models",
       kind: "models",
       label: t("nav.menu.models"),
       match: ["/products/", "/compare/"],
-      hint: t("nav.models.hint"),
+      hint: withLiveCount(t("nav.models.hint"), locale),
       all: { href: "/products/", label: t("nav.models.all") },
       compare: { href: "/compare/", label: t("nav.models.compare") },
-      models: [
-        {
-          name: "Bees",
-          href: "/products/bees/",
-          image: "/navbar-product/bees.webp",
-          tagline: t("nav.model.bees.tagline"),
-        },
-        {
-          name: "Athena",
-          href: "/products/athena/",
-          image: "/navbar-product/athena.webp",
-          tagline: t("nav.model.athena.tagline"),
-        },
-        {
-          name: "Victory",
-          href: "/products/victory/",
-          image: "/navbar-product/victory.webp",
-          tagline: t("nav.model.victory.tagline"),
-        },
-        {
-          name: "EdPower",
-          href: "/products/edpower/",
-          image: "/navbar-product/edpower.webp",
-          tagline: t("nav.model.edpower.tagline"),
-        },
-      ],
+      // Dari katalog model: hanya yang sudah diluncurkan, urutan sama di seluruh situs.
+      models: LIVE_PRODUCT_IDS.map((id) => ({
+        name: PRODUCT_NAMES[id],
+        href: `/products/${id}/`,
+        image: `/navbar-product/${id}.webp`,
+        tagline: t(`nav.model.${id}.tagline`),
+      })),
     },
     {
       key: "supercharge",

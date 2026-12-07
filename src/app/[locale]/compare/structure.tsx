@@ -19,15 +19,10 @@ import {
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { whatsappUrl } from "@/lib/seo/site";
+import { LIVE_PRODUCT_IDS, PRODUCT_NAMES, isProductId, type ProductId } from "@/lib/products/catalog";
 
-const ALL_BIKES = ["bees", "athena", "victory", "edpower"] as const;
-type Bike = (typeof ALL_BIKES)[number];
-const BIKE_NAME: Record<Bike, string> = {
-  bees: "Bees",
-  athena: "Athena",
-  victory: "Victory",
-  edpower: "EdPower",
-};
+type Bike = ProductId;
+const BIKE_NAME = PRODUCT_NAMES;
 const MIN_COLS = 2;
 const MAX_COLS = 4;
 const WHATSAPP = whatsappUrl();
@@ -43,16 +38,22 @@ export default function CompareStructure({
 } = {}) {
   const { t, language } = useLanguage();
   const categories = useMemo(() => createSpecifications(t), [t]);
+  // Pilihan = model yang sudah diluncurkan; di halaman model pra-peluncuran (review internal)
+  // model itu ikut ditambahkan supaya kolomnya tetap bisa tampil.
+  const bikes = useMemo<Bike[]>(() => {
+    const extra = (initialColumns ?? []).filter((b): b is Bike => isProductId(b) && !LIVE_PRODUCT_IDS.includes(b));
+    return [...LIVE_PRODUCT_IDS, ...extra];
+  }, [initialColumns]);
   const [columns, setColumns] = useState<Bike[]>(() => {
     const seed = [
       ...new Set(
         (initialColumns ?? ["bees", "athena"]).filter((b): b is Bike =>
-          (ALL_BIKES as readonly string[]).includes(b),
+          bikes.includes(b as Bike),
         ),
       ),
     ];
     // Pastikan minimal 2 kolom: pad dengan model lain yang belum terpilih.
-    for (const b of ALL_BIKES) {
+    for (const b of bikes) {
       if (seed.length >= MIN_COLS) break;
       if (!seed.includes(b)) seed.push(b);
     }
@@ -62,17 +63,17 @@ export default function CompareStructure({
   const Heading = embedded ? "h2" : "h1";
 
   const canAdd =
-    columns.length < MAX_COLS && ALL_BIKES.some((b) => !columns.includes(b));
+    columns.length < MAX_COLS && bikes.some((b) => !columns.includes(b));
 
   // Cegah motor sama di dua kolom: opsi = motor kolom ini + yang belum dipilih.
   const optionsFor = (current: Bike) =>
-    ALL_BIKES.filter((b) => b === current || !columns.includes(b));
+    bikes.filter((b) => b === current || !columns.includes(b));
 
   const setColumn = (index: number, bike: Bike) =>
     setColumns((cols) => cols.map((c, i) => (i === index ? bike : c)));
 
   const addColumn = () => {
-    const next = ALL_BIKES.find((b) => !columns.includes(b));
+    const next = bikes.find((b) => !columns.includes(b));
     if (next) setColumns((c) => [...c, next]);
   };
 
@@ -154,10 +155,13 @@ export default function CompareStructure({
           ))}
         </SelectContent>
       </Select>
-      {!opts.compact && (
+      {(!opts.compact || !embedded) && (
         <Link
           href={`/${language}/products/${bike}/`}
-          className="mt-1.5 text-xs font-medium text-primary hover:underline"
+          className={cn(
+            "mt-1.5 text-xs font-medium text-primary hover:underline",
+            opts.compact && "inline-flex min-h-8 items-center",
+          )}
         >
           {t("compare.viewDetails")}
         </Link>

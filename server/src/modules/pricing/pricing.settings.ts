@@ -27,11 +27,14 @@ export const pricingSettingsSchema = z.object({
       tariff: z
         .object({
           bees: money.nullable().default(null),
+          // Model baru: tarif belum ditetapkan → null (tidak tampil) sampai diisi di admin.
+          "bees-pro": money.nullable().default(null),
           athena: money.nullable().default(16500),
           victory: money.nullable().default(16500),
+          tank: money.nullable().default(null),
           edpower: money.nullable().default(27000),
         })
-        .default({ bees: null, athena: 16500, victory: 16500, edpower: 27000 }),
+        .default({ bees: null, "bees-pro": null, athena: 16500, victory: 16500, tank: null, edpower: 27000 }),
       noteId: z.string().trim().max(240).nullable().default("±15 menit dari 15% ke 95%. Tarif sama di semua stasiun SuperCharge."),
       noteEn: z.string().trim().max(240).nullable().default("About 15 minutes from 15% to 95%. The same tariff applies at every SuperCharge station."),
     })

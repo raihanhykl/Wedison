@@ -96,7 +96,9 @@ const nextConfig: NextConfig = {
     // agar negosiasi AVIF/WebP jalan; pastikan .next/cache writable + sharp tersedia.
     // (Untuk sementara balik seperti semula: ganti blok ini dengan `unoptimized: true`.)
     formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 2678400, // 31 hari
+    // Aset public sering diganti dengan nama yang sama selama pengembangan.
+    minimumCacheTTL: isProdBuild ? 2678400 : 0, // 31 hari di produksi
+    maximumDiskCacheSize: isProdBuild ? undefined : 0,
     qualities: [25, 50, 60, 75, 85, 90, 100],
     // Izinkan SVG lewat next/image (mis. logogram di navbar). Aset SVG milik sendiri,
     // dikunci dengan CSP + Content-Disposition agar aman.

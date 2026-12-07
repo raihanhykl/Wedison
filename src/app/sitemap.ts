@@ -4,6 +4,7 @@ import { LOCALES, type Locale } from "@/app/lib/locale";
 import { PRESS_URLS } from "@public/data/press-urls";
 import { getArticles, getCareers, getPress, getTeaserList } from "@/lib/cms/api";
 import { localeUrl } from "@/lib/seo/site";
+import { isUnlaunchedProductPath } from "@/lib/products/catalog";
 
 // Sitemap multi-locale. Halaman statis dari seoContent (id + en dengan hreflang), liputan pers
 // (hanya /id — kontennya berbahasa Indonesia dan versi /en di-canonical-kan ke /id), dan artikel
@@ -99,15 +100,18 @@ async function teaserEntries(): Promise<MetadataRoute.Sitemap> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticEntries: MetadataRoute.Sitemap = Object.entries(seoContent).flatMap(([path, seo]) =>
-    LOCALES.map((locale) => ({
-      url: localeUrl(locale, path),
-      lastModified: BUILD_TIME,
-      changeFrequency: seo.changeFrequency ?? "monthly",
-      priority: seo.priority ?? 0.5,
-      alternates: alternates(path),
-    })),
-  );
+  const staticEntries: MetadataRoute.Sitemap = Object.entries(seoContent)
+    // Halaman model yang belum diluncurkan (noindex) tidak boleh masuk sitemap.
+    .filter(([path]) => !isUnlaunchedProductPath(path))
+    .flatMap(([path, seo]) =>
+      LOCALES.map((locale) => ({
+        url: localeUrl(locale, path),
+        lastModified: BUILD_TIME,
+        changeFrequency: seo.changeFrequency ?? "monthly",
+        priority: seo.priority ?? 0.5,
+        alternates: alternates(path),
+      })),
+    );
 
   const [press, articles, jobs, teasers] = await Promise.all([pressEntries(), articleEntries(), jobEntries(), teaserEntries()]);
   return [...staticEntries, ...press, ...articles, ...jobs, ...teasers];

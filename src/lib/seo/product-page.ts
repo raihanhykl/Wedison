@@ -10,14 +10,11 @@ import type { PublicPricing } from "@/lib/pricing/types";
 import { purchaseRange, regionsWithPrices, pick } from "@/lib/pricing/select";
 import { paintNames } from "@/lib/product-paints";
 
-export const PRODUCT_IDS = ["bees", "athena", "victory", "edpower"] as const;
-export type ProductId = (typeof PRODUCT_IDS)[number];
-export const PRODUCT_NAMES: Record<ProductId, string> = {
-  bees: "Bees",
-  athena: "Athena",
-  victory: "Victory",
-  edpower: "EdPower",
-};
+import { LIVE_PRODUCT_IDS, PRODUCT_NAMES, type ProductId } from "@/lib/products/catalog";
+
+/** Model publik (untuk ItemList /products). Model yang belum diluncurkan tidak didaftarkan. */
+export const PRODUCT_IDS = LIVE_PRODUCT_IDS;
+export { PRODUCT_NAMES, type ProductId };
 
 const SPEC_KEYS: [category: string, key: string][] = [
   ["engine", "motorType"],
