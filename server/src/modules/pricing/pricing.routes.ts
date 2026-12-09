@@ -13,7 +13,7 @@ import { getPricingSettings, pricingSettingsSchema, savePricingSettings } from "
  * Modul Pricing — wilayah × skema × model × varian + S&K + pengaturan (tarif SuperCharge,
  * referral, disclaimer). Admin: /admin/pricing. Publik: /public/pricing (snapshot untuk ISR).
  */
-const MODEL = z.enum(["BEES", "ATHENA", "VICTORY", "EDPOWER"]);
+const MODEL = z.enum(["BEES", "BEES_PRO", "ATHENA", "VICTORY", "TANK", "EDPOWER"]);
 const VARIANT = z.enum(["SINGLE", "REGULAR", "EXTENDED"]);
 const KIND = z.enum(["PURCHASE", "RENT_TO_OWN", "RENTAL", "B2B_CREDIT", "BAAS"]);
 const AUDIENCE = z.enum(["ALL", "OJOL", "B2B"]);
@@ -291,6 +291,8 @@ pricingRouter.put("/settings", requireWrite("pricing"), validate(pricingSettings
 
 // ── Publik: snapshot untuk Next.js (ISR, tag "pricing") ──────────────────
 const lower = <T extends string>(v: T) => v.toLowerCase();
+/** Enum model → id publik yang sama dengan slug URL: BEES_PRO → "bees-pro". */
+const modelId = (v: string) => v.toLowerCase().replace(/_/g, "-");
 
 export const publicPricingRouter = Router();
 publicPricingRouter.get("/", async (_req, res, next) => {
@@ -332,7 +334,7 @@ publicPricingRouter.get("/", async (_req, res, next) => {
         entries: entries.map((e) => ({
           region: regionSlug.get(e.regionId)!,
           scheme: schemeSlug.get(e.schemeId)!,
-          model: lower(e.model),
+          model: modelId(e.model),
           variant: lower(e.variant),
           otrPrice: e.otrPrice,
           discount: e.discount,

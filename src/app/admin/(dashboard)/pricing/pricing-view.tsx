@@ -24,16 +24,21 @@ import {
   type PriceEntry, type PriceRegion, type PricingData, type PricingModel, type PricingSettings, type PricingVariant, type AuditFields } from "@/lib/admin/types";
 import { RegionsPanel, SchemesPanel } from "./pricing-catalog";
 import { AuditLine } from "@/components/admin/audit";
+import { ALL_PRODUCT_IDS, PRODUCTS } from "@/lib/products/catalog";
 
 /** Baris tetap di tabel harga: model × varian yang ada di line-up. */
 const ROWS: { model: PricingModel; variant: PricingVariant }[] = [
   { model: "BEES", variant: "SINGLE" },
+  { model: "BEES_PRO", variant: "SINGLE" },
   { model: "ATHENA", variant: "REGULAR" },
   { model: "ATHENA", variant: "EXTENDED" },
   { model: "VICTORY", variant: "REGULAR" },
   { model: "VICTORY", variant: "EXTENDED" },
+  { model: "TANK", variant: "SINGLE" },
   { model: "EDPOWER", variant: "SINGLE" },
 ];
+/** Model yang halamannya belum publik: harga boleh diisi lebih dulu, tampil saat model diluncurkan. */
+const LAUNCHED_ENUMS = new Set<string>(ALL_PRODUCT_IDS.filter((id) => PRODUCTS[id].launched).map((id) => PRODUCTS[id].enumKey));
 const rowKey = (r: { model: string; variant: string }) => `${r.model}:${r.variant}`;
 const fmt = (n: number | null | undefined) => (n == null ? "" : new Intl.NumberFormat("id-ID").format(n));
 
@@ -209,6 +214,7 @@ function PricesPanel({ data }: { data: PricingData }) {
                   <td className="px-3 py-2">
                     <div className="font-medium">{PRICING_MODEL_LABEL[r.model]}</div>
                     <div className="text-xs text-muted-foreground">{PRICING_VARIANT_LABEL[r.variant]}</div>
+                    {!LAUNCHED_ENUMS.has(r.model) && <Badge variant="outline" className="mt-1 text-[10px] font-normal">Not launched yet</Badge>}
                   </td>
                   {fields.map((f) => (
                     <td key={f.key} className="px-3 py-2">
@@ -359,9 +365,9 @@ function SettingsPanel({ settings, regions, meta }: { settings: PricingSettings;
           </div>
           <label className="flex items-center gap-2 text-sm"><Switch checked={sc.enabled} disabled={!can.write} onCheckedChange={(v) => setSc({ enabled: v })} /> Show on site</label>
         </div>
-        <div className="grid gap-4 sm:grid-cols-4">
-          {(["bees", "athena", "victory", "edpower"] as const).map((m) => (
-            <Field key={m} label={PRICING_MODEL_LABEL[m.toUpperCase() as PricingModel]}>
+        <div className="grid gap-4 sm:grid-cols-3 xl:grid-cols-6">
+          {ALL_PRODUCT_IDS.map((m) => (
+            <Field key={m} label={`${PRODUCTS[m].name}${PRODUCTS[m].launched ? "" : " (not launched)"}`}>
               <Input inputMode="numeric" className="font-mono text-xs tabular-nums" placeholder="not supported" disabled={!can.write} value={fmt(sc.tariff[m])} onChange={(e) => tariff(m, e.target.value)} />
             </Field>
           ))}

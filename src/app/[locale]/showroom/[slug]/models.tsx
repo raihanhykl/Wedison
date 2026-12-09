@@ -3,12 +3,14 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { MODEL_CATALOG } from "@/lib/teasers/teaser";
+import { cn } from "@/lib/utils";
 import type { TeaserView } from "./view";
 
 export default function TeaserModels({ v }: { v: TeaserView }) {
   const { c, teaser, locale } = v;
   const m = c.models;
   if (!teaser.models.length) return null;
+  const useThreeColumns = teaser.models.length > 4;
   const altPrefix = locale === "en" ? "Wedison electric motorcycle" : "Motor listrik Wedison";
 
   return (
@@ -25,7 +27,10 @@ export default function TeaserModels({ v }: { v: TeaserView }) {
           )}
         </Reveal>
 
-        <ul id="teaser-models-list" className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
+        <ul
+          id="teaser-models-list"
+          className={cn("mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:gap-x-6", useThreeColumns ? "lg:grid-cols-3" : "lg:grid-cols-4")}
+        >
           {teaser.models.map((key) => {
             const model = MODEL_CATALOG[key];
             if (!model) return null;
@@ -38,7 +43,7 @@ export default function TeaserModels({ v }: { v: TeaserView }) {
                       src={model.image}
                       alt={`${altPrefix} ${model.name}`}
                       fill
-                      sizes="(min-width: 1024px) 22vw, 45vw"
+                      sizes={useThreeColumns ? "(min-width: 1024px) 30vw, 45vw" : "(min-width: 1024px) 22vw, 45vw"}
                       className="object-contain p-4 transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
                     />
                   </span>

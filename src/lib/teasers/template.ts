@@ -47,7 +47,7 @@ export const TEASER_TEMPLATE: Record<TeaserLocale, TeaserContent> = {
       desc: "Experience Center {city} dirancang seperti showroom kami di kota lain: tenang, lapang, dan tanpa tekanan untuk membeli.",
       items: [
         { title: "Test ride gratis", desc: "Coba setiap model di sekitar showroom bersama tim kami. Tidak perlu membawa KTP atau SIM.", linkLabel: "", linkHref: "" },
-        { title: "Semua model dalam satu ruangan", desc: "Athena, Bees, Victory, dan EdPower bisa Anda lihat, sentuh, dan bandingkan langsung.", linkLabel: "", linkHref: "" },
+        { title: "Lihat model dari dekat", desc: "Lihat dan bandingkan langsung motor Wedison yang ditampilkan saat acara.", linkLabel: "", linkHref: "" },
         { title: "Konsultasi pembelian", desc: "Bandingkan pembelian tunai, kredit, atau Battery as a Service: beli motornya, langganan baterainya.", linkLabel: "Pelajari Battery as a Service", linkHref: "/baas/" },
         { title: "Servis resmi", desc: "Showroom sekaligus bengkel resmi Wedison untuk servis berkala dan suku cadang asli.", linkLabel: "", linkHref: "" },
       ],
@@ -68,9 +68,9 @@ export const TEASER_TEMPLATE: Record<TeaserLocale, TeaserContent> = {
     },
     models: {
       title: "Model yang bisa Anda coba.",
-      desc: "Empat karakter untuk kebutuhan yang berbeda, dari harian di dalam kota sampai perjalanan jauh.",
+      desc: "Pilihan motor untuk kebutuhan yang berbeda, dari rutinitas di kota sampai perjalanan jauh.",
       detail: "Lihat detail",
-      taglines: { athena: "Klasik dan nyaman", bees: "Ringkas dan lincah", victory: "Sporty dan bertenaga", edpower: "Tangguh untuk jarak jauh" },
+      taglines: { athena: "Klasik dan nyaman", bees: "Ringkas dan lincah", "bees-pro": "Tajam dan sporty", victory: "Sporty dan bertenaga", tank: "Kokoh dan serbaguna", edpower: "Tangguh untuk jarak jauh" },
     },
     inquiry: {
       title: "Ada yang ingin ditanyakan?",
@@ -133,7 +133,7 @@ export const TEASER_TEMPLATE: Record<TeaserLocale, TeaserContent> = {
       desc: "The {city} Experience Center follows our showrooms in other cities: calm, spacious, and no pressure to buy.",
       items: [
         { title: "Free test rides", desc: "Ride any model around the showroom with our team. No ID card or licence needed.", linkLabel: "", linkHref: "" },
-        { title: "Every model under one roof", desc: "See, touch and compare the Athena, Bees, Victory and EdPower side by side.", linkLabel: "", linkHref: "" },
+        { title: "See the models up close", desc: "Explore and compare the Wedison motorcycles on display at the event.", linkLabel: "", linkHref: "" },
         { title: "Purchase consultation", desc: "Compare cash, credit, or Battery as a Service: buy the bike, subscribe to the battery.", linkLabel: "Learn about Battery as a Service", linkHref: "/baas/" },
         { title: "Official service", desc: "The showroom is also an official Wedison workshop for scheduled service and genuine parts.", linkLabel: "", linkHref: "" },
       ],
@@ -154,9 +154,9 @@ export const TEASER_TEMPLATE: Record<TeaserLocale, TeaserContent> = {
     },
     models: {
       title: "Models you can ride.",
-      desc: "Four characters for different needs, from daily city trips to long distances.",
+      desc: "Motorcycles for different needs, from daily city trips to longer journeys.",
       detail: "View details",
-      taglines: { athena: "Premium and comfortable", bees: "Compact and agile", victory: "Style and power", edpower: "Tough, long range" },
+      taglines: { athena: "Premium and comfortable", bees: "Compact and agile", "bees-pro": "Sharp and sporty", victory: "Style and power", tank: "Rugged and practical", edpower: "Tough, long range" },
     },
     inquiry: {
       title: "Have a question?",

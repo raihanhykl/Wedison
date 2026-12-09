@@ -332,13 +332,15 @@ model Station {
 
 enum ProductModel {
   BEES
+  BEES_PRO
   ATHENA
   VICTORY
+  TANK
   EDPOWER
 }
 
 enum BatteryVariant {
-  SINGLE // model satu varian (Bees, EdPower)
+  SINGLE // model satu varian (Bees, Bees Pro, Tank, EdPower)
   REGULAR
   EXTENDED
 }

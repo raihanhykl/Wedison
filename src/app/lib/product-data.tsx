@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { carouselData } from "../_product/peek";
 import { useLanguage } from "./language-context";
+import { PRODUCTS, isProductId } from "@/lib/products/catalog";
 
 interface overview {
   imageUrl: string;
@@ -351,7 +352,8 @@ export default function GetProductData(bikeType: string) {
       title: t(`${bikeType}.productPage.chargingOverview.title`),
       desc: t(`${bikeType}.productPage.chargingOverview.description`),
     },
-    ...(bikeType !== "bees" && {
+    // Carousel SuperCharge hanya untuk model yang mendukung SuperCharge (Bees: isi daya rumah saja).
+    ...(isProductId(bikeType) && PRODUCTS[bikeType].supercharge && {
       chargingHighlight: [
         {
           image: `/${bikeType}/${bikeType}-charging-card1.webp`,

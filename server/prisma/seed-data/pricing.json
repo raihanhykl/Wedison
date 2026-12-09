@@ -1,5 +1,5 @@
 {
-  "_source": "Knowledge source Dion v4 (25 Sep 2026): 01_harga_pembelian_jakarta_bekasi, 01_harga_pembelian_bali, 02_sewa_jakarta_bekasi, 02_sewa_bali, 10_b2b_kredit_bali. BaaS dari halaman /baas (kampanye Sep 2026).",
+  "_source": "Knowledge source Dion v4 (25 Sep 2026): 01_harga_pembelian_jakarta_bekasi, 01_harga_pembelian_bali, 02_sewa_jakarta_bekasi, 02_sewa_bali, 10_b2b_kredit_bali. BaaS dari halaman /baas (kampanye Sep 2026). Bees Pro & Tank (Cash Jabodetabek/Bandung): daftar harga dari user 16 Nov 2026.",
   "regions": [
     {
       "slug": "jabodetabek",
@@ -131,6 +131,15 @@
     {
       "region": "jabodetabek",
       "scheme": "purchase",
+      "model": "BEES_PRO",
+      "variant": "SINGLE",
+      "otrPrice": 36900000,
+      "discount": 4900000,
+      "netPrice": 32000000
+    },
+    {
+      "region": "jabodetabek",
+      "scheme": "purchase",
       "model": "ATHENA",
       "variant": "REGULAR",
       "otrPrice": 36900000,
@@ -163,6 +172,15 @@
       "otrPrice": 37900000,
       "discount": 3400000,
       "netPrice": 34500000
+    },
+    {
+      "region": "jabodetabek",
+      "scheme": "purchase",
+      "model": "TANK",
+      "variant": "SINGLE",
+      "otrPrice": 45900000,
+      "discount": 6400000,
+      "netPrice": 39500000
     },
     {
       "region": "jabodetabek",
@@ -532,6 +550,15 @@
     {
       "region": "bandung",
       "scheme": "purchase",
+      "model": "BEES_PRO",
+      "variant": "SINGLE",
+      "otrPrice": 36900000,
+      "discount": 4900000,
+      "netPrice": 32000000
+    },
+    {
+      "region": "bandung",
+      "scheme": "purchase",
       "model": "ATHENA",
       "variant": "REGULAR",
       "otrPrice": 36900000,
@@ -564,6 +591,15 @@
       "otrPrice": 37900000,
       "discount": 3400000,
       "netPrice": 34500000
+    },
+    {
+      "region": "bandung",
+      "scheme": "purchase",
+      "model": "TANK",
+      "variant": "SINGLE",
+      "otrPrice": 45900000,
+      "discount": 6400000,
+      "netPrice": 39500000
     },
     {
       "region": "bandung",

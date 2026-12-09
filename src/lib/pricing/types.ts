@@ -2,7 +2,9 @@
 // halaman produk, landing, BaaS, ojol, JSON-LD Offer, dan llms.txt. Fallback statis:
 // src/data/pricing-fallback.ts (bentuk yang sama, dibuat dari seed v4).
 
-export type ProductId = "bees" | "athena" | "victory" | "edpower";
+import type { ProductId } from "@/lib/products/catalog";
+
+export type { ProductId };
 export type Variant = "single" | "regular" | "extended";
 export type SchemeKind = "purchase" | "rent_to_own" | "rental" | "b2b_credit" | "baas";
 export type Audience = "all" | "ojol" | "b2b";

@@ -21,7 +21,7 @@ type PressSeed = { url: string; slug: string; author: string | null; excerpt: st
 type PricingSeed = {
   regions: { slug: string; nameId: string; nameEn: string; priceLabelId: string; priceLabelEn: string; coverageId?: string | null; coverageEn?: string | null; salesWhatsapp?: string | null; isDefault: boolean; sortOrder: number }[];
   schemes: { slug: string; kind: "PURCHASE" | "RENT_TO_OWN" | "RENTAL" | "B2B_CREDIT" | "BAAS"; nameId: string; nameEn: string; taglineId?: string | null; taglineEn?: string | null; descriptionId?: string | null; descriptionEn?: string | null; audience: "ALL" | "OJOL" | "B2B"; isPublic: boolean; sortOrder: number }[];
-  entries: { region: string; scheme: string; model: "BEES" | "ATHENA" | "VICTORY" | "EDPOWER"; variant?: "SINGLE" | "REGULAR" | "EXTENDED"; otrPrice?: number; discount?: number; netPrice?: number; dailyFee?: number; downPayment?: number; termMonths?: number; installment24?: number; installment36?: number; unitPrice?: number; monthlyFee?: number }[];
+  entries: { region: string; scheme: string; model: "BEES" | "BEES_PRO" | "ATHENA" | "VICTORY" | "TANK" | "EDPOWER"; variant?: "SINGLE" | "REGULAR" | "EXTENDED"; otrPrice?: number; discount?: number; netPrice?: number; dailyFee?: number; downPayment?: number; termMonths?: number; installment24?: number; installment36?: number; unitPrice?: number; monthlyFee?: number }[];
   terms: { region: string; scheme: string; includedId: string[]; includedEn: string[]; termsId: string[]; termsEn: string[]; partners: string[]; validFrom: string | null; validUntil: string | null; noteId: string | null; noteEn: string | null }[];
 };
 type StationSeed = {

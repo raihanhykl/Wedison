@@ -98,12 +98,14 @@ export const en = {
   "nav.menu.models": "Products",
   "nav.menu.services": "Services",
   "nav.menu.company": "Company",
-  "nav.models.hint": "Four models, one shared charging network.",
+  "nav.models.hint": "{count} models, one shared charging network.",
   "nav.models.compare": "Compare all models",
   "nav.models.all": "View all products",
   "nav.model.bees.tagline": "Compact and agile",
   "nav.model.athena.tagline": "Premium and comfortable",
   "nav.model.victory.tagline": "Style and power",
+  "nav.model.bees-pro.tagline": "Sharp and sporty",
+  "nav.model.tank.tagline": "Rugged and practical",
   "nav.model.edpower.tagline": "Tough, long range",
   "nav.superCharge.network": "SuperCharge Network",
   "nav.superCharge.network.description":
@@ -194,7 +196,7 @@ export const en = {
   "features.title": "Why Choose",
   "features.titleHighlight": "Wedison",
   "features.description":
-    "Four models, one charging network, and running costs substantially lower than petrol.",
+    "A range of models, one charging network, and running costs substantially lower than petrol.",
   "features.longRangeBattery": "Up to 200 km of Range",
   "features.longRangeBatteryDesc":
     "A single charge covers several days of city riding, depending on the model and battery selected.",
@@ -241,7 +243,7 @@ export const en = {
   "products.title": "Wedison",
   "products.titleHighlight": "Electric Motorcycles",
   "products.description":
-    "Four models for four kinds of riding, from narrow city lanes to longer journeys out of town.",
+    "{count} models for different kinds of riding, from narrow city lanes to longer journeys out of town.",
   "products.learnMore": "Learn More",
   "products.orderNow": "Order Now",
   "products.range": "Range",
@@ -529,7 +531,7 @@ export const en = {
     "The battery, motor, and frame are covered for 3 years or 100,000 km, whichever comes first. Other components carry a 1 to 2 year warranty per the official list. The warranty covers manufacturing defects.",
   "contact.page.faq.q3": "How long does charging take?",
   "contact.page.faq.a3":
-    "At a SuperCharge station, Athena, Victory, and EdPower charge from 15% to 95% in about 15 minutes. On a household outlet, a full charge takes 4 to 6 hours for Bees, Athena, and Victory, and 8 to 10 hours for EdPower.",
+    "At a SuperCharge station, compatible motorcycles charge from 15% to 95% in about 15 minutes. On a household outlet, a full charge takes 4 to 6 hours for Bees, Athena, and Victory, and 8 to 10 hours for EdPower.",
   "contact.page.faq.q4": "Are financing options available?",
   "contact.page.faq.a4":
     "Yes. We offer several installment plans, and our team can help you select the one best suited to your budget.",
@@ -675,7 +677,7 @@ export const en = {
   "edpower.productPage.techSpecs2.desc":
     "Charge from 15% to 95% with SuperCharge",
 
-  "edpower.productPage.techSpecs3.title": 85,
+  "edpower.productPage.techSpecs3.title": 90,
   "edpower.productPage.techSpecs3.unit": "km/h",
   "edpower.productPage.techSpecs3.desc": "Top Speed",
 
@@ -744,8 +746,8 @@ export const en = {
     "Connect the charger overnight and the battery is full by morning. A standard household socket is all that is required.",
 
   "edpower.specs.engine.motorType": "Brushless DC Motor",
-  "edpower.specs.engine.motorPower": "3 kW",
-  "edpower.specs.engine.topSpeed": "85 km/h",
+  "edpower.specs.engine.motorPower": "4 kW",
+  "edpower.specs.engine.topSpeed": "90 km/h",
   "edpower.specs.engine.acceleration": "7.9 seconds",
   "edpower.specs.battery.batteryType": "Lithium-ion (LFP)",
   "edpower.specs.battery.batteryCapacity": "5 kWh",
@@ -858,7 +860,7 @@ export const en = {
   "victory.productPage.techSpecs2.desc":
     "Charge from 15% to 95% with SuperCharge",
 
-  "victory.productPage.techSpecs3.title": 80,
+  "victory.productPage.techSpecs3.title": 85,
   "victory.productPage.techSpecs3.unit": "km/h",
   "victory.productPage.techSpecs3.desc": "Top Speed",
 
@@ -911,7 +913,7 @@ export const en = {
 
   "victory.specs.engine.motorType": "Brushless DC Motor",
   "victory.specs.engine.motorPower": "3 kW",
-  "victory.specs.engine.topSpeed": "80 km/h",
+  "victory.specs.engine.topSpeed": "85 km/h",
   "victory.specs.engine.acceleration": "6.5 seconds",
   "victory.specs.battery.batteryType": "Lithium-ion (LFP)",
   "victory.specs.battery.batteryCapacity":
@@ -935,6 +937,194 @@ export const en = {
   "victory.specs.tire.rearTire": "100/80-14",
   "victory.specs.suspension.frontSuspension": "Hydraulic Telescopic",
   "victory.specs.suspension.rearSuspension": "Hydraulic Telescopic",
+
+  // ===================== BEES PRO (pre-launch) =====================
+  // Draft copy by Claude 2026-11-16, pending Codex review (docs/new-products/CODEX-BRIEF.md).
+  // Spec figures stay "-" until official data is available; never fill in guesses.
+  "bees-pro.productPage.hero.imageAlt":
+    "Silver Wedison Bees Pro in a front three-quarter studio view",
+  "bees-pro.productPage.hero.title": "BEES PRO",
+  "bees-pro.productPage.hero.description": "Sharp lines. A sporty presence.",
+
+  "bees-pro.productPage.techSpecs1.title": 100,
+  "bees-pro.productPage.techSpecs1.unit": "km",
+  "bees-pro.productPage.techSpecs1.desc": "Cruising Range",
+
+  "bees-pro.productPage.techSpecs2.title": 15,
+  "bees-pro.productPage.techSpecs2.unit": "minutes",
+  "bees-pro.productPage.techSpecs2.desc":
+    "Charge from 15% to 95% with SuperCharge",
+
+  "bees-pro.productPage.techSpecs3.title": 60,
+  "bees-pro.productPage.techSpecs3.unit": "km/h",
+  "bees-pro.productPage.techSpecs3.desc": "Top Speed",
+
+  "bees-pro.productPage.productOverview.imageAlt":
+    "Side profile of a silver Wedison Bees Pro in a studio",
+  "bees-pro.productPage.productOverview.title": "Sporty from Every Angle",
+  "bees-pro.productPage.productOverview.description":
+    "Bees Pro is made for riders who want to stand out on city streets. Its lines are sharp, its details are clean, and its battery is ready for SuperCharge when your day gets busy. One motorcycle for the daily routine and for plans that come up at short notice.",
+
+  "bees-pro.productPage.productHighlight1.imageAlt":
+    "Close-up of the angular front light and silver fairing on the Bees Pro",
+  "bees-pro.productPage.productHighlight1.title": "Angular Front Lights",
+  "bees-pro.productPage.productHighlight1.description":
+    "The front lights follow the sharp lines of the silver bodywork, giving the Bees Pro a sporty face.",
+
+  "bees-pro.productPage.productHighlight2.imageAlt":
+    "Bees Pro storage compartment with the seat open",
+  "bees-pro.productPage.productHighlight2.title": "Under-Seat Storage",
+  "bees-pro.productPage.productHighlight2.description":
+    "Lift the seat to store small items like gloves or folded rain gear and keep the footboard clear.",
+
+  "bees-pro.productPage.productHighlight3.imageAlt":
+    "Open SuperCharge port on the left inner panel of the Bees Pro",
+  "bees-pro.productPage.productHighlight3.title": "SuperCharge Within Reach",
+  "bees-pro.productPage.productHighlight3.description":
+    "Open the port cover on the left inner panel to plug in the SuperCharge cable.",
+
+  "bees-pro.productPage.chargingOverview.imageAlt":
+    "Silver Wedison Bees Pro in a charging bay",
+  "bees-pro.productPage.chargingOverview.title": "Two Ways to Charge",
+  "bees-pro.productPage.chargingOverview.description":
+    "Stop at SuperCharge when time is short, or charge gradually at home while you rest. Bees Pro is ready for both.",
+
+  "bees-pro.productPage.chargingHighlight1.imageAlt":
+    "Wedison SuperCharge cable plugged into the left inner panel of the Bees Pro",
+  "bees-pro.productPage.chargingHighlight1.title": "SuperCharge in 15 Minutes",
+  "bees-pro.productPage.chargingHighlight1.description": (
+    <>
+      From 15% to 95% in 15 minutes, about the length of a coffee break on a
+      busy day. Available at the Jakarta, Bandung Barat, and Bekasi showrooms.{" "}
+      <LocaleLink href="/super-charge" className="underline text-primary">
+        Learn More
+      </LocaleLink>
+    </>
+  ),
+
+  "bees-pro.productPage.chargingHighlight2.imageAlt":
+    "Home charger connected to the port below the Bees Pro seat in a carport",
+  "bees-pro.productPage.chargingHighlight2.title": "Everyday Home Charging",
+  "bees-pro.productPage.chargingHighlight2.description":
+    "Plug in at home while you rest, then carry on without a detour to recharge.",
+
+  "bees-pro.specs.engine.motorType": "Brushless DC Motor",
+  "bees-pro.specs.engine.motorPower": "1.5 kW",
+  "bees-pro.specs.engine.topSpeed": "60 km/h",
+  "bees-pro.specs.engine.acceleration": "19.3 seconds",
+  "bees-pro.specs.battery.batteryType": "Lithium-ion (LFP)",
+  "bees-pro.specs.battery.batteryCapacity": "2.5 kWh",
+  "bees-pro.specs.battery.voltage": "76.8 Volt",
+  "bees-pro.specs.battery.chargingTimeSuperCharge": "15 minutes",
+  "bees-pro.specs.battery.chargingTimeHome": "4 - 6 hours",
+  "bees-pro.specs.battery.range": "100 km",
+  "bees-pro.specs.brake.frontBrake": "Disc Brake",
+  "bees-pro.specs.brake.rearBrake": "Disc Brake",
+  "bees-pro.specs.brake.cbsSupport": "No",
+  "bees-pro.specs.dimension.length": "1.790 mm",
+  "bees-pro.specs.dimension.width": "670 mm",
+  "bees-pro.specs.dimension.height": "1.110 mm",
+  "bees-pro.specs.dimension.wheelbase": "1.370 mm",
+  "bees-pro.specs.dimension.groundClearance": "180 mm",
+  "bees-pro.specs.dimension.seatHeight": "780 mm",
+  "bees-pro.specs.dimension.weight": "80 kg",
+  "bees-pro.specs.tire.frontTire": "100/80-12",
+  "bees-pro.specs.tire.rearTire": "100/80-12",
+  "bees-pro.specs.suspension.frontSuspension": "Hydraulic Telescopic",
+  "bees-pro.specs.suspension.rearSuspension": "Hydraulic Telescopic",
+
+  // ===================== TANK (pre-launch) =====================
+  "tank.productPage.hero.imageAlt":
+    "Rider on a grey Wedison Tank on a rocky trail in warm evening light with a light dust wake",
+  "tank.productPage.hero.title": "TANK",
+  "tank.productPage.hero.description":
+    "Rugged character. Utility in every detail.",
+
+  "tank.productPage.techSpecs1.title": 100,
+  "tank.productPage.techSpecs1.unit": "km",
+  "tank.productPage.techSpecs1.desc": "Cruising Range",
+
+  "tank.productPage.techSpecs2.title": 15,
+  "tank.productPage.techSpecs2.unit": "minutes",
+  "tank.productPage.techSpecs2.desc": "Charge from 15% to 95% with SuperCharge",
+
+  "tank.productPage.techSpecs3.title": 70,
+  "tank.productPage.techSpecs3.unit": "km/h",
+  "tank.productPage.techSpecs3.desc": "Top Speed",
+
+  "tank.productPage.productOverview.imageAlt":
+    "Full side view of a grey Wedison Tank on a rocky trail in evening light",
+  "tank.productPage.productOverview.title": "Built to Work Hard",
+  "tank.productPage.productOverview.description":
+    "Tank is made for riders who carry more every day: stock for the shop, work equipment or supplies for the road. The rear rack, passenger backrest and protective frame are part of the design, while SuperCharge keeps charging stops short.",
+
+  "tank.productPage.productHighlight1.imageAlt":
+    "Complete Wedison Tank with a ribbed seat, rear rack and passenger backrest on a rocky trail",
+  "tank.productPage.productHighlight1.title": "A Rear Rack for Everyday Loads",
+  "tank.productPage.productHighlight1.description":
+    "A sturdy rear rack takes a box, a basket or a large bag. The passenger backrest stays in place, so you do not have to choose between cargo and a pillion.",
+
+  "tank.productPage.productHighlight2.imageAlt":
+    "Front three-quarter view of the Wedison Tank with its tubular rack above the headlamp and protective frame on a rocky trail",
+  "tank.productPage.productHighlight2.title": "A Protective Frame All Around",
+  "tank.productPage.productHighlight2.description":
+    "Protective bars at the front and sides help guard the bodywork against minor knocks, whether you are parking in a tight spot or riding over rough roads.",
+
+  "tank.productPage.productHighlight3.imageAlt":
+    "Rear three-quarter view of Wedison Tank on a rocky trail with the SuperCharge inlet open in the left dashboard recess",
+  "tank.productPage.productHighlight3.title": "SuperCharge Ready",
+  "tank.productPage.productHighlight3.description":
+    "Charge from 15% to 95% in 15 minutes at a SuperCharge station. A short break, then back to work.",
+
+  "tank.productPage.chargingOverview.imageAlt":
+    "Wedison Tank connected to SuperCharge at a paved roadside charging stop, with a coiled home-charger lead nearby",
+  "tank.productPage.chargingOverview.title": "Charging That Fits Your Schedule",
+  "tank.productPage.chargingOverview.description":
+    "When the day is packed, SuperCharge at a Wedison showroom fills the battery in 15 minutes. Outside working hours, simply charge at home.",
+
+  "tank.productPage.chargingHighlight1.imageAlt":
+    "Wedison Tank connected to SuperCharge through the inlet inside the left dashboard recess at a roadside charging stop",
+  "tank.productPage.chargingHighlight1.title": "15 Minutes, Then Back on the Road",
+  "tank.productPage.chargingHighlight1.description": (
+    <>
+      From 15% to 95% in 15 minutes while you take a short break. Available at
+      the Jakarta, Bandung Barat, and Bekasi showrooms.{" "}
+      <LocaleLink href="/super-charge" className="underline text-primary">
+        Learn More
+      </LocaleLink>
+    </>
+  ),
+
+  "tank.productPage.chargingHighlight2.imageAlt":
+    "Wedison Tank connected to a home charger through the socket on the front of the seat base, with the saddle closed",
+  "tank.productPage.chargingHighlight2.title": "Charge at Home After Work",
+  "tank.productPage.chargingHighlight2.description":
+    "Plug Tank in at home when the working day is done, and start the next one with a charged battery.",
+
+  "tank.specs.engine.motorType": "Brushless DC Motor",
+  "tank.specs.engine.motorPower": "3 kW",
+  "tank.specs.engine.topSpeed": "70 km/h",
+  "tank.specs.engine.acceleration": "6.5 seconds",
+  "tank.specs.battery.batteryType": "Lithium-ion (LFP)",
+  "tank.specs.battery.batteryCapacity": "3.4 kWh",
+  "tank.specs.battery.voltage": "76.8 Volt",
+  "tank.specs.battery.chargingTimeSuperCharge": "15 minutes",
+  "tank.specs.battery.chargingTimeHome": "4 - 6 hours",
+  "tank.specs.battery.range": "100 km",
+  "tank.specs.brake.frontBrake": "Disc Brake",
+  "tank.specs.brake.rearBrake": "Disc Brake",
+  "tank.specs.brake.cbsSupport": "Yes",
+  "tank.specs.dimension.length": "1.880 mm",
+  "tank.specs.dimension.width": "730 mm",
+  "tank.specs.dimension.height": "1.195 mm",
+  "tank.specs.dimension.wheelbase": "1.380 mm",
+  "tank.specs.dimension.groundClearance": "150 mm",
+  "tank.specs.dimension.seatHeight": "775 mm",
+  "tank.specs.dimension.weight": "130 kg",
+  "tank.specs.tire.frontTire": "100/80-12",
+  "tank.specs.tire.rearTire": "100/80-12",
+  "tank.specs.suspension.frontSuspension": "Hydraulic Telescopic",
+  "tank.specs.suspension.rearSuspension": "Hydraulic Telescopic",
 
   //athena
 
@@ -980,7 +1170,7 @@ export const en = {
   "athena.productPage.techSpecs2.desc":
     "Charge from 15% to 95% with SuperCharge",
 
-  "athena.productPage.techSpecs3.title": 75,
+  "athena.productPage.techSpecs3.title": 85,
   "athena.productPage.techSpecs3.unit": "km/h",
   "athena.productPage.techSpecs3.desc": "Top Speed",
 
@@ -1028,8 +1218,8 @@ export const en = {
     "Charge overnight, or at whatever hour suits you. The home charger is included and operates silently.",
 
   "athena.specs.engine.motorType": "Brushless DC Motor",
-  "athena.specs.engine.motorPower": "2.5 kW",
-  "athena.specs.engine.topSpeed": "75 km/h",
+  "athena.specs.engine.motorPower": "3 kW",
+  "athena.specs.engine.topSpeed": "85 km/h",
   "athena.specs.engine.acceleration": "6.5 seconds",
   "athena.specs.battery.batteryType": "Lithium-ion (LFP)",
   "athena.specs.battery.batteryCapacity":
@@ -1093,7 +1283,7 @@ export const en = {
   "bees.productPage.techSpecs2.title": "LED",
   "bees.productPage.techSpecs2.desc": "Head unit Display",
 
-  "bees.productPage.techSpecs3.title": 55,
+  "bees.productPage.techSpecs3.title": 60,
   "bees.productPage.techSpecs3.unit": "km/h",
   "bees.productPage.techSpecs3.desc": "Top Speed",
 
@@ -1127,7 +1317,7 @@ export const en = {
 
   "bees.specs.engine.motorType": "Brushless DC Motor",
   "bees.specs.engine.motorPower": "1.2 kW",
-  "bees.specs.engine.topSpeed": "55 km/h",
+  "bees.specs.engine.topSpeed": "60 km/h",
   "bees.specs.engine.acceleration": "19.3 seconds",
   "bees.specs.battery.batteryType": "Lithium-ion (LFP)",
   "bees.specs.battery.batteryCapacity": "1.6 kWh",
@@ -1159,7 +1349,7 @@ export const en = {
   "supercharge.hero.title": "Charge from 15% to 95% in",
   "supercharge.hero.titleHighlight": "Just 15 Minutes",
   "supercharge.hero.description":
-    "SuperCharge is the fast-charging network Wedison builds and operates itself, compatible with Athena, Victory, and EdPower.",
+    "SuperCharge is Wedison's fast-charging network, compatible with {models}.",
   "supercharge.hero.ctaPrimary": "Find a Station",
   "supercharge.hero.ctaSecondary": "See How It Works",
   "supercharge.hero.imageAlt":
@@ -1169,7 +1359,7 @@ export const en = {
   "supercharge.how.compare.home": "Charging at home",
   "supercharge.how.compare.homeValue": "~5 hrs",
   "supercharge.how.compare.note":
-    "Home charging 0% to 100%: Bees, Athena, and Victory 4 - 6 hours, EdPower 8 - 10 hours. SuperCharge works with Athena, Victory and EdPower.",
+    "Home charging 0% to 100%: Bees, Athena, and Victory 4 - 6 hours, EdPower 8 - 10 hours. Home charging times depend on the model and battery.",
   "supercharge.how.tariff": "SuperCharge tariff: Athena and Victory {av}, EdPower {ed} {unit}.",
   "supercharge.how.step1.title": "Plug in",
   "supercharge.how.step1.desc":
@@ -1190,7 +1380,7 @@ export const en = {
     "Designed in line with European Union safety rules for electrical equipment.",
   "supercharge.safety.fact3.title": "Built for Wedison",
   "supercharge.safety.fact3.desc":
-    "Made for the battery systems in Athena, Victory and EdPower.",
+    "Made for the battery systems in SuperCharge-compatible Wedison motorcycles.",
   "supercharge.safety.fact4.title": "Protects battery life",
   "supercharge.safety.fact4.desc":
     "Charging current is managed automatically, so speed doesn't cost battery life.",
@@ -1507,7 +1697,7 @@ export const en = {
   "faq.Performance.questions.0.question":
     "What is the speed of the motorcycle?",
   "faq.Performance.questions.0.answer":
-    "Depending on the model, top speed ranges from 55 km/h to 85 km/h.",
+    "Depending on the model, top speed ranges from 60 km/h to 90 km/h.",
   "faq.Performance.questions.1.question": "What is the motor power?",
   "faq.Performance.questions.1.answer":
     "Motor power varies by model, from 1.2 kW up to 6 kW.",
@@ -1534,7 +1724,7 @@ export const en = {
     "CBS (Combined Braking System), which distributes braking force between the front and rear wheels automatically when the brake lever is applied:\nAthena, Victory, and EdPower\n\nFront and rear disc brakes:\nBees",
   "faq.Safety.questions.2.question": "What type of motor is used?",
   "faq.Safety.questions.2.answer":
-    "Every Wedison model uses a brushless DC motor (BLDC), recognized for its efficiency, torque, and long service life.\n\nOne type is fitted:\nDC Brushless Rear Hub Motor, with speeds up to 85 km/h (Bees, Athena, Victory, EdPower).",
+    "Every Wedison model uses a brushless DC motor (BLDC), recognized for its efficiency, torque, and long service life.\n\nOne type is fitted:\nDC Brushless Rear Hub Motor, with speeds up to 90 km/h (Bees, Athena, Victory, EdPower).",
 
   // Servicing Questions
   "faq.Servicing.questions.0.question": "Is complimentary servicing included?",

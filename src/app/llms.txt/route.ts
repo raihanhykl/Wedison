@@ -3,7 +3,9 @@ import { joinCities, listedShowrooms } from "@/lib/seo/showrooms";
 import { getPricing, getShowrooms } from "@/lib/cms/api";
 import { addressLine, closureRange, dayRange, hoursRows, type PublicShowroom } from "@/lib/showrooms/showroom";
 import type { PublicPricing } from "@/lib/pricing/types";
-import { PRODUCT_IDS, PRODUCT_NAMES, entriesFor, pick, schemesFor, sortedRegions, superchargeTariff, variantLabel } from "@/lib/pricing/select";
+import { PRODUCT_NAMES, entriesFor, pick, schemesFor, sortedRegions, superchargeTariff, variantLabel } from "@/lib/pricing/select";
+// Hanya model yang sudah diluncurkan; model pra-peluncuran tidak boleh bocor ke llms.txt.
+import { formatProductNames, LIVE_PRODUCT_IDS, LIVE_SUPERCHARGE_PRODUCT_IDS, type ProductId } from "@/lib/products/catalog";
 
 // /llms.txt — ringkasan situs untuk asisten AI / mesin jawaban (GEO/AEO, spesifikasi
 // llmstxt.org). Disajikan di root seperti robots.txt & sitemap.xml. Next tidak punya konvensi
@@ -14,13 +16,40 @@ import { PRODUCT_IDS, PRODUCT_NAMES, entriesFor, pick, schemesFor, sortedRegions
 export const dynamic = "force-static";
 export const revalidate = 86400;
 
+const modelDescriptions: Record<ProductId, Record<"id" | "en", string>> = {
+  bees: {
+    en: "Compact and agile electric motorcycle for urban mobility. 1.2 kW motor, 60 km/h top speed, and up to 90 km claimed range. 1.6 kWh LFP battery, 78.5 kg, home charging in 4 to 6 hours. Not SuperCharge compatible.",
+    id: "Motor listrik kompak untuk mobilitas sehari-hari.",
+  },
+  "bees-pro": {
+    en: "Sporty electric scooter with angular front lights and under-seat storage. 1.5 kW motor, 60 km/h top speed, and up to 100 km claimed range. 2.5 kWh LFP battery, 80 kg, home charging in 4 to 6 hours. SuperCharge compatible.",
+    id: "Skuter listrik sporty dengan lampu depan bersudut dan bagasi bawah jok. Mendukung SuperCharge dan pengisian daya di rumah.",
+  },
+  athena: {
+    en: "Retro-style electric motorcycle focused on comfort and urban riding. 3 kW motor, 85 km/h top speed, and up to 120 km claimed range with the Extended Battery. 2.5 kWh (Regular) or 3.4 kWh (Extended) LFP battery, home charging in 4 to 6 hours. SuperCharge compatible.",
+    id: "Motor listrik bergaya retro dengan fokus pada kenyamanan.",
+  },
+  victory: {
+    en: "Sporty and versatile electric motorcycle for everyday urban riding. 3 kW motor, 85 km/h top speed, and up to 120 km claimed range with the Extended Battery. 2.5 kWh (Regular) or 3.4 kWh (Extended) LFP battery, home charging in 4 to 6 hours. SuperCharge compatible.",
+    id: "Motor listrik sporty untuk penggunaan sehari-hari.",
+  },
+  tank: {
+    en: "Utility electric scooter with front and rear racks, a passenger backrest, and a protective frame. 3 kW motor, 70 km/h top speed, and up to 100 km claimed range. 3.4 kWh LFP battery, 130 kg, home charging in 4 to 6 hours. SuperCharge compatible.",
+    id: "Skuter listrik utilitas dengan rak depan dan belakang, sandaran penumpang, serta rangka pelindung. Mendukung SuperCharge dan pengisian daya di rumah.",
+  },
+  edpower: {
+    en: "Premium long-range electric motorcycle for longer journeys. 4 kW motor, 90 km/h top speed, and up to 200 km claimed range. 5 kWh LFP battery, home charging in 8 to 10 hours, suited to touring and fleet use. SuperCharge compatible.",
+    id: "Motor listrik premium dengan jarak tempuh hingga 200 km.",
+  },
+};
+
 /** Baris harga resmi per wilayah × skema × model untuk AI crawler (angka dari modul Pricing). */
 function pricingSummary(p: PublicPricing): string {
   const idr = (n: number) => `Rp ${new Intl.NumberFormat("en-US").format(n)}`;
   const lines: string[] = [];
   for (const region of sortedRegions(p)) {
     const label = pick(region.priceLabel, "en") || `${pick(region.name, "en")} pricing`;
-    for (const model of PRODUCT_IDS) {
+    for (const model of LIVE_PRODUCT_IDS) {
       for (const scheme of schemesFor(p, region.slug, model)) {
         for (const e of entriesFor(p, region.slug, scheme.slug, model)) {
           const v = e.variant === "single" ? "" : ` (${variantLabel(e.variant, "en")})`;
@@ -35,7 +64,7 @@ function pricingSummary(p: PublicPricing): string {
       }
     }
   }
-  const tariff = PRODUCT_IDS.map((m) => [m, superchargeTariff(p, m)] as const).filter(([, t]) => t != null);
+  const tariff = LIVE_PRODUCT_IDS.map((m) => [m, superchargeTariff(p, m)] as const).filter(([, t]) => t != null);
   if (tariff.length) lines.push(`- SuperCharge tariff ${p.settings.supercharge.unitEn}: ${tariff.map(([m, t]) => `${PRODUCT_NAMES[m]} ${idr(t!)}`).join(", ")}. Bees does not support SuperCharge.`);
   if (p.settings.referral.enabled) lines.push(`- Referral programme: ${idr(p.settings.referral.amount)} per qualified referral (${p.settings.referral.regionSlugs.join(", ")} only).`);
   lines.push(`- ${p.settings.disclaimerEn} Full details per region and scheme are shown on each product page (section "Harga").`);
@@ -65,6 +94,10 @@ function build(pricingLines: string, all: PublicShowroom[]): string {
   const noCharge = listed.filter((s) => !s.hasSupercharge).map((s) => s.city);
   const chargeEn = joinCities(chargeCities, "en");
   const chargeId = joinCities(chargeCities, "id");
+  const modelLinks = (locale: "id" | "en") =>
+    LIVE_PRODUCT_IDS.map((model) =>
+      `- [Wedison ${PRODUCT_NAMES[model]}](${u(locale, `/products/${model}/`)}): ${modelDescriptions[model][locale]}`,
+    ).join(locale === "en" ? "\n\n" : "\n");
 
   return `# Wedison - Electric Motorcycles & SuperCharge Indonesia
 
@@ -76,9 +109,9 @@ Key notes:
 - Electric motorcycle company operating in Indonesia.
 - Headquarters: 203A Henderson Road, 12-02 Henderson Industrial Park, Singapore 159546.
 - Indonesia main office: Jl. Sultan Iskandar Muda No. 30 A-C, Kebayoran Lama, South Jakarta, DKI Jakarta 12240 (also the Jakarta showroom).
-- Current motorcycle lineup: Bees, Athena, Victory, and EdPower.
+- Current motorcycle lineup: ${formatProductNames(LIVE_PRODUCT_IDS, "en")}.
 - SuperCharge is Wedison's fast-charging network.
-- Compatible SuperCharge models: Athena, Victory, and EdPower.
+- Compatible SuperCharge models: ${formatProductNames(LIVE_SUPERCHARGE_PRODUCT_IDS, "en")}.
 - SuperCharge charges compatible motorcycles from 15% to 95% in approximately 15 minutes.
 - Home charging is also supported, using a standard household power outlet.
 - Standard warranty: battery, motor, and frame 3 years or 100,000 km (whichever comes first), counted from unit handover; other components 1 to 2 years per the official list. Covers manufacturing defects.
@@ -118,27 +151,18 @@ Key notes:
 
 ## Electric Motorcycles
 
-- [Wedison Bees](${en("/products/bees/")}): Compact and agile electric motorcycle for urban mobility. 1.2 kW motor, 55 km/h top speed, and up to 90 km claimed range. 1.6 kWh LFP battery, 78.5 kg, home charging in 4 to 6 hours. Not SuperCharge compatible.
-
-- [Wedison Athena](${en("/products/athena/")}): Retro-style electric motorcycle focused on comfort and urban riding. 2.5 kW motor, 75 km/h top speed, and up to 120 km claimed range with the Extended Battery. 2.5 kWh (Regular) or 3.4 kWh (Extended) LFP battery, home charging in 4 to 6 hours. SuperCharge compatible.
-
-- [Wedison Victory](${en("/products/victory/")}): Sporty and versatile electric motorcycle for everyday urban riding. 3 kW motor, 80 km/h top speed, and up to 120 km claimed range with the Extended Battery. 2.5 kWh (Regular) or 3.4 kWh (Extended) LFP battery, home charging in 4 to 6 hours. SuperCharge compatible.
-
-- [Wedison EdPower](${en("/products/edpower/")}): Premium long-range electric motorcycle for longer journeys. 3 kW motor, 85 km/h top speed, and up to 200 km claimed range. 5 kWh LFP battery, home charging in 8 to 10 hours, suited to touring and fleet use. SuperCharge compatible.
+${modelLinks("en")}
 
 ### Indonesian product pages
 
-- [Wedison Bees](${id("/products/bees/")}): Motor listrik kompak untuk mobilitas sehari-hari.
-- [Wedison Athena](${id("/products/athena/")}): Motor listrik bergaya retro dengan fokus pada kenyamanan.
-- [Wedison Victory](${id("/products/victory/")}): Motor listrik sporty untuk penggunaan sehari-hari.
-- [Wedison EdPower](${id("/products/edpower/")}): Motor listrik premium dengan jarak tempuh hingga 200 km.
+${modelLinks("id")}
 
 ## SuperCharge
 
 ### English
 
 - [SuperCharge](${en("/super-charge/")}): Wedison's fast-charging network.
-- Compatible models: Athena, Victory, and EdPower.
+- Compatible models: ${formatProductNames(LIVE_SUPERCHARGE_PRODUCT_IDS, "en")}.
 - Charging from 15% to 95% takes approximately 15 minutes.
 - SuperCharge stations are available at the ${chargeEn} showroom${chargeCities.length > 1 ? "s" : ""} and at partner locations.
 - [SuperCharge station map](${en("/super-charge/locations/")}): Current list and map of SuperCharge stations.
@@ -147,7 +171,7 @@ Key notes:
 ### Bahasa Indonesia
 
 - [SuperCharge](${id("/super-charge/")}): Jaringan pengisian cepat Wedison.
-- Model yang kompatibel: Athena, Victory, dan EdPower.
+- Model yang kompatibel: ${formatProductNames(LIVE_SUPERCHARGE_PRODUCT_IDS, "id")}.
 - Pengisian daya dari 15% hingga 95% membutuhkan sekitar 15 menit.
 - Stasiun SuperCharge tersedia di showroom ${chargeId} serta lokasi mitra.
 - [Peta stasiun SuperCharge](${id("/super-charge/locations/")}): Daftar dan peta lokasi stasiun SuperCharge terkini.
@@ -169,7 +193,7 @@ ${showrooms}
 - Wedison supports both SuperCharge and home charging depending on the motorcycle model.
 - Standard warranty (regular purchase): battery, motor, and frame 3 years or 100,000 km, whichever comes first; handlebar and stands 2 years or 20,000 km; electrical components 1 year or 10,000 km. Covers manufacturing defects.
 - Home charging uses a standard household power outlet.
-- User manuals (PDF) for each model are available on the [FAQ page](${en("/faq/")}#user-manual).
+- Available user manuals (PDF) are listed on the [FAQ page](${en("/faq/")}#user-manual).
 - Current battery and warranty terms should always be confirmed from the latest official Wedison information.
 
 ## Pricing (official, from the Wedison pricing module)

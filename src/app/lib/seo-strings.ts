@@ -7,6 +7,8 @@
 // klaim angka (jarak, kecepatan, waktu charging) HARUS sama dengan kamus spesifikasi.
 // Gambar OG: 1200x630 di /public/og (dibuat dari aset resmi; lihat docs/SEO-AUDIT-2026-09.md).
 
+import { formatProductNames, LIVE_PRODUCT_IDS } from "@/lib/products/catalog";
+
 export type Locale = "id" | "en";
 
 export type LocaleSEO = {
@@ -14,6 +16,9 @@ export type LocaleSEO = {
   description: string;
   keywords: string[];
 };
+
+const lineupId = formatProductNames(LIVE_PRODUCT_IDS, "id");
+const lineupEn = formatProductNames(LIVE_PRODUCT_IDS, "en");
 
 export type PageSEO = {
   id: LocaleSEO;
@@ -34,7 +39,7 @@ export const seoContent: Record<string, PageSEO> = {
     id: {
       title: "Wedison – Motor Listrik & SuperCharge Indonesia",
       description:
-        "Motor listrik Wedison: Athena, Bees, Victory, dan EdPower. SuperCharge 15% ke 95% dalam 15 menit, garansi baterai 3 tahun/100.000 km. Jadwalkan test ride.",
+        `Jelajahi motor listrik Wedison: ${lineupId}. Kenali jaringan SuperCharge dan jadwalkan test ride.`,
       keywords: [
         "wedison",
         "motor listrik",
@@ -50,7 +55,7 @@ export const seoContent: Record<string, PageSEO> = {
     en: {
       title: "Wedison – Electric Motorcycles & SuperCharge Indonesia",
       description:
-        "Wedison electric motorcycles: Athena, Bees, Victory and EdPower. SuperCharge 15% to 95% in 15 minutes, 3-year/100,000 km battery warranty. Book a test ride.",
+        `Explore Wedison electric motorcycles: ${lineupEn}. Discover the SuperCharge network and book a test ride.`,
       keywords: [
         "wedison",
         "electric motorcycle",
@@ -174,9 +179,9 @@ export const seoContent: Record<string, PageSEO> = {
     priority: 0.9,
     changeFrequency: "monthly",
     id: {
-      title: "Motor Listrik Wedison – Bees, Athena, Victory, EdPower",
+      title: "Jajaran Motor Listrik Wedison",
       description:
-        "Jajaran motor listrik Wedison: Bees, Athena, Victory, dan EdPower. Bandingkan kecepatan, jarak tempuh, dan daya motor, lalu pilih yang paling pas untukmu.",
+        `Jajaran motor listrik Wedison: ${lineupId}. Bandingkan spesifikasi dan temukan model yang paling pas untukmu.`,
       keywords: [
         "wedison",
         "produk wedison",
@@ -189,9 +194,9 @@ export const seoContent: Record<string, PageSEO> = {
       ],
     },
     en: {
-      title: "Wedison Electric Motorcycles – Bees, Athena & More",
+      title: "Wedison Electric Motorcycle Lineup",
       description:
-        "The Wedison lineup: Bees, Athena, Victory and EdPower electric motorcycles. Compare top speed, range and motor power, then pick the model that fits you.",
+        `Discover the Wedison electric motorcycle lineup: ${lineupEn}. Compare specifications to find the right model.`,
       keywords: [
         "wedison",
         "wedison products",
@@ -212,7 +217,7 @@ export const seoContent: Record<string, PageSEO> = {
     id: {
       title: "Wedison Athena – Motor Listrik Retro, 120 km, SuperCharge",
       description:
-        "Athena, motor listrik retro premium Wedison: jarak tempuh hingga 120 km, 75 km/jam, SuperCharge 15% ke 95% dalam 15 menit. Lihat spesifikasi lengkapnya.",
+        "Athena, motor listrik retro premium Wedison: jarak tempuh hingga 120 km, 85 km/jam, SuperCharge 15% ke 95% dalam 15 menit. Lihat spesifikasi lengkapnya.",
       keywords: [
         "wedison",
         "motor listrik",
@@ -227,7 +232,7 @@ export const seoContent: Record<string, PageSEO> = {
     en: {
       title: "Wedison Athena – Retro Electric Motorcycle, 120 km Range",
       description:
-        "Athena, Wedison's premium retro electric motorcycle: up to 120 km range, 75 km/h, SuperCharge 15% to 95% in 15 minutes. See full specs.",
+        "Athena, Wedison's premium retro electric motorcycle: up to 120 km range, 85 km/h, SuperCharge 15% to 95% in 15 minutes. See full specs.",
       keywords: [
         "wedison",
         "electric motorcycle",
@@ -245,9 +250,9 @@ export const seoContent: Record<string, PageSEO> = {
     priority: 0.9,
     changeFrequency: "monthly",
     id: {
-      title: "Wedison Bees – Motor Listrik Ringkas, 90 km, 55 km/jam",
+      title: "Wedison Bees – Motor Listrik Ringkas, 90 km, 60 km/jam",
       description:
-        "Bees, motor listrik ringkas dan lincah dari Wedison untuk harian: jarak tempuh 90 km, kecepatan 55 km/jam, bobot 78,5 kg. Lihat spesifikasi lengkapnya.",
+        "Bees, motor listrik ringkas dan lincah dari Wedison untuk harian: jarak tempuh 90 km, kecepatan 60 km/jam, bobot 78,5 kg. Lihat spesifikasi lengkapnya.",
       keywords: [
         "wedison",
         "motor listrik",
@@ -262,7 +267,7 @@ export const seoContent: Record<string, PageSEO> = {
     en: {
       title: "Wedison Bees – Compact Electric Scooter, 90 km Range",
       description:
-        "Bees, Wedison's compact electric scooter for daily rides: 90 km range, 55 km/h top speed and just 78.5 kg. See specs and highlights.",
+        "Bees, Wedison's compact electric scooter for daily rides: 90 km range, 60 km/h top speed and just 78.5 kg. See specs and highlights.",
       keywords: [
         "wedison",
         "electric motorcycle",
@@ -275,14 +280,53 @@ export const seoContent: Record<string, PageSEO> = {
     },
   },
 
+  // ── Model baru (pra-peluncuran, noindex sampai `launched` di lib/products/catalog.ts) ──
+  // SEO ID/EN tanpa angka spesifikasi; data teknis resmi masih ditunggu.
+  // Riset, review copy, dan draf peluncuran: docs/new-products/CODEX-BRIEF.md.
+  "/products/bees-pro": {
+    image: "/og/bees-pro.jpg",
+    priority: 0.9,
+    changeFrequency: "monthly",
+    id: {
+      title: "Wedison Bees Pro – Motor Listrik Sporty, SuperCharge",
+      description:
+        "Wedison Bees Pro, motor listrik sporty dengan garis bodi tajam dan dukungan SuperCharge. Kenali desainnya, lihat harga, dan jadwalkan test ride.",
+      keywords: ["motor listrik sporty", "wedison bees pro", "motor listrik pengisian cepat", "harga bees pro", "supercharge wedison"],
+    },
+    en: {
+      title: "Wedison Bees Pro – Sporty Electric Scooter, SuperCharge",
+      description:
+        "Meet Wedison Bees Pro, a sporty electric scooter with sharp body lines and SuperCharge support. Explore the design, check prices and book a test ride.",
+      keywords: ["sporty electric scooter", "wedison bees pro", "fast charging electric scooter", "bees pro price", "wedison supercharge"],
+    },
+  },
+
+  "/products/tank": {
+    image: "/og/tank.jpg",
+    priority: 0.9,
+    changeFrequency: "monthly",
+    id: {
+      title: "Wedison Tank – Motor Listrik Utilitas, SuperCharge",
+      description:
+        "Wedison Tank, motor listrik utilitas dengan rak belakang, sandaran penumpang, dan SuperCharge. Kenali desainnya, lihat harga, dan jadwalkan test ride.",
+      keywords: ["motor listrik utilitas", "wedison tank", "motor listrik untuk usaha", "motor listrik dengan rak belakang", "supercharge wedison"],
+    },
+    en: {
+      title: "Wedison Tank – Utility Electric Scooter, SuperCharge",
+      description:
+        "Meet Wedison Tank, a utility electric scooter with a rear rack, passenger backrest and SuperCharge. Explore the design, see prices and book a test ride.",
+      keywords: ["utility electric scooter", "wedison tank", "electric scooter with rear rack", "tank electric scooter price", "wedison supercharge"],
+    },
+  },
+
   "/products/victory": {
     image: "/og/victory.jpg",
     priority: 0.9,
     changeFrequency: "monthly",
     id: {
-      title: "Wedison Victory – Motor Listrik Urban, 120 km, 80 km/jam",
+      title: "Wedison Victory – Motor Listrik Urban, 120 km, 85 km/jam",
       description:
-        "Victory, motor listrik urban Wedison dengan gaya dan tenaga: jarak hingga 120 km, 80 km/jam, motor 3 kW, SuperCharge 15 menit. Lihat spesifikasinya.",
+        "Victory, motor listrik urban Wedison dengan gaya dan tenaga: jarak hingga 120 km, 85 km/jam, motor 3 kW, SuperCharge 15 menit. Lihat spesifikasinya.",
       keywords: [
         "wedison",
         "motor listrik",
@@ -297,7 +341,7 @@ export const seoContent: Record<string, PageSEO> = {
     en: {
       title: "Wedison Victory – Urban Electric Motorcycle, 120 km",
       description:
-        "Victory, Wedison's urban electric motorcycle: up to 120 km range, 80 km/h, 3 kW motor and 15-minute SuperCharge. See full specs.",
+        "Victory, Wedison's urban electric motorcycle: up to 120 km range, 85 km/h, 3 kW motor and 15-minute SuperCharge. See full specs.",
       keywords: [
         "wedison",
         "electric motorcycle",
@@ -317,7 +361,7 @@ export const seoContent: Record<string, PageSEO> = {
     id: {
       title: "Wedison EdPower – Motor Listrik Jarak Jauh, 200 km",
       description:
-        "EdPower, motor listrik Wedison untuk jarak jauh dan armada: jarak hingga 200 km, 85 km/jam, baterai 5 kWh, SuperCharge 15 menit. Lihat spesifikasinya.",
+        "EdPower, motor listrik Wedison untuk jarak jauh dan armada: jarak hingga 200 km, 90 km/jam, baterai 5 kWh, SuperCharge 15 menit. Lihat spesifikasinya.",
       keywords: [
         "wedison",
         "motor listrik",
@@ -332,7 +376,7 @@ export const seoContent: Record<string, PageSEO> = {
     en: {
       title: "Wedison EdPower – Long-Range Electric Motorcycle, 200 km",
       description:
-        "EdPower, Wedison's rugged long-range electric motorcycle for fleets and touring: up to 200 km range, 85 km/h, 5 kWh battery, 15-minute SuperCharge.",
+        "EdPower, Wedison's rugged long-range electric motorcycle for fleets and touring: up to 200 km range, 90 km/h, 5 kWh battery, 15-minute SuperCharge.",
       keywords: [
         "wedison",
         "electric motorcycle",
@@ -422,7 +466,7 @@ export const seoContent: Record<string, PageSEO> = {
     id: {
       title: "Bandingkan Motor Listrik Wedison – Spesifikasi Lengkap",
       description:
-        "Bandingkan Bees, Athena, Victory, dan EdPower berdampingan: performa, baterai, jarak tempuh, dimensi, dan pengereman. Temukan yang paling pas untukmu.",
+        `Bandingkan ${lineupId} berdampingan berdasarkan performa, baterai, jarak tempuh, dimensi, dan pengereman.`,
       keywords: [
         "bandingkan motor listrik",
         "spesifikasi wedison",
@@ -436,7 +480,7 @@ export const seoContent: Record<string, PageSEO> = {
     en: {
       title: "Compare Wedison Electric Motorcycles – Full Specs",
       description:
-        "Compare Bees, Athena, Victory and EdPower side by side: performance, battery, range, dimensions and brakes. Find the electric motorcycle that fits you.",
+        `Compare ${lineupEn} side by side. Explore performance, battery, range, dimensions and brakes.`,
       keywords: [
         "compare electric motorcycle",
         "wedison specs",

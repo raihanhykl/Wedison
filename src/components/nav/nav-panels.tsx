@@ -19,7 +19,11 @@ export function NavPanelBody({ item, base, current, onNavigate }: PanelProps) {
   if (item.kind === "models") {
     return (
       <div>
-        <div className="grid grid-cols-4 gap-1 p-3">
+        {/* Satu baris untuk semua model (4–6): panel tetap pendek, semua pilihan terlihat sekaligus. */}
+        <div
+          className="grid gap-1 p-3"
+          style={{ gridTemplateColumns: `repeat(${item.models.length}, minmax(0, 1fr))` }}
+        >
           {item.models.map((model) => {
             const active = current === model.href;
             return (

@@ -155,6 +155,23 @@ export const PRICING_FALLBACK: PublicPricing = {
     {
       "region": "jabodetabek",
       "scheme": "purchase",
+      "model": "bees-pro",
+      "variant": "single",
+      "otrPrice": 36900000,
+      "discount": 4900000,
+      "netPrice": 32000000,
+      "dailyFee": null,
+      "downPayment": null,
+      "termMonths": null,
+      "installment24": null,
+      "installment36": null,
+      "unitPrice": null,
+      "monthlyFee": null,
+      "note": null
+    },
+    {
+      "region": "jabodetabek",
+      "scheme": "purchase",
       "model": "athena",
       "variant": "regular",
       "otrPrice": 36900000,
@@ -211,6 +228,23 @@ export const PRICING_FALLBACK: PublicPricing = {
       "otrPrice": 37900000,
       "discount": 3400000,
       "netPrice": 34500000,
+      "dailyFee": null,
+      "downPayment": null,
+      "termMonths": null,
+      "installment24": null,
+      "installment36": null,
+      "unitPrice": null,
+      "monthlyFee": null,
+      "note": null
+    },
+    {
+      "region": "jabodetabek",
+      "scheme": "purchase",
+      "model": "tank",
+      "variant": "single",
+      "otrPrice": 45900000,
+      "discount": 6400000,
+      "netPrice": 39500000,
       "dailyFee": null,
       "downPayment": null,
       "termMonths": null,
@@ -716,6 +750,23 @@ export const PRICING_FALLBACK: PublicPricing = {
     {
       "region": "bandung",
       "scheme": "purchase",
+      "model": "bees-pro",
+      "variant": "single",
+      "otrPrice": 36900000,
+      "discount": 4900000,
+      "netPrice": 32000000,
+      "dailyFee": null,
+      "downPayment": null,
+      "termMonths": null,
+      "installment24": null,
+      "installment36": null,
+      "unitPrice": null,
+      "monthlyFee": null,
+      "note": null
+    },
+    {
+      "region": "bandung",
+      "scheme": "purchase",
       "model": "athena",
       "variant": "regular",
       "otrPrice": 36900000,
@@ -772,6 +823,23 @@ export const PRICING_FALLBACK: PublicPricing = {
       "otrPrice": 37900000,
       "discount": 3400000,
       "netPrice": 34500000,
+      "dailyFee": null,
+      "downPayment": null,
+      "termMonths": null,
+      "installment24": null,
+      "installment36": null,
+      "unitPrice": null,
+      "monthlyFee": null,
+      "note": null
+    },
+    {
+      "region": "bandung",
+      "scheme": "purchase",
+      "model": "tank",
+      "variant": "single",
+      "otrPrice": 45900000,
+      "discount": 6400000,
+      "netPrice": 39500000,
       "dailyFee": null,
       "downPayment": null,
       "termMonths": null,
@@ -1587,8 +1655,10 @@ export const PRICING_FALLBACK: PublicPricing = {
       "unitEn": "per charging session",
       "tariff": {
         "bees": null,
+        "bees-pro": null,
         "athena": 16500,
         "victory": 16500,
+        "tank": null,
         "edpower": 27000
       },
       "noteId": "±15 menit dari 15% ke 95%. Tarif sama di semua stasiun SuperCharge.",
@@ -1606,7 +1676,7 @@ export const PRICING_FALLBACK: PublicPricing = {
       "descriptionEn": "A Rp 300,000 bonus for every person you refer who qualifies. Anyone can take part, not only Wedison owners. Paid out within 2 weeks of unit handover."
     }
   },
-  "updatedAt": "2026-10-21T00:00:00.000Z"
+  "updatedAt": "2026-11-16T00:00:00.000Z"
 };
 
 export default PRICING_FALLBACK;
