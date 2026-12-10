@@ -2,7 +2,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { ChevronDown, FileText, MapPin } from "lucide-react";
 import PeekCarousel from "./peek";
 import { cn } from "@/lib/utils";
@@ -10,7 +10,6 @@ import GetProductData from "../lib/product-data";
 import { useLanguage } from "../lib/language-context";
 import CompareStructure from "@/app/[locale]/compare/structure";
 import UserManualSection from "@/components/user-manual-section";
-import { useInView } from "react-intersection-observer";
 import { Reveal } from "@/components/motion/reveal";
 import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { BookingTrigger } from "@/components/booking/booking-trigger";
@@ -30,52 +29,12 @@ type Props = {
 
 export default function ProductPageComponent({ motorType, pricing }: Props) {
   const product = GetProductData(motorType);
-  // Seed dengan nilai spesifikasi asli -> SSR/no-JS menampilkan angka benar (bukan 0).
-  const [counts, setCounts] = useState<(number | string)[]>(() =>
-    product ? product.techSpec.map((s) => s.title) : [0, 0, 0],
-  );
-  const { ref, inView } = useInView({ triggerOnce: true });
   const { t, language } = useLanguage();
-
-  // Client-only: turunkan angka numerik ke 0 (saat section masih di luar viewport) supaya
-  // count-up punya titik mulai; SSR tetap membawa nilai asli untuk aksesibilitas/crawler.
-  useEffect(() => {
-    if (!product) return;
-    setCounts(
-      product.techSpec.map((s) => (typeof s.title === "number" ? 0 : s.title)),
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [motorType]);
-
-  useEffect(() => {
-    if (!inView || !product) return;
-    const timers: ReturnType<typeof setInterval>[] = [];
-    product.techSpec.forEach((s, i) => {
-      const target = s.title;
-      if (typeof target !== "number") {
-        setCounts((p) => p.map((v, j) => (j === i ? target : v)));
-        return;
-      }
-      let current = 0;
-      const step = Math.ceil(target / 60);
-      const timer = setInterval(() => {
-        current += step;
-        if (current >= target) {
-          current = target;
-          clearInterval(timer);
-        }
-        setCounts((p) => p.map((v, j) => (j === i ? current : v)));
-      }, 22);
-      timers.push(timer);
-    });
-    return () => timers.forEach(clearInterval);
-  }, [inView]);
 
   if (!product) return null;
   const meta = isProductId(motorType) ? PRODUCTS[motorType] : null;
-  const techSpecs = product.techSpec
-    .map((spec, index) => ({ ...spec, value: counts[index] }))
-    .filter((spec) => spec.title !== "-");
+  // Angka spesifikasi ditampilkan statis (tanpa animasi count-up).
+  const techSpecs = product.techSpec.filter((spec) => spec.title !== "-");
 
   const kicker =
     language === "id" ? "Motor Listrik Wedison" : "Wedison Electric";
@@ -153,8 +112,8 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
         </div>
       </div>
 
-      {/* ============ TECH SPEC (mono counters) ============ */}
-      <section ref={ref} className="main-container py-16 sm:py-24">
+      {/* ============ TECH SPEC (angka statis) ============ */}
+      <section className="main-container py-16 sm:py-24">
         <Stagger
           className={cn(
             "grid grid-cols-1 gap-10 sm:gap-6",
@@ -173,7 +132,7 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
             >
               <div className="flex items-end gap-1">
                 <span className="font-mono text-6xl font-semibold leading-none tracking-tight text-foreground sm:text-7xl">
-                  {s.value}
+                  {s.title}
                 </span>
                 {s.unit && (
                   <span className="mb-1 font-mono text-xl font-medium text-primary sm:text-2xl">
@@ -216,7 +175,6 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
         <PeekCarousel
           data={product.productHighlight}
           for={motorType}
-          perView={1.35}
         />
       </div>
 
@@ -238,7 +196,6 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
           <PeekCarousel
             data={product.chargingHighlight}
             for="supercharge"
-            perView={1.35}
           />
         </div>
       )}

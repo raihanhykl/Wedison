@@ -3,10 +3,9 @@
 import { useMemo, useState } from "react";
 import * as m from "motion/react-m";
 import { AnimatePresence } from "motion/react";
-import { Check, Gift, MessageCircle, Zap } from "lucide-react";
+import { Check, ChevronDown, Gift, MessageCircle, Zap } from "lucide-react";
 import { useLanguage } from "@/app/lib/language-context";
 import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BookingTrigger } from "@/components/booking/booking-trigger";
 import { Reveal } from "@/components/motion/reveal";
 import { EASE_OUT_EXPO } from "@/components/motion/config";
@@ -212,16 +211,17 @@ export function PricingSection({ model, pricing }: Props) {
                       </div>
                       <div>
                         {tnc.length > 0 && (
-                          <Accordion type="single" collapsible className="rounded-xl border border-border bg-card px-4">
-                            <AccordionItem value="terms" className="border-0">
-                              <AccordionTrigger className="py-3 text-sm font-semibold hover:no-underline">{t("pricing.terms")}</AccordionTrigger>
-                              <AccordionContent>
-                                <ol className="list-decimal space-y-2 pl-4 text-sm text-muted-foreground">
-                                  {tnc.map((item) => <li key={item}>{item}</li>)}
-                                </ol>
-                              </AccordionContent>
-                            </AccordionItem>
-                          </Accordion>
+                          // <details> native (bukan Radix Accordion): tanpa useId, jadi tidak ada ID
+                          // yang bisa berbeda antara HTML server dan hydration client.
+                          <details className="group rounded-xl border border-border bg-card px-4">
+                            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-md py-3 text-sm font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring marker:content-none [&::-webkit-details-marker]:hidden">
+                              {t("pricing.terms")}
+                              <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" aria-hidden />
+                            </summary>
+                            <ol className="list-decimal space-y-2 pb-4 pl-4 text-sm text-muted-foreground">
+                              {tnc.map((item) => <li key={item}>{item}</li>)}
+                            </ol>
+                          </details>
                         )}
                         <ValidityNote terms={terms} locale={locale} t={t} />
                       </div>
