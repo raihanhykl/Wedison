@@ -839,7 +839,7 @@ export const en = {
 
   // ====
 
-  "victory.productPage.hero.imageAlt": "Gray Victory",
+  "victory.productPage.hero.imageAlt": "Gray Victory parked in a modern urban courtyard",
   "victory.productPage.hero.title": "VICTORY",
   "victory.productPage.hero.description":
     "Conquer the streets with style and performance.",
@@ -875,13 +875,13 @@ export const en = {
     "An aerodynamic body with defined lines and angular LED lighting makes Victory easy to identify, even among traffic at the lights.",
 
   "victory.productPage.productHighlight2.imageAlt":
-    "Front three-quarter view showing wide tire profile and suspension",
+    "Close-up of the Victory rear tire and suspension",
   "victory.productPage.productHighlight2.title": "Steady on Rough Roads",
   "victory.productPage.productHighlight2.description":
     "Wide, high-grip tires and hydraulic suspension keep Victory settled, whether the surface is smooth or heavily potholed.",
 
   "victory.productPage.productHighlight3.imageAlt":
-    "Close-up of SuperCharge port with Wedison branding",
+    "Open Victory SuperCharge port on the left inner panel",
   "victory.productPage.productHighlight3.title": "SuperCharge Ready",
   "victory.productPage.productHighlight3.description":
     "Charge from 15% to 95% in 15 minutes at a SuperCharge station, or charge at home when time allows.",

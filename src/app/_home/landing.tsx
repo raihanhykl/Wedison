@@ -72,8 +72,8 @@ const ALL_MODELS = [
     id: "victory",
     line: "Fleet",
     productImage: {
-      desktop: "/lifestyle/model-card-victory.webp",
-      mobile: "/lifestyle/model-card-victory.webp",
+      desktop: "/lifestyle/model-card-victory.webp?v=2",
+      mobile: "/lifestyle/model-card-victory-mobile.webp?v=2",
     },
   },
   {

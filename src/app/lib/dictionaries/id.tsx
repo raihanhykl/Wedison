@@ -832,7 +832,7 @@ export const id = {
 
   // ===
 
-  "victory.productPage.hero.imageAlt": "Victory Abu-Abu",
+  "victory.productPage.hero.imageAlt": "Victory abu-abu terparkir di pelataran perkotaan",
   "victory.productPage.hero.title": "VICTORY",
   "victory.productPage.hero.description":
     "Sporty dan lincah untuk jalanan kota.",
@@ -869,14 +869,14 @@ export const id = {
     "Bodi aerodinamis dengan garis tegas dan lampu LED bersudut tajam. Victory mudah dikenali, bahkan di antrean lampu merah.",
 
   "victory.productPage.productHighlight2.imageAlt":
-    "Tampilan tiga perempat depan menunjukkan ban lebar dan suspensi",
+    "Detail ban belakang dan suspensi Victory",
   "victory.productPage.productHighlight2.title":
     "Stabil di Berbagai Kondisi Jalan",
   "victory.productPage.productHighlight2.description":
     "Ban lebar dengan cengkeraman kuat dan suspensi hidrolik menjaga Victory tetap mantap, di aspal mulus maupun jalan berlubang.",
 
   "victory.productPage.productHighlight3.imageAlt":
-    "Tampilan dekat port SuperCharge dengan branding Wedison",
+    "Port SuperCharge Victory yang terbuka di panel dalam kiri",
   "victory.productPage.productHighlight3.title": "Siap SuperCharge",
   "victory.productPage.productHighlight3.description":
     "Isi daya dari 15% ke 95% dalam 15 menit di SuperCharge, atau colokkan di rumah saat Anda tidak sedang terburu-buru.",

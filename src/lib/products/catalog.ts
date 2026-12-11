@@ -52,6 +52,7 @@ export function isProductId(v: string | null | undefined): v is ProductId {
 export const PRODUCT_PHOTO_REVISIONS: Partial<Record<ProductId, string>> = {
   bees: "2",
   athena: "2",
+  victory: "2",
 };
 
 export function isLaunched(id: string): boolean {
