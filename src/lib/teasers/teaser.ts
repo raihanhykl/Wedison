@@ -74,7 +74,7 @@ export const IMAGE_SLOT_SPEC: Record<ImageSlot, { label: string; where: string; 
     label: "Promotion visual",
     where: "Beside the promotion list on the dark green section.",
     ratio: 4 / 5, ratioLabel: "4:5", size: "1080 × 1350 px",
-    fallback: "/athena/athena-landing-card-mobile.webp",
+    fallback: "/athena/athena-landing-card-mobile.webp?v=2",
     hint: "No prices or text on the image: promotion details are written in the page text.",
   },
   og: {

@@ -47,8 +47,8 @@ const ALL_MODELS = [
     id: "athena",
     line: "Style",
     productImage: {
-      desktop: "/lifestyle/model-card-athena.webp",
-      mobile: "/lifestyle/model-card-athena.webp",
+      desktop: "/lifestyle/model-card-athena.webp?v=2",
+      mobile: "/lifestyle/model-card-athena-mobile.webp?v=2",
     },
   },
   {

@@ -51,6 +51,7 @@ export function isProductId(v: string | null | undefined): v is ProductId {
 /** Revisi foto dengan hero berlatar terang dan kolom teks terpisah. */
 export const PRODUCT_PHOTO_REVISIONS: Partial<Record<ProductId, string>> = {
   bees: "2",
+  athena: "2",
 };
 
 export function isLaunched(id: string): boolean {

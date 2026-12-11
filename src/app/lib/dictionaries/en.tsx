@@ -1150,7 +1150,7 @@ export const en = {
   // "athena.color.description":
   //   "Pick your favorite Athena color and see it in action.",
 
-  "athena.productPage.hero.imageAlt": "Pink Athena and Yellow Athena",
+  "athena.productPage.hero.imageAlt": "Olive green Athena parked in a covered café courtyard",
   "athena.productPage.hero.title": "ATHENA",
   "athena.productPage.hero.description": "Retro Style, Modern Power",
   "athena.productPage.hero.ctaPrimary": "Order Now",

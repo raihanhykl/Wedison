@@ -1147,7 +1147,7 @@ export const id = {
   // "athena.color.description":
   //   "Pilih warna Athena favoritmu dan lihat tampilannya.",
 
-  "athena.productPage.hero.imageAlt": "Athena Pink dan Athena Kuning",
+  "athena.productPage.hero.imageAlt": "Athena hijau terparkir di halaman kafe beratap",
   "athena.productPage.hero.title": "ATHENA",
   "athena.productPage.hero.description": "Gaya Klasik, Tenaga Masa Kini",
   "athena.productPage.hero.ctaPrimary": "Pesan Sekarang",
