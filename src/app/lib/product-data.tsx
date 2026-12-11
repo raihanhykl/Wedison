@@ -27,6 +27,7 @@ const HERO_COPY_POSITIONS: Partial<Record<ProductId, HeroCopyPosition>> = {
 };
 
 const CHARGING_PHOTO_REVISIONS: Partial<Record<ProductId, Record<string, string>>> = {
+  athena: { "charging-card1": "3" },
   victory: { "charging-card1": "3", "charging-card2": "3" },
 };
 
