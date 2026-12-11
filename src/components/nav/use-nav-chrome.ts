@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { stripLocale } from "@/app/lib/locale";
+import { PRODUCT_PHOTO_REVISIONS, isProductId } from "@/lib/products/catalog";
 
 /**
  * Halaman yang bagian paling atasnya BUKAN media gelap, jadi navbar transparan di
@@ -22,6 +23,8 @@ const LIGHT_TOP_ROUTES = [
 function routeHasLightTop(pathname: string): boolean {
   const path = stripLocale(pathname);
   if (LIGHT_TOP_ROUTES.includes(path)) return true;
+  const productId = /^\/products\/([^/]+)\/?$/.exec(path)?.[1];
+  if (isProductId(productId) && PRODUCT_PHOTO_REVISIONS[productId]) return true;
   // Halaman detail berita: banner terang, indeksnya tidak.
   if (path.startsWith("/media-center/") && path !== "/media-center/") return true;
   // Detail lowongan (/career/<slug>/) berlatar terang; halaman /career/ sendiri punya hero gelap.

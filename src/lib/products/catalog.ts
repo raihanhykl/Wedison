@@ -48,6 +48,11 @@ export function isProductId(v: string | null | undefined): v is ProductId {
   return (ALL_PRODUCT_IDS as readonly string[]).includes(v ?? "");
 }
 
+/** Revisi foto dengan hero berlatar terang dan kolom teks terpisah. */
+export const PRODUCT_PHOTO_REVISIONS: Partial<Record<ProductId, string>> = {
+  bees: "2",
+};
+
 export function isLaunched(id: string): boolean {
   return isProductId(id) && PRODUCTS[id].launched;
 }

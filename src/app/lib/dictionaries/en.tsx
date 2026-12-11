@@ -1270,7 +1270,7 @@ export const en = {
 
   // ===
 
-  "bees.productPage.hero.imageAlt": "Red Bees and White Bees",
+  "bees.productPage.hero.imageAlt": "White Bees parked in a sunlit residential courtyard",
   "bees.productPage.hero.title": "BEES",
   "bees.productPage.hero.description": "Affordable Mobility for Every Ride",
   "bees.productPage.hero.ctaPrimary": "Order Now",

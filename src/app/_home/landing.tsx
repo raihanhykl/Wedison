@@ -55,8 +55,8 @@ const ALL_MODELS = [
     id: "bees",
     line: "Commute",
     productImage: {
-      desktop: "/lifestyle/model-card-bees.webp",
-      mobile: "/lifestyle/model-card-bees.webp",
+      desktop: "/lifestyle/model-card-bees.webp?v=2",
+      mobile: "/lifestyle/model-card-bees-mobile.webp?v=2",
     },
   },
   {

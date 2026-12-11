@@ -1271,7 +1271,7 @@ export const id = {
 
   // ===
 
-  "bees.productPage.hero.imageAlt": "Bees Merah dan Bees Putih",
+  "bees.productPage.hero.imageAlt": "Bees putih terparkir di halaman rumah yang terang",
   "bees.productPage.hero.title": "BEES",
   "bees.productPage.hero.description":
     "Mobilitas Terjangkau untuk Setiap Perjalanan",

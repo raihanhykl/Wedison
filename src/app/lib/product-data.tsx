@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { carouselData } from "../_product/peek";
 import { useLanguage } from "./language-context";
-import { PRODUCTS, isProductId } from "@/lib/products/catalog";
+import { PRODUCTS, PRODUCT_PHOTO_REVISIONS, isProductId } from "@/lib/products/catalog";
 
 interface overview {
   imageUrl: string;
@@ -23,6 +23,7 @@ interface ProductData {
     imageUrlMobile?: string;
     imageAlt: string;
     className?: string;
+    split: boolean;
     title: string;
     desc: string;
   };
@@ -268,15 +269,19 @@ export default function GetProductData(bikeType: string) {
   //   ],
   // };
 
-  // Naikkan versi saat hero Tank diganti agar URL optimizer dan cache browser ikut berubah.
-  const heroImageVersion = bikeType === "tank" ? "?v=2" : "";
+  const revision = isProductId(bikeType) ? PRODUCT_PHOTO_REVISIONS[bikeType] : undefined;
+  // Tank memperbarui hero saja. Revisi model lain berlaku untuk seluruh foto halaman.
+  const photo = (name: string) => {
+    const version = revision ?? (bikeType === "tank" && name.startsWith("product-hero") ? "2" : undefined);
+    return `/${bikeType}/${bikeType}-${name}.webp${version ? `?v=${version}` : ""}`;
+  };
   const product: ProductData = {
     hero: {
-      imageUrl: `/${bikeType}/${bikeType}-product-hero.webp${heroImageVersion}`,
-
+      imageUrl: photo("product-hero"),
       imageAlt: t(`${bikeType}.productPage.hero.imageAlt`),
-      imageUrlMobile: `/${bikeType}/${bikeType}-product-hero-mobile.webp${heroImageVersion}`,
+      imageUrlMobile: photo("product-hero-mobile"),
       className: "object-100%_0% object-cover w-full ",
+      split: Boolean(revision),
       title: t(`${bikeType}.productPage.hero.title`),
       desc: t(`${bikeType}.productPage.hero.description`),
     },
@@ -300,8 +305,8 @@ export default function GetProductData(bikeType: string) {
       },
     ],
     productOverview: {
-      imageUrl: `/${bikeType}/${bikeType}-product-overview.webp`,
-      imageUrlMobile: `/${bikeType}/${bikeType}-product-overview-mobile.webp`,
+      imageUrl: photo("product-overview"),
+      imageUrlMobile: photo("product-overview-mobile"),
       imageAlt: t(`${bikeType}.productPage.productOverview.imageAlt`),
       className: "object-100%_0% object-cover w-full ",
       title: t(`${bikeType}.productPage.productOverview.title`),
@@ -309,24 +314,24 @@ export default function GetProductData(bikeType: string) {
     },
     productHighlight: [
       {
-        image: `/${bikeType}/${bikeType}-product-card1.webp`,
-        imageMobile: `/${bikeType}/${bikeType}-product-card1-mobile.webp`,
+        image: photo("product-card1"),
+        imageMobile: photo("product-card1-mobile"),
         alt: t(`${bikeType}.productPage.productHighlight1.imageAlt`),
         title: t(`${bikeType}.productPage.productHighlight1.title`),
         desc: t(`${bikeType}.productPage.productHighlight1.description`),
       },
       {
-        image: `/${bikeType}/${bikeType}-product-card2.webp`,
+        image: photo("product-card2"),
         alt: t(`${bikeType}.productPage.productHighlight2.imageAlt`),
-        imageMobile: `/${bikeType}/${bikeType}-product-card2-mobile.webp`,
+        imageMobile: photo("product-card2-mobile"),
 
         className: "object-100%_0% object-cover w-full ",
         title: t(`${bikeType}.productPage.productHighlight2.title`),
         desc: t(`${bikeType}.productPage.productHighlight2.description`),
       },
       {
-        image: `/${bikeType}/${bikeType}-product-card3.webp`,
-        imageMobile: `/${bikeType}/${bikeType}-product-card3-mobile.webp`,
+        image: photo("product-card3"),
+        imageMobile: photo("product-card3-mobile"),
 
         alt: t(`${bikeType}.productPage.productHighlight3.imageAlt`),
         title: t(`${bikeType}.productPage.productHighlight3.title`),
@@ -335,9 +340,9 @@ export default function GetProductData(bikeType: string) {
       ...(bikeType == "edpower"
         ? [
             {
-              image: `/${bikeType}/${bikeType}-product-card4.webp`,
+              image: photo("product-card4"),
               alt: t(`${bikeType}.productPage.productHighlight4.imageAlt`),
-              imageMobile: `/${bikeType}/${bikeType}-product-card4-mobile.webp`,
+              imageMobile: photo("product-card4-mobile"),
 
               className: "object-100%_0% object-cover w-full ",
               title: t(`${bikeType}.productPage.productHighlight4.title`),
@@ -347,8 +352,8 @@ export default function GetProductData(bikeType: string) {
         : []),
     ],
     chargingOverview: {
-      imageUrl: `/${bikeType}/${bikeType}-charging-overview.webp`,
-      imageUrlMobile: `/${bikeType}/${bikeType}-charging-overview-mobile.webp`,
+      imageUrl: photo("charging-overview"),
+      imageUrlMobile: photo("charging-overview-mobile"),
       imageAlt: t(`${bikeType}.productPage.chargingOverview.imageAlt`),
       className: "object-100%_0% object-cover w-full ",
       title: t(`${bikeType}.productPage.chargingOverview.title`),
@@ -358,16 +363,16 @@ export default function GetProductData(bikeType: string) {
     ...(isProductId(bikeType) && PRODUCTS[bikeType].supercharge && {
       chargingHighlight: [
         {
-          image: `/${bikeType}/${bikeType}-charging-card1.webp`,
-          imageMobile: `/${bikeType}/${bikeType}-charging-card1-mobile.webp`,
+          image: photo("charging-card1"),
+          imageMobile: photo("charging-card1-mobile"),
           alt: t(`${bikeType}.productPage.chargingHighlight1.imageAlt`),
           className: "object-center object-cover w-full",
           title: t(`${bikeType}.productPage.chargingHighlight1.title`),
           desc: t(`${bikeType}.productPage.chargingHighlight1.description`),
         },
         {
-          image: `/${bikeType}/${bikeType}-charging-card2.webp`,
-          imageMobile: `/${bikeType}/${bikeType}-charging-card2-mobile.webp`,
+          image: photo("charging-card2"),
+          imageMobile: photo("charging-card2-mobile"),
 
           alt: t(`${bikeType}.productPage.chargingHighlight2.imageAlt`),
           className: "object-center object-cover w-full",
