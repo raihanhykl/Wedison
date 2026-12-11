@@ -26,6 +26,10 @@ const HERO_COPY_POSITIONS: Partial<Record<ProductId, HeroCopyPosition>> = {
   edpower: "lower-left",
 };
 
+const CHARGING_PHOTO_REVISIONS: Partial<Record<ProductId, Record<string, string>>> = {
+  victory: { "charging-card1": "3", "charging-card2": "3" },
+};
+
 interface ProductData {
   hero: {
     imageUrl: string;
@@ -282,8 +286,10 @@ export default function GetProductData(bikeType: string) {
   const revision = productId ? PRODUCT_PHOTO_REVISIONS[productId] : undefined;
   const copyPosition = productId ? HERO_COPY_POSITIONS[productId] : undefined;
   const heroRevision = copyPosition ? "3" : bikeType === "tank" ? "2" : revision;
+  const chargingRevisions = productId ? CHARGING_PHOTO_REVISIONS[productId] : undefined;
   const photo = (name: string) => {
-    const version = name.startsWith("product-hero") ? heroRevision : revision;
+    const chargingRevision = chargingRevisions?.[name.replace(/-mobile$/, "")];
+    const version = chargingRevision ?? (name.startsWith("product-hero") ? heroRevision : revision);
     return `/${bikeType}/${bikeType}-${name}.webp${version ? `?v=${version}` : ""}`;
   };
   const product: ProductData = {
