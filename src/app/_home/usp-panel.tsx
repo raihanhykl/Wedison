@@ -6,8 +6,8 @@ import { useLanguage } from "../lib/language-context";
 import s from "./usp-panel.module.css";
 
 /**
- * USP Wedison "15 95 50 8" sebagai panel instrumen: angka besar bergulir seperti odometer,
- * lalu tiap instrumen kecil memperagakan maknanya (timer 15 menit, sel baterai 15%->95%,
+ * USP Wedison "15 95 50 8" sebagai panel instrumen: angka besar langsung tampil,
+ * dan tiap instrumen kecil memperagakan maknanya (timer 15 menit, sel baterai 15%->95%,
  * permukaan air ke tanda 50 cm, 8 tahun menyala satu per satu).
  * Konten default = keadaan akhir (SSR/tanpa JS/reduced motion tetap utuh). Lihat CSS module.
  */
@@ -85,28 +85,6 @@ const COPY: Record<
     ],
   },
 };
-
-const DIGITS = Array.from({ length: 20 }, (_, i) => i % 10);
-
-function Odometer({ value }: { value: string }) {
-  return (
-    <span aria-hidden className="inline-flex">
-      {value.split("").map((ch, k) => (
-        <span key={k} className={s.digit}>
-          <span className={s.digitSizer}>{ch}</span>
-          <span
-            className={s.strip}
-            style={{ "--to": 10 + Number(ch), "--k": k } as React.CSSProperties}
-          >
-            {DIGITS.map((d, i) => (
-              <span key={i}>{d}</span>
-            ))}
-          </span>
-        </span>
-      ))}
-    </span>
-  );
-}
 
 /* ---------------- Instrumen (SVG, warna lewat token) ---------------- */
 
@@ -332,7 +310,7 @@ export default function UspPanel() {
                 <div className="mt-4 flex items-end justify-between gap-4 md:block">
                   <p className="flex items-start gap-1.5 font-display font-bold text-foreground">
                     <span className={s.number}>
-                      <Odometer value={it.value} />
+                      <span aria-hidden className="inline-flex">{it.value}</span>
                       <span className="sr-only">{c.sr[it.key]}</span>
                     </span>
                     <span

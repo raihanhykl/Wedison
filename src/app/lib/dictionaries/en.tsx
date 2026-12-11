@@ -662,7 +662,7 @@ export const en = {
 
   // edpower
   "edpower.productPage.hero.imageAlt":
-    " Full body of EdPower from a three-quarter front angle, showcasing its robust, maxi-scooter design and premium features.",
+    "Navy EdPower parked outside a light stone building",
   "edpower.productPage.hero.title": "EDPOWER",
   "edpower.productPage.hero.description": "The Future of Electric Riding",
   "edpower.productPage.hero.ctaPrimary": "Pesan Sekarang",
@@ -682,14 +682,14 @@ export const en = {
   "edpower.productPage.techSpecs3.desc": "Top Speed",
 
   "edpower.productPage.productOverview.imageAlt":
-    "EdPower from a dramatic side profile, emphasizing its wide seat, bold stance, and tech-forward look.",
+    "EdPower in side profile, showing the wide seat and long body",
   "edpower.productPage.productOverview.title":
     "Flagship Power, Unrivaled Comfort.",
   "edpower.productPage.productOverview.description":
     "EdPower is the largest motorcycle in the Wedison range. The saddle is wide, the riding position is relaxed, and range reaches 200 km on a single charge. The display pairs with your phone, the underseat compartment holds two helmets, and there is power in reserve for trips beyond the city.",
 
   "edpower.productPage.productHighlight1.imageAlt":
-    "Cockpit view showcasing the large TFT display with Apple CarPlay & Android Auto interface",
+    "EdPower cockpit with its TFT display and handlebar controls",
   "edpower.productPage.productHighlight1.title":
     "Wireless Apple CarPlay & Android Auto",
   "edpower.productPage.productHighlight1.description":
@@ -839,7 +839,7 @@ export const en = {
 
   // ====
 
-  "victory.productPage.hero.imageAlt": "Gray Victory",
+  "victory.productPage.hero.imageAlt": "Gray Victory parked in a modern urban courtyard",
   "victory.productPage.hero.title": "VICTORY",
   "victory.productPage.hero.description":
     "Conquer the streets with style and performance.",
@@ -875,13 +875,13 @@ export const en = {
     "An aerodynamic body with defined lines and angular LED lighting makes Victory easy to identify, even among traffic at the lights.",
 
   "victory.productPage.productHighlight2.imageAlt":
-    "Front three-quarter view showing wide tire profile and suspension",
+    "Close-up of the Victory rear tire and suspension",
   "victory.productPage.productHighlight2.title": "Steady on Rough Roads",
   "victory.productPage.productHighlight2.description":
     "Wide, high-grip tires and hydraulic suspension keep Victory settled, whether the surface is smooth or heavily potholed.",
 
   "victory.productPage.productHighlight3.imageAlt":
-    "Close-up of SuperCharge port with Wedison branding",
+    "Open Victory SuperCharge port on the left inner panel",
   "victory.productPage.productHighlight3.title": "SuperCharge Ready",
   "victory.productPage.productHighlight3.description":
     "Charge from 15% to 95% in 15 minutes at a SuperCharge station, or charge at home when time allows.",
@@ -1150,7 +1150,7 @@ export const en = {
   // "athena.color.description":
   //   "Pick your favorite Athena color and see it in action.",
 
-  "athena.productPage.hero.imageAlt": "Pink Athena and Yellow Athena",
+  "athena.productPage.hero.imageAlt": "Olive green Athena parked in a covered café courtyard",
   "athena.productPage.hero.title": "ATHENA",
   "athena.productPage.hero.description": "Retro Style, Modern Power",
   "athena.productPage.hero.ctaPrimary": "Order Now",
@@ -1270,7 +1270,7 @@ export const en = {
 
   // ===
 
-  "bees.productPage.hero.imageAlt": "Red Bees and White Bees",
+  "bees.productPage.hero.imageAlt": "White Bees parked in a sunlit residential courtyard",
   "bees.productPage.hero.title": "BEES",
   "bees.productPage.hero.description": "Affordable Mobility for Every Ride",
   "bees.productPage.hero.ctaPrimary": "Order Now",

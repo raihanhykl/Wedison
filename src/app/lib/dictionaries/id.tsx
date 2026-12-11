@@ -657,7 +657,7 @@ export const id = {
 
   // edpower
   "edpower.productPage.hero.imageAlt":
-    "Tampilan penuh EdPower dari sudut depan tiga perempat, menonjolkan desain maxi-scooter yang kokoh dan fitur premiumnya.",
+    "EdPower biru navy terparkir di depan bangunan batu terang",
   "edpower.productPage.hero.title": "EDPOWER",
   "edpower.productPage.hero.description": "Masa Depan Berkendara Listrik",
   "edpower.productPage.hero.ctaPrimary": "Pesan Sekarang",
@@ -677,14 +677,14 @@ export const id = {
   "edpower.productPage.techSpecs3.desc": "Kecepatan Maksimum",
 
   "edpower.productPage.productOverview.imageAlt":
-    "Tampilan samping dramatis EdPower, menonjolkan jok lebar, posisi berkendara kokoh, dan tampilan futuristik.",
+    "Tampilan samping EdPower yang memperlihatkan jok lebar dan bodi panjang",
   "edpower.productPage.productOverview.title":
     "Bertenaga, Lapang, dan Siap Menempuh Jarak Jauh",
   "edpower.productPage.productOverview.description":
     "EdPower adalah model terbesar di jajaran Wedison. Joknya lapang, posisi berkendaranya rileks, dan jarak tempuhnya mencapai 200 km dalam sekali pengisian. Layarnya terhubung dengan ponsel, bagasinya menampung dua helm, dan tenaganya tetap nyaman hingga ke luar kota.",
 
   "edpower.productPage.productHighlight1.imageAlt":
-    "Tampilan kokpit menampilkan layar TFT besar dengan antarmuka Apple CarPlay & Android Auto",
+    "Layar TFT dan kontrol setang di kokpit EdPower",
   "edpower.productPage.productHighlight1.title":
     "Wireless Apple CarPlay & Android Auto",
   "edpower.productPage.productHighlight1.description":
@@ -832,7 +832,7 @@ export const id = {
 
   // ===
 
-  "victory.productPage.hero.imageAlt": "Victory Abu-Abu",
+  "victory.productPage.hero.imageAlt": "Victory abu-abu terparkir di pelataran perkotaan",
   "victory.productPage.hero.title": "VICTORY",
   "victory.productPage.hero.description":
     "Sporty dan lincah untuk jalanan kota.",
@@ -869,14 +869,14 @@ export const id = {
     "Bodi aerodinamis dengan garis tegas dan lampu LED bersudut tajam. Victory mudah dikenali, bahkan di antrean lampu merah.",
 
   "victory.productPage.productHighlight2.imageAlt":
-    "Tampilan tiga perempat depan menunjukkan ban lebar dan suspensi",
+    "Detail ban belakang dan suspensi Victory",
   "victory.productPage.productHighlight2.title":
     "Stabil di Berbagai Kondisi Jalan",
   "victory.productPage.productHighlight2.description":
     "Ban lebar dengan cengkeraman kuat dan suspensi hidrolik menjaga Victory tetap mantap, di aspal mulus maupun jalan berlubang.",
 
   "victory.productPage.productHighlight3.imageAlt":
-    "Tampilan dekat port SuperCharge dengan branding Wedison",
+    "Port SuperCharge Victory yang terbuka di panel dalam kiri",
   "victory.productPage.productHighlight3.title": "Siap SuperCharge",
   "victory.productPage.productHighlight3.description":
     "Isi daya dari 15% ke 95% dalam 15 menit di SuperCharge, atau colokkan di rumah saat Anda tidak sedang terburu-buru.",
@@ -1147,7 +1147,7 @@ export const id = {
   // "athena.color.description":
   //   "Pilih warna Athena favoritmu dan lihat tampilannya.",
 
-  "athena.productPage.hero.imageAlt": "Athena Pink dan Athena Kuning",
+  "athena.productPage.hero.imageAlt": "Athena hijau terparkir di halaman kafe beratap",
   "athena.productPage.hero.title": "ATHENA",
   "athena.productPage.hero.description": "Gaya Klasik, Tenaga Masa Kini",
   "athena.productPage.hero.ctaPrimary": "Pesan Sekarang",
@@ -1271,7 +1271,7 @@ export const id = {
 
   // ===
 
-  "bees.productPage.hero.imageAlt": "Bees Merah dan Bees Putih",
+  "bees.productPage.hero.imageAlt": "Bees putih terparkir di halaman rumah yang terang",
   "bees.productPage.hero.title": "BEES",
   "bees.productPage.hero.description":
     "Mobilitas Terjangkau untuk Setiap Perjalanan",
