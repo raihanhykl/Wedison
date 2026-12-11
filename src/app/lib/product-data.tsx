@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { carouselData } from "../_product/peek";
 import { useLanguage } from "./language-context";
-import { PRODUCTS, PRODUCT_PHOTO_REVISIONS, isProductId } from "@/lib/products/catalog";
+import { PRODUCTS, PRODUCT_PHOTO_REVISIONS, isProductId, type ProductId } from "@/lib/products/catalog";
 
 interface overview {
   imageUrl: string;
@@ -17,13 +17,22 @@ interface TechSpecItem {
   desc: any;
 }
 
+type HeroCopyPosition = "left" | "right" | "bottom" | "lower-left";
+
+const HERO_COPY_POSITIONS: Partial<Record<ProductId, HeroCopyPosition>> = {
+  bees: "left",
+  athena: "right",
+  victory: "bottom",
+  edpower: "lower-left",
+};
+
 interface ProductData {
   hero: {
     imageUrl: string;
     imageUrlMobile?: string;
     imageAlt: string;
-    className?: string;
-    split: boolean;
+    copyPosition: HeroCopyPosition;
+    desktopMedia?: string;
     title: string;
     desc: string;
   };
@@ -269,10 +278,12 @@ export default function GetProductData(bikeType: string) {
   //   ],
   // };
 
-  const revision = isProductId(bikeType) ? PRODUCT_PHOTO_REVISIONS[bikeType] : undefined;
-  // Tank memperbarui hero saja. Revisi model lain berlaku untuk seluruh foto halaman.
+  const productId = isProductId(bikeType) ? bikeType : undefined;
+  const revision = productId ? PRODUCT_PHOTO_REVISIONS[productId] : undefined;
+  const copyPosition = productId ? HERO_COPY_POSITIONS[productId] : undefined;
+  const heroRevision = copyPosition ? "3" : bikeType === "tank" ? "2" : revision;
   const photo = (name: string) => {
-    const version = revision ?? (bikeType === "tank" && name.startsWith("product-hero") ? "2" : undefined);
+    const version = name.startsWith("product-hero") ? heroRevision : revision;
     return `/${bikeType}/${bikeType}-${name}.webp${version ? `?v=${version}` : ""}`;
   };
   const product: ProductData = {
@@ -280,8 +291,9 @@ export default function GetProductData(bikeType: string) {
       imageUrl: photo("product-hero"),
       imageAlt: t(`${bikeType}.productPage.hero.imageAlt`),
       imageUrlMobile: photo("product-hero-mobile"),
-      className: "object-100%_0% object-cover w-full ",
-      split: Boolean(revision),
+      copyPosition: copyPosition ?? "bottom",
+      // Keep this art-direction breakpoint in sync with the hero CSS.
+      desktopMedia: copyPosition ? "(min-width: 38rem) and (min-aspect-ratio: 4/3)" : undefined,
       title: t(`${bikeType}.productPage.hero.title`),
       desc: t(`${bikeType}.productPage.hero.description`),
     },

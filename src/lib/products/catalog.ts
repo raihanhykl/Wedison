@@ -48,7 +48,7 @@ export function isProductId(v: string | null | undefined): v is ProductId {
   return (ALL_PRODUCT_IDS as readonly string[]).includes(v ?? "");
 }
 
-/** Revisi foto dengan hero berlatar terang dan kolom teks terpisah. */
+/** Revisi foto halaman produk untuk URL optimizer. */
 export const PRODUCT_PHOTO_REVISIONS: Partial<Record<ProductId, string>> = {
   bees: "2",
   athena: "2",

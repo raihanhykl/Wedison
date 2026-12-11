@@ -20,6 +20,7 @@ import { ColorPicker } from "./color-picker";
 import { hasPaints } from "@/lib/product-paints";
 import type { PublicPricing } from "@/lib/pricing/types";
 import { PRODUCTS, isProductId } from "@/lib/products/catalog";
+import hero from "./hero.module.css";
 
 type Props = {
   motorType: string;
@@ -36,7 +37,6 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
   // Angka spesifikasi ditampilkan statis (tanpa animasi count-up).
   const techSpecs = product.techSpec.filter((spec) => spec.title !== "-");
 
-  const splitHero = product.hero.split;
   const kicker =
     language === "id" ? "Motor Listrik Wedison" : "Wedison Electric";
 
@@ -44,82 +44,51 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
     <div>
       {/* ============ HERO ============ */}
       <section
-        className={cn(
-          "relative w-full overflow-hidden",
-          splitHero ? "bg-[#f5f3ed]" : "h-[100svh]",
-        )}
-        data-nav-tone={splitHero ? "light" : undefined}
+        className={cn("relative h-[100svh] w-full overflow-hidden bg-forest-deep", hero.hero)}
+        data-copy-position={product.hero.copyPosition}
+        data-model={motorType}
+        data-nav-tone="dark"
       >
-        <div
-          className={splitHero
-            ? "main-container grid gap-7 pb-12 pt-20 sm:gap-9 sm:pb-16 lg:min-h-[min(820px,100svh)] lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-10 lg:py-24"
-            : "contents"}
-        >
-          <div
-            className={splitHero
-              ? "relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted sm:aspect-[3/2] lg:order-last lg:aspect-[5/4] lg:rounded-3xl"
-              : "contents"}
-          >
-            <ArtDirectedImage
-              desktop={product.hero.imageUrl}
-              mobile={product.hero.imageUrlMobile}
-              alt={product.hero.imageAlt}
-              priority
-              sizes={splitHero ? "(min-width: 1280px) 700px, (min-width: 1024px) 55vw, calc(100vw - 40px)" : undefined}
-              className={cn("object-cover object-center", product.hero.className)}
-            />
-            {!splitHero && (
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />
-            )}
-          </div>
-          <div
-            className={splitHero
-              ? "flex min-w-0 flex-col items-center text-center lg:items-start lg:text-left"
-              : "main-container absolute inset-x-0 bottom-24 flex flex-col items-center text-center sm:bottom-28"}
-          >
-            <p className={cn("font-mono text-xs uppercase tracking-[0.22em]", splitHero ? "text-primary" : "text-white/75")}>
+        <ArtDirectedImage
+          desktop={product.hero.imageUrl}
+          mobile={product.hero.imageUrlMobile}
+          desktopMedia={product.hero.desktopMedia}
+          alt={product.hero.imageAlt}
+          priority
+          className={cn("object-cover", hero.image)}
+        />
+        <div className={hero.shade} aria-hidden="true" />
+        <div className={hero.copy}>
+          <div className={hero.content} data-hero-copy>
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-white/90">
               {kicker}
             </p>
-            <h1 className={cn(
-              "text-balance font-extrabold leading-[1.02] tracking-tight",
-              splitHero ? "mt-2 text-5xl text-foreground sm:text-6xl xl:text-[5.25rem]" : "mt-4 text-5xl text-white sm:text-7xl lg:text-8xl",
-            )}>
+            <h1 className={cn("text-balance font-extrabold leading-[1.02] tracking-tight text-white", hero.title)}>
               {product.hero.title}
             </h1>
-            <p className={cn(
-              "max-w-[46ch] text-base sm:text-lg",
-              splitHero ? "mt-3 text-muted-foreground" : "mt-4 text-white/85",
-            )}>
+            <p className="mt-2 max-w-[38ch] text-base leading-snug text-white/95 lg:text-lg">
               {product.hero.desc}
             </p>
-            <div className={splitHero
-              ? "mt-6 flex w-full flex-wrap justify-center gap-2.5 lg:justify-start"
-              : "mt-8 flex flex-col items-center gap-3 sm:flex-row"}
-            >
+            <div className={hero.actions}>
               <BookingTrigger asChild purpose="testRide" source="product-hero">
-                <Button
-                  size="lg"
-                  className={splitHero ? undefined : "bg-white text-foreground hover:bg-white/90"}
-                >
+                <Button size="lg" className="bg-white text-foreground hover:bg-white/90">
                   {t("btn.testRide.product")}
                 </Button>
               </BookingTrigger>
               <Button
                 asChild
                 size="lg"
-                variant={splitHero ? "outline" : "default"}
-                className={splitHero
-                  ? "border-foreground/20 bg-transparent hover:bg-white/70"
-                  : "border border-white/40 bg-white/10 text-white hover:bg-white/20"}
+                className="border border-white/60 bg-black/25 text-white hover:bg-white/20"
               >
                 <LocaleLink href="/showroom">{t("btn.findShowroom")}</LocaleLink>
               </Button>
             </div>
           </div>
         </div>
-        {!splitHero && (
-          <ChevronDown className="absolute bottom-8 left-1/2 h-6 w-6 -translate-x-1/2 animate-float text-white/70" />
-        )}
+        <ChevronDown
+          aria-hidden="true"
+          className={cn("absolute bottom-4 left-1/2 h-5 w-5 -translate-x-1/2 animate-float text-white/75", hero.arrow)}
+        />
       </section>
 
       {/* ============ STICKY SUB-NAV ============ */}

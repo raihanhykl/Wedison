@@ -1,0 +1,202 @@
+.hero {
+  --nav-shade: linear-gradient(to bottom, rgb(10 19 16 / 66%), rgb(10 19 16 / 12%) 16%, transparent 28%);
+  --copy-shade: linear-gradient(to top, rgb(10 19 16 / 85%), rgb(10 19 16 / 64%) 20%, transparent 53%);
+  --inline-gutter: clamp(20px, 6vw, 128px);
+  isolation: isolate;
+}
+
+.image {
+  object-position: center 30%;
+}
+
+.hero[data-copy-position="right"] {
+  --copy-shade: linear-gradient(to bottom, rgb(10 19 16 / 58%), rgb(10 19 16 / 67%) 26%, transparent 59%);
+}
+
+.hero[data-copy-position="right"] .image {
+  object-position: center 72%;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background-image: var(--nav-shade), var(--copy-shade);
+  pointer-events: none;
+}
+
+.copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-inline: var(--inline-gutter);
+  padding-bottom: clamp(32px, 5.8svh, 72px);
+  text-align: center;
+  pointer-events: none;
+}
+
+.hero[data-copy-position="right"] .copy {
+  align-items: flex-start;
+  padding-top: clamp(86px, 12svh, 138px);
+}
+
+.content {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  margin-top: 0.5rem;
+  font-size: clamp(2.75rem, 10vw, 4.5rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  pointer-events: auto;
+}
+
+.arrow {
+  display: none;
+}
+
+/* Match the media query used to select the landscape hero photo. */
+@media (min-width: 38rem) and (min-aspect-ratio: 4/3) {
+  .image,
+  .hero[data-copy-position="right"] .image {
+    object-position: center;
+  }
+
+  .hero[data-model="bees"] .image { object-position: 70% 78%; }
+  .hero[data-model="athena"] .image { object-position: 34% 62%; }
+  .hero[data-model="edpower"] .image { object-position: 82% 64%; }
+
+  .hero[data-copy-position="left"],
+  .hero[data-copy-position="lower-left"] {
+    --copy-shade: linear-gradient(to right, rgb(10 19 16 / 87%), rgb(10 19 16 / 68%) 31%, transparent 64%);
+  }
+
+  .hero[data-copy-position="right"] {
+    --copy-shade: linear-gradient(to left, rgb(10 19 16 / 87%), rgb(10 19 16 / 68%) 31%, transparent 64%);
+  }
+
+  .hero[data-copy-position="left"] .copy,
+  .hero[data-copy-position="lower-left"] .copy,
+  .hero[data-copy-position="right"] .copy {
+    align-items: center;
+    justify-content: flex-start;
+    padding-block: 72px;
+    text-align: left;
+  }
+
+  .hero[data-copy-position="left"] .content,
+  .hero[data-copy-position="lower-left"] .content,
+  .hero[data-copy-position="right"] .content {
+    align-items: flex-start;
+    max-width: min(39vw, 540px);
+  }
+
+  .hero[data-copy-position="left"] .actions,
+  .hero[data-copy-position="lower-left"] .actions {
+    justify-content: flex-start;
+  }
+
+  .hero[data-copy-position="lower-left"] .copy {
+    align-items: flex-end;
+    padding-bottom: clamp(74px, 13svh, 154px);
+  }
+
+  .hero[data-copy-position="right"] .copy {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .hero[data-copy-position="right"] .content {
+    align-items: flex-end;
+  }
+
+  .hero[data-copy-position="right"] .actions {
+    justify-content: flex-end;
+  }
+
+  .hero[data-model="victory"] .copy {
+    padding-bottom: clamp(28px, 3.4svh, 48px);
+  }
+
+  .hero[data-model="victory"] .arrow {
+    bottom: 4px;
+  }
+
+  .title {
+    font-size: clamp(2.75rem, 6.1vw, 6rem);
+  }
+}
+
+@media (min-width: 48rem) and (min-height: 42rem) {
+  .arrow {
+    display: block;
+  }
+}
+
+@media (min-width: 38rem) and (max-width: 72rem) and (min-aspect-ratio: 4/3) {
+  .hero:not([data-copy-position="bottom"]) .actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero[data-copy-position="right"] .actions {
+    align-items: flex-end;
+  }
+
+  .hero[data-copy-position="lower-left"] .title {
+    font-size: clamp(2.6rem, 5.55vw, 4.5rem);
+  }
+}
+
+/* On short or very wide screens, put copy beside the centered motorcycle. */
+@media (min-width: 38rem) and (max-height: 36rem) and (min-aspect-ratio: 4/3),
+  (min-width: 64rem) and (min-aspect-ratio: 2/1) {
+  .hero[data-copy-position="bottom"] {
+    --inline-gutter: clamp(20px, 4vw, 90px);
+    --copy-shade: linear-gradient(to right, rgb(10 19 16 / 87%), rgb(10 19 16 / 63%) 25%, transparent 54%);
+  }
+
+  .hero[data-copy-position="bottom"] .image {
+    object-position: center top;
+  }
+
+  .hero[data-copy-position="bottom"] .copy {
+    justify-content: flex-start;
+    align-items: center;
+    text-align: left;
+    padding-block: 70px;
+  }
+
+  .hero[data-copy-position="bottom"] .content {
+    max-width: 25vw;
+    align-items: flex-start;
+  }
+
+  .hero[data-copy-position="bottom"] .title {
+    font-size: clamp(1.7rem, 4.6vw, 5.4rem);
+  }
+
+  .hero[data-copy-position="bottom"] .actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 38rem) and (max-height: 36rem) and (min-aspect-ratio: 4/3) {
+  .actions :is(a, button) {
+    min-height: 36px;
+    padding-inline: 0.65rem;
+    font-size: 0.75rem;
+  }
+}
