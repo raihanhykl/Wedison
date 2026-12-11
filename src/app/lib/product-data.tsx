@@ -268,12 +268,14 @@ export default function GetProductData(bikeType: string) {
   //   ],
   // };
 
+  // Naikkan versi saat hero Tank diganti agar URL optimizer dan cache browser ikut berubah.
+  const heroImageVersion = bikeType === "tank" ? "?v=2" : "";
   const product: ProductData = {
     hero: {
-      imageUrl: `/${bikeType}/${bikeType}-product-hero.webp`,
+      imageUrl: `/${bikeType}/${bikeType}-product-hero.webp${heroImageVersion}`,
 
       imageAlt: t(`${bikeType}.productPage.hero.imageAlt`),
-      imageUrlMobile: `/${bikeType}/${bikeType}-product-hero-mobile.webp`,
+      imageUrlMobile: `/${bikeType}/${bikeType}-product-hero-mobile.webp${heroImageVersion}`,
       className: "object-100%_0% object-cover w-full ",
       title: t(`${bikeType}.productPage.hero.title`),
       desc: t(`${bikeType}.productPage.hero.description`),
