@@ -89,8 +89,8 @@ const ALL_MODELS = [
     id: "edpower",
     line: "Performance",
     productImage: {
-      desktop: "/lifestyle/model-card-edpower.webp",
-      mobile: "/lifestyle/model-card-edpower.webp",
+      desktop: "/lifestyle/model-card-edpower.webp?v=2",
+      mobile: "/lifestyle/model-card-edpower-mobile.webp?v=2",
     },
   },
 ] as const;

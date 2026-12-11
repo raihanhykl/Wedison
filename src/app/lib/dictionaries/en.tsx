@@ -662,7 +662,7 @@ export const en = {
 
   // edpower
   "edpower.productPage.hero.imageAlt":
-    " Full body of EdPower from a three-quarter front angle, showcasing its robust, maxi-scooter design and premium features.",
+    "Navy EdPower parked outside a light stone building",
   "edpower.productPage.hero.title": "EDPOWER",
   "edpower.productPage.hero.description": "The Future of Electric Riding",
   "edpower.productPage.hero.ctaPrimary": "Pesan Sekarang",
@@ -682,14 +682,14 @@ export const en = {
   "edpower.productPage.techSpecs3.desc": "Top Speed",
 
   "edpower.productPage.productOverview.imageAlt":
-    "EdPower from a dramatic side profile, emphasizing its wide seat, bold stance, and tech-forward look.",
+    "EdPower in side profile, showing the wide seat and long body",
   "edpower.productPage.productOverview.title":
     "Flagship Power, Unrivaled Comfort.",
   "edpower.productPage.productOverview.description":
     "EdPower is the largest motorcycle in the Wedison range. The saddle is wide, the riding position is relaxed, and range reaches 200 km on a single charge. The display pairs with your phone, the underseat compartment holds two helmets, and there is power in reserve for trips beyond the city.",
 
   "edpower.productPage.productHighlight1.imageAlt":
-    "Cockpit view showcasing the large TFT display with Apple CarPlay & Android Auto interface",
+    "EdPower cockpit with its TFT display and handlebar controls",
   "edpower.productPage.productHighlight1.title":
     "Wireless Apple CarPlay & Android Auto",
   "edpower.productPage.productHighlight1.description":

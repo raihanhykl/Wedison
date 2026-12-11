@@ -657,7 +657,7 @@ export const id = {
 
   // edpower
   "edpower.productPage.hero.imageAlt":
-    "Tampilan penuh EdPower dari sudut depan tiga perempat, menonjolkan desain maxi-scooter yang kokoh dan fitur premiumnya.",
+    "EdPower biru navy terparkir di depan bangunan batu terang",
   "edpower.productPage.hero.title": "EDPOWER",
   "edpower.productPage.hero.description": "Masa Depan Berkendara Listrik",
   "edpower.productPage.hero.ctaPrimary": "Pesan Sekarang",
@@ -677,14 +677,14 @@ export const id = {
   "edpower.productPage.techSpecs3.desc": "Kecepatan Maksimum",
 
   "edpower.productPage.productOverview.imageAlt":
-    "Tampilan samping dramatis EdPower, menonjolkan jok lebar, posisi berkendara kokoh, dan tampilan futuristik.",
+    "Tampilan samping EdPower yang memperlihatkan jok lebar dan bodi panjang",
   "edpower.productPage.productOverview.title":
     "Bertenaga, Lapang, dan Siap Menempuh Jarak Jauh",
   "edpower.productPage.productOverview.description":
     "EdPower adalah model terbesar di jajaran Wedison. Joknya lapang, posisi berkendaranya rileks, dan jarak tempuhnya mencapai 200 km dalam sekali pengisian. Layarnya terhubung dengan ponsel, bagasinya menampung dua helm, dan tenaganya tetap nyaman hingga ke luar kota.",
 
   "edpower.productPage.productHighlight1.imageAlt":
-    "Tampilan kokpit menampilkan layar TFT besar dengan antarmuka Apple CarPlay & Android Auto",
+    "Layar TFT dan kontrol setang di kokpit EdPower",
   "edpower.productPage.productHighlight1.title":
     "Wireless Apple CarPlay & Android Auto",
   "edpower.productPage.productHighlight1.description":
