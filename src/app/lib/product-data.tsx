@@ -23,7 +23,7 @@ const HERO_PHOTO_REVISIONS: Record<ProductId, string> = {
   athena: "4",
   victory: "4",
   edpower: "3",
-  tank: "3",
+  tank: "7",
 };
 
 const ADDITIONAL_PRODUCT_HIGHLIGHTS: Record<ProductId, string[]> = {
@@ -374,7 +374,7 @@ export default function GetProductData(bikeType: string) {
         : []),
       ...(productId ? ADDITIONAL_PRODUCT_HIGHLIGHTS[productId].map((feature) => {
         const copy = `productPage.highlights.${feature}`;
-        const retouched = feature === "regenerative-braking" || (productId === "tank" && feature === "speedometer");
+        const retouched = productId !== "tank" && feature === "regenerative-braking";
         return {
           image: photo(`product-${feature}`, retouched ? "3" : undefined),
           alt: `${t(`${copy}.imageAlt`)} — ${PRODUCTS[productId].name}`,

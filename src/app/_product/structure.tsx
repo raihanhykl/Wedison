@@ -178,6 +178,7 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
         alt={product.productOverview.imageAlt}
         title={product.productOverview.title}
         desc={product.productOverview.desc}
+        portraitMobile={motorType === "tank"}
       />
 
       {/* ============ PRODUCT HIGHLIGHT ============ */}
@@ -197,6 +198,7 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
           alt={product.chargingOverview.imageAlt}
           title={product.chargingOverview.title}
           desc={product.chargingOverview.desc}
+          portraitMobile={motorType === "tank"}
         />
       )}
 
@@ -235,6 +237,7 @@ function FeatureBlock({
   alt,
   title,
   desc,
+  portraitMobile = false,
 }: {
   image: string;
   imageMobile?: string;
@@ -243,11 +246,15 @@ function FeatureBlock({
   alt: string;
   title: string;
   desc: any;
+  portraitMobile?: boolean;
 }) {
   return (
     <section className="main-container py-16 sm:py-24">
       <Reveal
-        className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl sm:aspect-[16/8]"
+        className={cn(
+          "relative w-full overflow-hidden rounded-2xl sm:aspect-[2/1]",
+          portraitMobile ? "aspect-[4/5]" : "aspect-[16/10]",
+        )}
         y={0}
       >
         <ArtDirectedImage
