@@ -30,6 +30,7 @@ const COPY = {
     title: "Artikel",
     desc: "Panduan, tips, dan wawasan seputar motor listrik, SuperCharge, dan cara berkendara yang lebih hemat.",
     empty: "Belum ada artikel. Kunjungi lagi dalam waktu dekat.",
+    listHeading: "Semua artikel",
     home: "Beranda",
     list: "Artikel Wedison",
   },
@@ -38,6 +39,7 @@ const COPY = {
     title: "Articles",
     desc: "Guides, tips, and insights on electric motorcycles, SuperCharge, and more affordable everyday riding.",
     empty: "No articles yet. Check back soon.",
+    listHeading: "All articles",
     home: "Home",
     list: "Wedison articles",
   },
@@ -76,7 +78,12 @@ export default async function ArticlesPage({ params }: { params: Promise<{ local
         </div>
       </section>
 
-      <section className="main-container py-12 sm:py-16">
+      <section className="main-container py-12 sm:py-16" aria-labelledby="articles-list-heading">
+        {/* Judul halaman sudah ada di h1; h2 ini menjaga hierarki h1 > h2 > h3 (kartu) untuk
+            crawler dan pembaca layar, termasuk saat daftar kosong. */}
+        <h2 id="articles-list-heading" className="sr-only">
+          {c.listHeading}
+        </h2>
         {items.length > 0 ? (
           <Stagger className="grid w-full grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {items.map((a) => (
