@@ -54,6 +54,7 @@ export const PRODUCT_PHOTO_REVISIONS: Partial<Record<ProductId, string>> = {
   athena: "2",
   victory: "2",
   edpower: "2",
+  tank: "7",
 };
 
 export function isLaunched(id: string): boolean {
