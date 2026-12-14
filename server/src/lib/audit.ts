@@ -20,7 +20,7 @@ const als = new AsyncLocalStorage<Store>();
 /** Models that carry createdById / updatedById (Prisma model names). Job stamps its own (relation). */
 export const AUDITED_MODELS = new Set([
   "Role", "User", "Category", "Tag", "Article", "PressCoverage", "SocialPost", "Media", "Station",
-  "PriceRegion", "PricingScheme", "PriceEntry", "PricingTerms", "Booking", "ContactSubmission",
+  "PriceRegion", "PricingScheme", "PriceEntry", "PricingTerms", "ConsumerFinancing", "Booking", "ContactSubmission",
   "JobDepartment", "JobLocation", "Showroom", "ShowroomTeaser", "Setting",
 ]);
 

@@ -23,6 +23,7 @@ import {
   PRICING_KIND_FIELDS, PRICING_KIND_LABEL, PRICING_MODEL_LABEL, PRICING_VARIANT_LABEL,
   type PriceEntry, type PriceRegion, type PricingData, type PricingModel, type PricingSettings, type PricingVariant, type AuditFields } from "@/lib/admin/types";
 import { RegionsPanel, SchemesPanel } from "./pricing-catalog";
+import { ConsumerFinancingPanel } from "./consumer-financing-panel";
 import { AuditLine } from "@/components/admin/audit";
 import { ALL_PRODUCT_IDS, PRODUCTS } from "@/lib/products/catalog";
 
@@ -54,21 +55,23 @@ export function PricingView() {
     <>
       <PageHeader
         title="Prices & Schemes"
-        description="Everything the public site shows about prices: regions, schemes, price rows, benefits & terms, SuperCharge tariff and the referral programme. Changes publish within seconds."
+        description="Manage regional prices, consumer installments, pricing terms, SuperCharge tariffs and referrals."
         actions={<Button asChild variant="outline"><a href="/id/products/athena/#harga" target="_blank" rel="noreferrer"><ExternalLink /> View public page</a></Button>}
       />
       {isLoading || !data ? (
         <Skeleton className="h-96 w-full" />
       ) : (
         <Tabs value={tab} onValueChange={setTab}>
-          <TabsList className="flex-wrap">
+          <TabsList className="h-auto flex-wrap">
             <TabsTrigger value="prices">Prices</TabsTrigger>
+            <TabsTrigger value="consumer-financing">Consumer financing</TabsTrigger>
             <TabsTrigger value="terms">Benefits & terms</TabsTrigger>
             <TabsTrigger value="schemes">Schemes <Badge variant="secondary" className="ml-1.5">{data.schemes.length}</Badge></TabsTrigger>
             <TabsTrigger value="regions">Regions <Badge variant="secondary" className="ml-1.5">{data.regions.length}</Badge></TabsTrigger>
             <TabsTrigger value="settings">SuperCharge & referral</TabsTrigger>
           </TabsList>
           <TabsContent value="prices" className="mt-4"><PricesPanel data={data} /></TabsContent>
+          <TabsContent value="consumer-financing" className="mt-4"><ConsumerFinancingPanel data={data} /></TabsContent>
           <TabsContent value="terms" className="mt-4"><TermsPanel data={data} /></TabsContent>
           <TabsContent value="schemes" className="mt-4"><SchemesPanel data={data} /></TabsContent>
           <TabsContent value="regions" className="mt-4"><RegionsPanel data={data} /></TabsContent>

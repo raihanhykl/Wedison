@@ -83,11 +83,34 @@ export type PricingSettings = {
   };
 };
 
+export type FinancingPartner = "WOM" | "AEON";
+
+export type FinancingRow = {
+  downPayment: number;
+  promoDownPayment?: number | null;
+  payableDownPayment?: number | null;
+  downPaymentPercent?: number | null;
+  installments: number[];
+};
+
+export type ConsumerFinancing = {
+  region: string;
+  partner: FinancingPartner;
+  model: ProductId;
+  variant: Variant;
+  otrPrice: number;
+  tenors: number[];
+  rows: FinancingRow[];
+  note: Bilingual | null;
+  terms: Bilingual | null;
+};
+
 export type PublicPricing = {
   regions: PricingRegion[];
   schemes: PricingScheme[];
   entries: PriceEntry[];
   terms: PricingTerms[];
+  consumerFinancing?: ConsumerFinancing[];
   settings: PricingSettings;
   updatedAt: string;
 };

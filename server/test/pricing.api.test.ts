@@ -45,6 +45,7 @@ describe("pricing admin", () => {
     expect(res.body.data).toHaveProperty("schemes");
     expect(res.body.data).toHaveProperty("entries");
     expect(res.body.data).toHaveProperty("terms");
+    expect(res.body.data).toHaveProperty("consumerFinancing");
     expect(res.body.data.settings.supercharge.tariff).toHaveProperty("athena");
   });
 
@@ -133,11 +134,40 @@ describe("pricing admin", () => {
     expect(ok.status).toBe(200);
   });
 
+  it("publishes and hides consumer financing by region without recalculating payable DP", async () => {
+    const url = "/api/v1/admin/pricing/consumer-financing";
+    const plan = {
+      regionId, partner: "AEON", model: "ATHENA", variant: "EXTENDED", isActive: true,
+      otrPrice: 39_900_000, tenors: [6, 24],
+      rows: [{ downPayment: 6_000_000, promoDownPayment: 5_700_000, payableDownPayment: 0, installments: [6_510_000, 1_820_000] }],
+    };
+    expect((await request(app).put(url).send(plan)).status).toBe(401);
+    expect((await admin.put(url).send({ ...plan, tenors: [24, 24] })).status).toBe(400);
+    expect((await admin.put(url).send({ ...plan, tenors: [24] })).status).toBe(400);
+    expect((await admin.put(url).send({ ...plan, variant: "SINGLE" })).status).toBe(400);
+    const saved = await admin.put(url).send(plan);
+    expect(saved.status, JSON.stringify(saved.body)).toBe(200);
+    const read = async () => {
+      const response = await request(app).get("/api/v1/public/pricing");
+      expect(response.status).toBe(200);
+      return response.body.consumerFinancing.find((item: { region: string }) => item.region === `${RUN}-surabaya`);
+    };
+    expect(await read()).toMatchObject({ partner: "AEON", model: "athena", variant: "extended", tenors: [6, 24], rows: plan.rows });
+
+    const hidden = await admin.put(url).send({ ...plan, isActive: false });
+    expect(hidden.body.data.id).toBe(saved.body.data.id);
+    expect(await read()).toBeUndefined();
+    expect((await admin.put(url).send(plan)).status).toBe(200);
+    expect((await admin.patch(`/api/v1/admin/pricing/regions/${regionId}`).send({ isActive: false })).status).toBe(200);
+    expect(await read()).toBeUndefined();
+  });
+
   it("deletes the test region and scheme (cascade)", async () => {
     const r = await admin.delete(`/api/v1/admin/pricing/regions/${regionId}`);
     expect(r.status).toBe(200);
     const s = await admin.delete(`/api/v1/admin/pricing/schemes/${schemeId}`);
     expect(s.status).toBe(200);
     expect(await prisma.priceEntry.count({ where: { regionId } })).toBe(0);
+    expect(await prisma.consumerFinancing.count({ where: { regionId } })).toBe(0);
   });
 });

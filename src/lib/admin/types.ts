@@ -1,5 +1,6 @@
 import type { Audited } from "@/components/admin/audit";
 import type { ProductId } from "@/lib/products/catalog";
+import type { FinancingPartner, FinancingRow } from "@/lib/pricing/types";
 
 /** createdAt / updatedAt / createdById / updatedById + resolved createdBy / updatedBy (admin API). */
 export type AuditFields = Audited;
@@ -379,7 +380,13 @@ export type PricingSettings = {
   supercharge: { enabled: boolean; unitId: string; unitEn: string; tariff: Record<ProductId, number | null>; noteId: string | null; noteEn: string | null };
   referral: { enabled: boolean; amount: number; regionSlugs: string[]; titleId: string; titleEn: string; descriptionId: string; descriptionEn: string };
 };
-export type PricingData = { regions: PriceRegion[]; schemes: PricingScheme[]; entries: PriceEntry[]; terms: PricingTerms[]; settings: PricingSettings; settingsMeta: AuditFields | null };
+export type AdminConsumerFinancing = AuditFields & {
+  id: string; regionId: string; partner: FinancingPartner; model: PricingModel; variant: PricingVariant;
+  otrPrice: number; tenors: number[]; rows: FinancingRow[]; isActive: boolean;
+  noteId: string | null; noteEn: string | null; termsId: string | null; termsEn: string | null;
+  updatedAt: string;
+};
+export type PricingData = { regions: PriceRegion[]; schemes: PricingScheme[]; entries: PriceEntry[]; terms: PricingTerms[]; settings: PricingSettings; settingsMeta: AuditFields | null; consumerFinancing?: AdminConsumerFinancing[] };
 
 export const PRICING_MODEL_LABEL: Record<PricingModel, string> = { BEES: "Bees", BEES_PRO: "Bees Pro", ATHENA: "Athena", VICTORY: "Victory", TANK: "Tank", EDPOWER: "EdPower" };
 export const PRICING_VARIANT_LABEL: Record<PricingVariant, string> = { SINGLE: "Single variant", REGULAR: "Regular battery", EXTENDED: "Extended battery" };
