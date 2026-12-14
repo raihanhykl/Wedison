@@ -63,7 +63,7 @@ export const id = {
   // buttons
   "btn.learn.more": "Pelajari Lebih Lanjut",
   "btn.see.brochure": "Lihat Brosur",
-  "btn.testRide.product": "Jadwalkan Test Ride",
+  "btn.buy.product": "Beli Sekarang",
   "btn.testRide.short": "Jadwalkan Test Ride",
   "btn.findShowroom": "Cari Showroom Terdekat",
   "product.brochure.title": "Brosur Wedison",
@@ -158,6 +158,9 @@ export const id = {
     "Jawaban untuk pertanyaan yang paling sering diajukan tentang produk dan layanan kami.",
   "nav.mediaCenter.description":
     "Berita, siaran pers, dan kabar terbaru dari Wedison.",
+  "nav.articles": "Artikel",
+  "nav.articles.description":
+    "Panduan dan tips seputar motor listrik dan SuperCharge.",
   "nav.ojol.description":
     "Program sewa motor listrik untuk mitra pengemudi ojek online. Mulai Rp50 ribu per hari.",
   "nav.showroom": "Showroom",

@@ -4,7 +4,7 @@ import { fetchAllPreviews, type LinkPreview } from "@/app/lib/fetchPreview";
 import MediaCenterClient from "./mediaCenterClient";
 import { PRESS_URLS } from "@public/data/press-urls";
 import { INSTAGRAM_POSTS, fetchAllInstagramPosts, type InstagramPostData } from "./components/fetchInstagram";
-import { getArticles, getPress, getSocialPosts } from "@/lib/cms/api";
+import { getPress, getSocialPosts } from "@/lib/cms/api";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import type { Locale } from "@/app/lib/locale";
@@ -20,7 +20,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   const loc = (locale === "en" ? "en" : "id") as Locale;
 
-  const [press, social, articles] = await Promise.all([getPress(60), getSocialPosts(12), getArticles({ locale: loc, limit: 12 })]);
+  const [press, social] = await Promise.all([getPress(60), getSocialPosts(12)]);
 
   let previews: LinkPreview[];
   if (press.length) {
@@ -59,7 +59,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           { name: "Media Center", path: "/media-center" },
         ])}
       />
-      <MediaCenterClient previews={previews} instagramPosts={instagramPosts} articles={articles.items} locale={loc} />
+      <MediaCenterClient previews={previews} instagramPosts={instagramPosts} />
     </>
   );
 }

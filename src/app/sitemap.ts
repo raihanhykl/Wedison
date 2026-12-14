@@ -5,6 +5,7 @@ import { PRESS_URLS } from "@public/data/press-urls";
 import { getArticles, getCareers, getPress, getTeaserList } from "@/lib/cms/api";
 import { localeUrl } from "@/lib/seo/site";
 import { isUnlaunchedProductPath } from "@/lib/products/catalog";
+import { articlePath } from "@/lib/articles/paths";
 
 // Sitemap multi-locale. Halaman statis dari seoContent (id + en dengan hreflang), liputan pers
 // (hanya /id — kontennya berbahasa Indonesia dan versi /en di-canonical-kan ke /id), dan artikel
@@ -30,10 +31,10 @@ async function articleEntries(): Promise<MetadataRoute.Sitemap> {
       totalPages = res.meta.totalPages || 1;
       for (const a of res.items) {
         if (a.noIndex) continue;
-        const path = `/media-center/articles/${a.slug}`;
+        const path = articlePath(a.slug);
         const languages: Record<string, string> = {};
         for (const l of a.availableLocales) {
-          languages[l.locale] = localeUrl(l.locale, `/media-center/articles/${l.slug}`);
+          languages[l.locale] = localeUrl(l.locale, articlePath(l.slug));
         }
         languages["x-default"] = languages.id ?? localeUrl(locale, path);
         const modified = a.updatedAt ?? a.publishedAt;

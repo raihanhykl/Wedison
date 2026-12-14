@@ -63,7 +63,7 @@ export const en = {
   // buttons
   "btn.learn.more": "Learn More",
   "btn.see.brochure": "See Brochure",
-  "btn.testRide.product": "Test Ride Now",
+  "btn.buy.product": "Buy Now",
   "btn.testRide.short": "Book a Test Ride",
   "btn.findShowroom": "Find a Showroom",
   "product.brochure.title": "Wedison Brochure",
@@ -158,6 +158,9 @@ export const en = {
     "Answers to the most common questions about our products and services.",
   "nav.mediaCenter.description":
     "News, official releases, and the latest updates from Wedison.",
+  "nav.articles": "Articles",
+  "nav.articles.description":
+    "Guides and tips on electric motorcycles and SuperCharge.",
   "nav.ojol.description":
     "Electric motorcycle rental for ride-hailing drivers, from 50K per day.",
   "nav.showroom": "Showroom",

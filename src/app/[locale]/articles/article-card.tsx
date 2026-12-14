@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import type { PublicArticle } from "@/lib/cms/api";
+import { articleHref } from "@/lib/articles/paths";
 
 export function ArticleCard({ article, locale }: { article: PublicArticle; locale: "id" | "en" }) {
   const date = article.publishedAt
@@ -10,7 +11,7 @@ export function ArticleCard({ article, locale }: { article: PublicArticle; local
     : "";
   return (
     <Card className="group mx-auto h-full flex flex-col overflow-hidden rounded-xl border border-border bg-card p-0 shadow-sm transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-lg">
-      <Link href={`/${locale}/media-center/articles/${article.slug}/`} className="h-full flex flex-col">
+      <Link href={articleHref(locale, article.slug)} className="h-full flex flex-col">
         <div className="relative w-full overflow-hidden aspect-[16/9] sm:aspect-[4/3] md:aspect-[16/9]">
           {article.coverImage ? (
             <Image

@@ -662,9 +662,9 @@ export const seoContent: Record<string, PageSEO> = {
     priority: 0.6,
     changeFrequency: "daily",
     id: {
-      title: "Media Center Wedison – Berita, Artikel & Liputan",
+      title: "Media Center Wedison – Berita, Siaran Pers & Liputan",
       description:
-        "Berita terbaru, artikel, siaran pers, dan liputan media tentang Wedison: peluncuran produk, teknologi SuperCharge, dan kegiatan perusahaan.",
+        "Berita terbaru, siaran pers, dan liputan media tentang Wedison: peluncuran produk, teknologi SuperCharge, dan kegiatan perusahaan.",
       keywords: [
         "wedison",
         "media center",
@@ -676,9 +676,9 @@ export const seoContent: Record<string, PageSEO> = {
       ],
     },
     en: {
-      title: "Wedison Media Center – News, Articles & Press",
+      title: "Wedison Media Center – News, Press & Coverage",
       description:
-        "The latest news, articles, press releases and media coverage about Wedison: product launches, SuperCharge technology and company activities.",
+        "The latest news, press releases and media coverage about Wedison: product launches, SuperCharge technology and company activities.",
       keywords: [
         "wedison",
         "media center",
@@ -687,6 +687,37 @@ export const seoContent: Record<string, PageSEO> = {
         "media coverage",
         "electric motorcycle updates",
         "electric vehicle innovation",
+      ],
+    },
+  },
+  "/articles": {
+    image: "/og/media-center.jpg",
+    priority: 0.7,
+    changeFrequency: "weekly",
+    id: {
+      title: "Artikel Wedison – Panduan & Tips Motor Listrik",
+      description:
+        "Panduan, tips, dan wawasan seputar motor listrik Wedison, SuperCharge, Battery as a Service, dan cara berkendara yang lebih hemat.",
+      keywords: [
+        "artikel motor listrik",
+        "tips motor listrik",
+        "panduan motor listrik",
+        "wedison",
+        "supercharge",
+        "battery as a service",
+      ],
+    },
+    en: {
+      title: "Wedison Articles – Electric Motorcycle Guides & Tips",
+      description:
+        "Guides, tips, and insights on Wedison electric motorcycles, SuperCharge, Battery as a Service, and more affordable everyday riding.",
+      keywords: [
+        "electric motorcycle articles",
+        "electric motorcycle tips",
+        "electric motorcycle guide",
+        "wedison",
+        "supercharge",
+        "battery as a service",
       ],
     },
   },
