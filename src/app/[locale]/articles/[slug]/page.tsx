@@ -11,6 +11,7 @@ import { breadcrumbSchema, faqSchema, newsArticleSchema } from "@/lib/seo/schema
 import { extractArticleFaq } from "@/lib/seo/article-faq";
 import { SITE_URL as SITE, absUrl as abs } from "@/lib/seo/site";
 import type { Locale } from "@/app/lib/locale";
+import { articleHref, articlePath, upgradeLegacyArticleUrls } from "@/lib/articles/paths";
 
 // Artikel dari CMS: render on-demand + cache ISR (tag "articles"), disegarkan lewat webhook admin.
 // SEO per artikel: title/description/keywords, canonical (override dari admin), robots noindex,
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
   const base = getSEOMetadata({
     locale: loc,
-    path: `/media-center/articles/${slug}`,
+    path: articlePath(slug),
     title: a.seoTitle ?? a.title,
     description: a.seoDescription ?? a.excerpt ?? undefined,
     keywords: a.seoKeywords ? a.seoKeywords.split(",").map((k) => k.trim()).filter(Boolean) : undefined,
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 
   const languages: Record<string, string> = {};
-  for (const l of a.availableLocales) languages[l.locale] = `${SITE}/${l.locale}/media-center/articles/${l.slug}/`;
+  for (const l of a.availableLocales) languages[l.locale] = `${SITE}${articleHref(l.locale, l.slug)}`;
   languages["x-default"] = languages.id ?? languages[loc];
 
   const ogTitle = a.ogTitle ?? a.seoTitle ?? a.title;
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     ...base,
     alternates: {
-      canonical: a.canonicalUrl ?? base.alternates?.canonical,
+      canonical: a.canonicalUrl ? upgradeLegacyArticleUrls(a.canonicalUrl) : base.alternates?.canonical,
       languages,
     },
     openGraph: {
@@ -75,8 +76,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
     const source = await getArticle(otherLoc, slug);
     if (source) {
       const translation = source.availableLocales.find((l) => l.locale === loc);
-      if (translation) permanentRedirect(`/${loc}/media-center/articles/${translation.slug}/`);
-      redirect(`/${otherLoc}/media-center/articles/${source.slug}/`);
+      if (translation) permanentRedirect(articleHref(loc, translation.slug));
+      redirect(articleHref(otherLoc, source.slug));
     }
     notFound();
   }
@@ -85,12 +86,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
     ? new Date(a.publishedAt).toLocaleDateString(loc === "en" ? "en-US" : "id-ID", { year: "numeric", month: "long", day: "numeric" })
     : "";
   const other = a.availableLocales.find((l) => l.locale !== loc);
-  const url = `${SITE}/${loc}/media-center/articles/${a.slug}/`;
+  const url = `${SITE}${articleHref(loc, a.slug)}`;
+  const canonicalUrl = a.canonicalUrl ? upgradeLegacyArticleUrls(a.canonicalUrl) : null;
+  const contentHtml = upgradeLegacyArticleUrls(a.contentHtml ?? "");
 
   const jsonLd = [
     newsArticleSchema({
       locale: loc,
-      url: a.canonicalUrl ?? url,
+      url: canonicalUrl ?? url,
       headline: a.title,
       description: a.seoDescription ?? a.excerpt ?? undefined,
       images: [a.ogImage?.url, a.coverImage?.url].filter((u): u is string => Boolean(u)),
@@ -102,13 +105,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
     }),
     breadcrumbSchema(loc, [
       { name: loc === "en" ? "Home" : "Beranda", path: "/" },
-      { name: "Media Center", path: "/media-center" },
-      { name: a.title, path: `/media-center/articles/${a.slug}` },
+      { name: loc === "en" ? "Articles" : "Artikel", path: "/articles" },
+      { name: a.title, path: articlePath(a.slug) },
     ]),
   ];
   // AEO: blok tanya-jawab di dalam artikel (heading berbentuk pertanyaan + jawabannya)
   // otomatis jadi FAQPage schema. Minimal 2 pasang agar tidak menandai heading tunggal.
-  const faq = extractArticleFaq(a.contentHtml ?? "");
+  const faq = extractArticleFaq(contentHtml);
   if (faq.length >= 2) jsonLd.push(faqSchema(faq));
 
   return (
@@ -117,12 +120,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <article className="max-w-3xl mx-auto">
           <div className="mb-4 flex items-center justify-between gap-4">
-            <Link href={`/${loc}/media-center/`} className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors">
+            <Link href={`/${loc}/articles/`} className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors">
               <ArrowLeft className="mr-1 h-4 w-4" />
-              <span>{loc === "en" ? "Back to Media Center" : "Kembali ke Media Center"}</span>
+              <span>{loc === "en" ? "All articles" : "Semua artikel"}</span>
             </Link>
             {other && (
-              <Link href={`/${other.locale}/media-center/articles/${other.slug}/`} className="font-mono text-xs uppercase tracking-wider text-primary hover:underline">
+              <Link href={articleHref(other.locale, other.slug)} className="font-mono text-xs uppercase tracking-wider text-primary hover:underline">
                 {other.locale === "en" ? "Read in English" : "Baca dalam Bahasa Indonesia"}
               </Link>
             )}
@@ -155,7 +158,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
             </Reveal>
           )}
 
-          <div className="article-prose" dangerouslySetInnerHTML={{ __html: a.contentHtml ?? "" }} />
+          <div className="article-prose" dangerouslySetInnerHTML={{ __html: contentHtml }} />
 
           {a.tags.length > 0 && (
             <div className="mt-10 flex flex-wrap gap-2">

@@ -17,13 +17,22 @@ interface TechSpecItem {
   desc: any;
 }
 
-type HeroCopyPosition = "left" | "right" | "bottom" | "lower-left";
+const HERO_PHOTO_REVISIONS: Record<ProductId, string> = {
+  bees: "3",
+  "bees-pro": "4",
+  athena: "4",
+  victory: "4",
+  edpower: "3",
+  tank: "3",
+};
 
-const HERO_COPY_POSITIONS: Partial<Record<ProductId, HeroCopyPosition>> = {
-  bees: "left",
-  athena: "right",
-  victory: "bottom",
-  edpower: "lower-left",
+const ADDITIONAL_PRODUCT_HIGHLIGHTS: Record<ProductId, string[]> = {
+  bees: ["regenerative-braking"],
+  "bees-pro": ["speedometer", "regenerative-braking", "disc-brakes", "rear-suspension"],
+  athena: ["regenerative-braking", "underseat-storage"],
+  victory: ["speedometer", "regenerative-braking", "underseat-storage"],
+  tank: ["speedometer", "regenerative-braking", "combined-brakes", "passenger-backrest"],
+  edpower: ["speedometer", "regenerative-braking"],
 };
 
 const CHARGING_PHOTO_REVISIONS: Partial<Record<ProductId, Record<string, string>>> = {
@@ -36,8 +45,6 @@ interface ProductData {
     imageUrl: string;
     imageUrlMobile?: string;
     imageAlt: string;
-    copyPosition: HeroCopyPosition;
-    desktopMedia?: string;
     title: string;
     desc: string;
   };
@@ -285,12 +292,11 @@ export default function GetProductData(bikeType: string) {
 
   const productId = isProductId(bikeType) ? bikeType : undefined;
   const revision = productId ? PRODUCT_PHOTO_REVISIONS[productId] : undefined;
-  const copyPosition = productId ? HERO_COPY_POSITIONS[productId] : undefined;
-  const heroRevision = copyPosition ? "3" : bikeType === "tank" ? "2" : revision;
+  const heroRevision = productId ? HERO_PHOTO_REVISIONS[productId] : undefined;
   const chargingRevisions = productId ? CHARGING_PHOTO_REVISIONS[productId] : undefined;
-  const photo = (name: string) => {
+  const photo = (name: string, overrideRevision?: string) => {
     const chargingRevision = chargingRevisions?.[name.replace(/-mobile$/, "")];
-    const version = chargingRevision ?? (name.startsWith("product-hero") ? heroRevision : revision);
+    const version = overrideRevision ?? chargingRevision ?? (name.startsWith("product-hero") ? heroRevision : revision);
     return `/${bikeType}/${bikeType}-${name}.webp${version ? `?v=${version}` : ""}`;
   };
   const product: ProductData = {
@@ -298,9 +304,6 @@ export default function GetProductData(bikeType: string) {
       imageUrl: photo("product-hero"),
       imageAlt: t(`${bikeType}.productPage.hero.imageAlt`),
       imageUrlMobile: photo("product-hero-mobile"),
-      copyPosition: copyPosition ?? "bottom",
-      // Keep this art-direction breakpoint in sync with the hero CSS.
-      desktopMedia: copyPosition ? "(min-width: 38rem) and (min-aspect-ratio: 4/3)" : undefined,
       title: t(`${bikeType}.productPage.hero.title`),
       desc: t(`${bikeType}.productPage.hero.description`),
     },
@@ -369,6 +372,16 @@ export default function GetProductData(bikeType: string) {
             },
           ]
         : []),
+      ...(productId ? ADDITIONAL_PRODUCT_HIGHLIGHTS[productId].map((feature) => {
+        const copy = `productPage.highlights.${feature}`;
+        const retouched = feature === "regenerative-braking" || (productId === "tank" && feature === "speedometer");
+        return {
+          image: photo(`product-${feature}`, retouched ? "3" : undefined),
+          alt: `${t(`${copy}.imageAlt`)} — ${PRODUCTS[productId].name}`,
+          title: t(`${copy}.title`),
+          desc: t(`${copy}.description`),
+        };
+      }) : []),
     ],
     chargingOverview: {
       imageUrl: photo("charging-overview"),

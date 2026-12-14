@@ -31,6 +31,8 @@ const PAGES = [
   "/id/corporate/about/",
   "/id/corporate/contact/",
   "/id/media-center/",
+  "/id/articles/",
+  "/en/articles/",
   "/id/ojol/",
   "/id/baas/",
   "/en/career/",
@@ -187,13 +189,19 @@ async function checkStatic() {
   ok(nf.res.status === 404, `unknown page returns 404 (got ${nf.res.status})`);
   ok(!/__next_error__/.test(nf.body), "unknown-page 404 is server-rendered (no __next_error__ shell)");
   ok(/Halaman Tidak Ditemukan/.test(nf.body) && /Go to English site/.test(nf.body), "unknown-page 404 renders bilingual static copy");
-  const nfArticle = await get("/id/media-center/articles/artikel-tidak-ada/");
+  const nfArticle = await get("/id/articles/artikel-tidak-ada/");
   ok(nfArticle.res.status === 404, `notFound() from a dynamic page returns 404 (got ${nfArticle.res.status})`);
 
   const root = await get("/");
   ok([307, 302].includes(root.res.status) && /\/(id|en)\/$/.test(root.res.headers.get("location") ?? ""), `/ redirects to locale (${root.res.status})`);
   const legacy = await get("/athena/");
   ok([301, 308].includes(legacy.res.status), `/athena/ legacy redirect (${legacy.res.status} -> ${legacy.res.headers.get("location")})`);
+  // Artikel pindah dari Media Center ke /articles/ (Des 2026): URL lama harus 301/308 ke URL baru.
+  const legacyArticle = await get("/id/media-center/articles/contoh-artikel/");
+  ok(
+    [301, 308].includes(legacyArticle.res.status) && /\/id\/articles\/contoh-artikel\/$/.test(legacyArticle.res.headers.get("location") ?? ""),
+    `legacy article URL redirects to /articles/ (${legacyArticle.res.status} -> ${legacyArticle.res.headers.get("location")})`,
+  );
 
   const asset = await get("/id/");
   const chunk = asset.body.match(/\/_next\/static\/[^"]+\.js/)?.[0];

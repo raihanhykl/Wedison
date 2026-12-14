@@ -114,6 +114,7 @@ export const SEGMENT_LABEL: Record<string, string> = {
  * Modules without a public page of their own (users, activity, account) fall back to the homepage.
  */
 const SITE_PATHS: [adminPrefix: string, sitePath: string][] = [
+  ["/admin/cms/articles", "/articles/"],
   ["/admin/cms", "/media-center/"],
   ["/admin/seo", "/media-center/"],
   ["/admin/supercharge", "/super-charge/locations/"],

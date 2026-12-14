@@ -13,6 +13,29 @@ import {
 } from "@/components/ui/alert-dialog";
 
 export const en = {
+  // Product highlight cards shared by models with the same feature.
+  "productPage.highlights.speedometer.title": "Digital speedometer",
+  "productPage.highlights.speedometer.description": "Check your speed and riding information on the display at the centre of the handlebars.",
+  "productPage.highlights.speedometer.imageAlt": "Close-up of the digital speedometer",
+  "productPage.highlights.regenerative-braking.title": "Regenerative braking",
+  "productPage.highlights.regenerative-braking.description": "As the scooter slows, the electric motor can recover some of its kinetic energy and feed it back into the battery.",
+  "productPage.highlights.regenerative-braking.imageAlt": "Detail of the rear-wheel electric motor",
+  "productPage.highlights.disc-brakes.title": "Front and rear disc brakes",
+  "productPage.highlights.disc-brakes.description": "Disc brakes on both wheels help you manage your speed around town.",
+  "productPage.highlights.disc-brakes.imageAlt": "Detail of the brake disc and caliper",
+  "productPage.highlights.combined-brakes.title": "Disc brakes with CBS",
+  "productPage.highlights.combined-brakes.description": "The Combined Braking System helps distribute braking force between the front and rear wheels.",
+  "productPage.highlights.combined-brakes.imageAlt": "Detail of the front brake disc",
+  "productPage.highlights.rear-suspension.title": "Rear suspension",
+  "productPage.highlights.rear-suspension.description": "The rear shock absorber helps take the edge off road joints and uneven surfaces.",
+  "productPage.highlights.rear-suspension.imageAlt": "Detail of the rear shock absorber",
+  "productPage.highlights.underseat-storage.title": "Under-seat storage",
+  "productPage.highlights.underseat-storage.description": "Lift the seat to store everyday items such as gloves or a folded rain jacket.",
+  "productPage.highlights.underseat-storage.imageAlt": "Open under-seat storage compartment",
+  "productPage.highlights.passenger-backrest.title": "Passenger backrest",
+  "productPage.highlights.passenger-backrest.description": "The backrest behind the seat gives your passenger extra support on the ride.",
+  "productPage.highlights.passenger-backrest.imageAlt": "Detail of the passenger backrest",
+
   //SEO Landing
   "landing.title": "Wedison - Electric Motorcycles and SuperCharge",
   "landing.description":
@@ -40,7 +63,7 @@ export const en = {
   // buttons
   "btn.learn.more": "Learn More",
   "btn.see.brochure": "See Brochure",
-  "btn.testRide.product": "Test Ride Now",
+  "btn.buy.product": "Buy Now",
   "btn.testRide.short": "Book a Test Ride",
   "btn.findShowroom": "Find a Showroom",
   "product.brochure.title": "Wedison Brochure",
@@ -135,6 +158,9 @@ export const en = {
     "Answers to the most common questions about our products and services.",
   "nav.mediaCenter.description":
     "News, official releases, and the latest updates from Wedison.",
+  "nav.articles": "Articles",
+  "nav.articles.description":
+    "Guides and tips on electric motorcycles and SuperCharge.",
   "nav.ojol.description":
     "Electric motorcycle rental for ride-hailing drivers, from 50K per day.",
   "nav.showroom": "Showroom",
@@ -1180,7 +1206,7 @@ export const en = {
     "Athena adopts the form of a classic European scooter and replaces the engine with an electric drivetrain. The result draws attention without generating noise. Range reaches 120 km on a charge, CBS disc brakes are fitted at both ends, and the suspension is hydraulic. Charge rapidly at a Wedison showroom, or gradually at home.",
 
   "athena.productPage.productHighlight1.imageAlt": "Head unit Athena",
-  "athena.productPage.productHighlight1.title": "Modern Digital Display",
+  "athena.productPage.productHighlight1.title": "Athena’s Digital Speedometer",
   "athena.productPage.productHighlight1.description":
     "The Athena LCD panel is bright and legible at a glance, even in daylight. It presents only the essentials, keeping your attention on the road.",
 
@@ -1298,7 +1324,7 @@ export const en = {
     "The underseat compartment accommodates a backpack, a load of groceries, or a single full-face helmet. Generous for a motorcycle of this size.",
 
   "bees.productPage.productHighlight2.imageAlt": "Bees LED Display",
-  "bees.productPage.productHighlight2.title": "Digital LED Display",
+  "bees.productPage.productHighlight2.title": "Digital LED Speedometer",
   "bees.productPage.productHighlight2.description":
     "Speed, battery level, and distance are presented on a crisp LED display, readable at a single glance.",
 
