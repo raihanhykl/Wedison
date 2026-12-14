@@ -123,7 +123,11 @@ const nextConfig: NextConfig = {
     const moves: [string, string][] = [
       ["/:product(athena|bees|victory|edpower)", "/products/:product/"],
       ["/super-charge/lokasi", "/super-charge/locations/"],
-      ["/media-center/artikel/:slug", "/media-center/articles/:slug/"],
+      // Artikel pindah dari Media Center ke /articles/ (Des 2026). Slug lama /artikel/ langsung
+      // ke tujuan akhir agar tidak ada rantai redirect.
+      ["/media-center/articles/:slug", "/articles/:slug/"],
+      ["/media-center/artikel/:slug", "/articles/:slug/"],
+      ["/media-center/articles", "/articles/"],
     ];
     // Aset statis yang di-rename ke penamaan produksi (kebab-case). Path lama tetap 301
     // supaya indeks Google Images, link luar, dan data DB yang terlewat tidak rusak.

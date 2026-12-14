@@ -36,6 +36,8 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
   const meta = isProductId(motorType) ? PRODUCTS[motorType] : null;
   // Angka spesifikasi ditampilkan statis (tanpa animasi count-up).
   const techSpecs = product.techSpec.filter((spec) => spec.title !== "-");
+  // Sama dengan kondisi render <PricingSection> di bawah.
+  const hasPricing = Boolean(pricing && isProductId(motorType));
 
   const kicker =
     language === "id" ? "Motor Listrik Wedison" : "Wedison Electric";
@@ -70,11 +72,19 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
               {product.hero.desc}
             </p>
             <div className={hero.actions}>
-              <BookingTrigger asChild purpose="testRide" source="product-hero">
-                <Button size="lg" className="bg-white text-foreground hover:bg-white/90">
-                  {t("btn.testRide.product")}
+              {/* "Beli Sekarang" membawa ke section Harga (harga, skema, chat sales). Tanpa data
+                  harga, section itu tidak dirender, jadi tombol membuka form konsultasi produk. */}
+              {hasPricing ? (
+                <Button asChild size="lg" className="bg-white text-foreground hover:bg-white/90">
+                  <a href="#harga">{t("btn.buy.product")}</a>
                 </Button>
-              </BookingTrigger>
+              ) : (
+                <BookingTrigger asChild purpose="consultation" source="product-hero">
+                  <Button size="lg" className="bg-white text-foreground hover:bg-white/90">
+                    {t("btn.buy.product")}
+                  </Button>
+                </BookingTrigger>
+              )}
               <Button
                 asChild
                 size="lg"

@@ -131,7 +131,7 @@ export function buildNav(t: Translate, locale: "id" | "en" = "id"): NavItem[] {
       key: "company",
       kind: "links",
       label: t("nav.menu.company"),
-      match: ["/corporate/", "/media-center/", "/career/"],
+      match: ["/corporate/", "/media-center/", "/articles/", "/career/"],
       links: [
         {
           href: "/corporate/about/",
@@ -142,6 +142,11 @@ export function buildNav(t: Translate, locale: "id" | "en" = "id"): NavItem[] {
           href: "/media-center/",
           title: "Media Center",
           desc: t("nav.mediaCenter.description"),
+        },
+        {
+          href: "/articles/",
+          title: t("nav.articles"),
+          desc: t("nav.articles.description"),
         },
         {
           href: "/career/",
