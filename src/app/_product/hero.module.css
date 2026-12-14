@@ -1,0 +1,135 @@
+.hero {
+  --nav-shade: linear-gradient(to bottom, rgb(10 19 16 / 66%), rgb(10 19 16 / 12%) 16%, transparent 28%);
+  --copy-shade: linear-gradient(to top, rgb(10 19 16 / 88%), rgb(10 19 16 / 66%) 23%, transparent 62%);
+  --inline-gutter: clamp(20px, 6vw, 128px);
+  isolation: isolate;
+}
+
+.image {
+  object-position: 42% center;
+}
+
+.hero[data-model="athena"] .image {
+  object-position: 68% center;
+}
+
+.hero[data-model="tank"] .image {
+  object-position: 57% center;
+}
+
+.hero[data-model="edpower"] .image {
+  object-position: 50% center;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background-image: var(--nav-shade), var(--copy-shade);
+  pointer-events: none;
+}
+
+.copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding-inline: var(--inline-gutter);
+  padding-bottom: clamp(28px, 5.8svh, 72px);
+  text-align: left;
+  pointer-events: none;
+}
+
+.content {
+  display: flex;
+  min-width: 0;
+  max-width: min(100%, 36rem);
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.title {
+  margin-top: 0.5rem;
+  font-size: clamp(2.5rem, 10vw, 4.5rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  pointer-events: auto;
+}
+
+.arrow {
+  display: none;
+}
+
+@media (max-aspect-ratio: 2/5) {
+  .image {
+    object-position: 48% center;
+  }
+
+  .hero[data-model="athena"] .image {
+    object-position: 73% center;
+  }
+}
+
+/* Match the media query used to select the landscape hero photo. */
+@media (min-width: 38rem) and (min-aspect-ratio: 4/3) {
+  .hero {
+    --copy-shade: linear-gradient(to right, rgb(10 19 16 / 87%), rgb(10 19 16 / 70%) 29%, transparent 62%);
+  }
+
+  .image,
+  .hero[data-model="athena"] .image,
+  .hero[data-model="tank"] .image {
+    object-position: 53% 16%;
+  }
+
+  .hero[data-model="bees"] .image {
+    object-position: 70% 60%;
+  }
+
+  .hero[data-model="edpower"] .image {
+    object-position: 58% 50%;
+  }
+
+  .copy {
+    align-items: center;
+    padding-block: 72px;
+  }
+
+  .content {
+    max-width: min(34vw, 520px);
+  }
+
+  .title {
+    font-size: clamp(2.5rem, 5.8vw, 6rem);
+  }
+}
+
+@media (min-width: 48rem) and (min-height: 42rem) and (min-aspect-ratio: 4/3) {
+  .arrow {
+    display: block;
+  }
+}
+
+@media (min-width: 38rem) and (max-width: 72rem) and (min-aspect-ratio: 4/3) {
+  .actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 38rem) and (max-height: 36rem) and (min-aspect-ratio: 4/3) {
+  .title {
+    font-size: clamp(2rem, 5.3vw, 3.5rem);
+  }
+
+  .actions :is(a, button) {
+    min-height: 36px;
+    padding-inline: 0.65rem;
+    font-size: 0.75rem;
+  }
+}

@@ -221,14 +221,16 @@ ${pricingLines}
 
 - [About Wedison](${en("/corporate/about/")}): Wedison company, technology, mission, and electric mobility ecosystem.
 - [Contact](${en("/corporate/contact/")}): Official Wedison contact information.
-- [Media Center](${en("/media-center/")}): News, articles, and press coverage.
+- [Media Center](${en("/media-center/")}): News, press releases, and media coverage.
+- [Articles](${en("/articles/")}): Guides and insights on electric motorcycles, SuperCharge, and Wedison products.
 - [Careers](${en("/career/")}): Open positions at Wedison.
 
 ### Bahasa Indonesia
 
 - [Tentang Wedison](${id("/corporate/about/")}): Profil, visi, misi, teknologi, dan ekosistem mobilitas listrik Wedison.
 - [Hubungi Kami](${id("/corporate/contact/")}): Informasi kontak resmi Wedison.
-- [Media Center](${id("/media-center/")}): Berita, artikel, dan liputan media.
+- [Media Center](${id("/media-center/")}): Berita, siaran pers, dan liputan media.
+- [Artikel](${id("/articles/")}): Panduan dan wawasan seputar motor listrik, SuperCharge, dan produk Wedison.
 - [Karier](${id("/career/")}): Lowongan kerja di Wedison.
 
 ### Contact

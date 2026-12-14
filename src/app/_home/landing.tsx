@@ -47,16 +47,16 @@ const ALL_MODELS = [
     id: "athena",
     line: "Style",
     productImage: {
-      desktop: "/lifestyle/model-card-athena.webp",
-      mobile: "/lifestyle/model-card-athena.webp",
+      desktop: "/lifestyle/model-card-athena.webp?v=2",
+      mobile: "/lifestyle/model-card-athena-mobile.webp?v=2",
     },
   },
   {
     id: "bees",
     line: "Commute",
     productImage: {
-      desktop: "/lifestyle/model-card-bees.webp",
-      mobile: "/lifestyle/model-card-bees.webp",
+      desktop: "/lifestyle/model-card-bees.webp?v=2",
+      mobile: "/lifestyle/model-card-bees-mobile.webp?v=2",
     },
   },
   {
@@ -72,8 +72,8 @@ const ALL_MODELS = [
     id: "victory",
     line: "Fleet",
     productImage: {
-      desktop: "/lifestyle/model-card-victory.webp",
-      mobile: "/lifestyle/model-card-victory.webp",
+      desktop: "/lifestyle/model-card-victory.webp?v=2",
+      mobile: "/lifestyle/model-card-victory-mobile.webp?v=2",
     },
   },
   {
@@ -89,8 +89,8 @@ const ALL_MODELS = [
     id: "edpower",
     line: "Performance",
     productImage: {
-      desktop: "/lifestyle/model-card-edpower.webp",
-      mobile: "/lifestyle/model-card-edpower.webp",
+      desktop: "/lifestyle/model-card-edpower.webp?v=2",
+      mobile: "/lifestyle/model-card-edpower-mobile.webp?v=2",
     },
   },
 ] as const;

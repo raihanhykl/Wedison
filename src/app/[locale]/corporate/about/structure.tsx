@@ -36,7 +36,7 @@ export default function AboutPage() {
       desc: t("about.offers.motorcycles.description"),
       cta: t("aboutPage.eco.motorcycles.cta"),
       href: href("/products/"),
-      image: "/lifestyle/model-card-athena.webp", // ASET-A04a
+      image: "/lifestyle/model-card-athena.webp?v=2", // ASET-A04a
       external: false,
     },
     {

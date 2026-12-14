@@ -48,6 +48,14 @@ export function isProductId(v: string | null | undefined): v is ProductId {
   return (ALL_PRODUCT_IDS as readonly string[]).includes(v ?? "");
 }
 
+/** Revisi foto halaman produk untuk URL optimizer. */
+export const PRODUCT_PHOTO_REVISIONS: Partial<Record<ProductId, string>> = {
+  bees: "2",
+  athena: "2",
+  victory: "2",
+  edpower: "2",
+};
+
 export function isLaunched(id: string): boolean {
   return isProductId(id) && PRODUCTS[id].launched;
 }

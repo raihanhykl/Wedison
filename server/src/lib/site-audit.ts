@@ -209,7 +209,7 @@ export async function runSiteAudit(baseUrl: string, ctx: SiteAuditContext, opts:
     }
   }).filter(Boolean))];
   // Prioritise key pages first, then the rest, capped.
-  const key = paths.filter((p) => /^\/(id|en)\/$/.test(p) || /\/(products|super-charge|showroom|faq|corporate|media-center|compare|ojol|career)\/?$/.test(p) || /\/products\/[^/]+\/$/.test(p));
+  const key = paths.filter((p) => /^\/(id|en)\/$/.test(p) || /\/(products|super-charge|showroom|faq|corporate|media-center|articles|compare|ojol|career)\/?$/.test(p) || /\/products\/[^/]+\/$/.test(p));
   const rest = paths.filter((p) => !key.includes(p) && !/\/en\/media-center\/news\//.test(p));
   const targets = [...key, ...rest].slice(0, maxPages);
   if (!targets.includes("/id/")) targets.unshift("/id/");

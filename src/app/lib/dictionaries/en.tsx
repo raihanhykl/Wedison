@@ -13,6 +13,29 @@ import {
 } from "@/components/ui/alert-dialog";
 
 export const en = {
+  // Product highlight cards shared by models with the same feature.
+  "productPage.highlights.speedometer.title": "Digital speedometer",
+  "productPage.highlights.speedometer.description": "Check your speed and riding information on the display at the centre of the handlebars.",
+  "productPage.highlights.speedometer.imageAlt": "Close-up of the digital speedometer",
+  "productPage.highlights.regenerative-braking.title": "Regenerative braking",
+  "productPage.highlights.regenerative-braking.description": "As the scooter slows, the electric motor can recover some of its kinetic energy and feed it back into the battery.",
+  "productPage.highlights.regenerative-braking.imageAlt": "Detail of the rear-wheel electric motor",
+  "productPage.highlights.disc-brakes.title": "Front and rear disc brakes",
+  "productPage.highlights.disc-brakes.description": "Disc brakes on both wheels help you manage your speed around town.",
+  "productPage.highlights.disc-brakes.imageAlt": "Detail of the brake disc and caliper",
+  "productPage.highlights.combined-brakes.title": "Disc brakes with CBS",
+  "productPage.highlights.combined-brakes.description": "The Combined Braking System helps distribute braking force between the front and rear wheels.",
+  "productPage.highlights.combined-brakes.imageAlt": "Detail of the front brake disc",
+  "productPage.highlights.rear-suspension.title": "Rear suspension",
+  "productPage.highlights.rear-suspension.description": "The rear shock absorber helps take the edge off road joints and uneven surfaces.",
+  "productPage.highlights.rear-suspension.imageAlt": "Detail of the rear shock absorber",
+  "productPage.highlights.underseat-storage.title": "Under-seat storage",
+  "productPage.highlights.underseat-storage.description": "Lift the seat to store everyday items such as gloves or a folded rain jacket.",
+  "productPage.highlights.underseat-storage.imageAlt": "Open under-seat storage compartment",
+  "productPage.highlights.passenger-backrest.title": "Passenger backrest",
+  "productPage.highlights.passenger-backrest.description": "The backrest behind the seat gives your passenger extra support on the ride.",
+  "productPage.highlights.passenger-backrest.imageAlt": "Detail of the passenger backrest",
+
   //SEO Landing
   "landing.title": "Wedison - Electric Motorcycles and SuperCharge",
   "landing.description":
@@ -40,7 +63,7 @@ export const en = {
   // buttons
   "btn.learn.more": "Learn More",
   "btn.see.brochure": "See Brochure",
-  "btn.testRide.product": "Test Ride Now",
+  "btn.buy.product": "Buy Now",
   "btn.testRide.short": "Book a Test Ride",
   "btn.findShowroom": "Find a Showroom",
   "product.brochure.title": "Wedison Brochure",
@@ -135,6 +158,9 @@ export const en = {
     "Answers to the most common questions about our products and services.",
   "nav.mediaCenter.description":
     "News, official releases, and the latest updates from Wedison.",
+  "nav.articles": "Articles",
+  "nav.articles.description":
+    "Guides and tips on electric motorcycles and SuperCharge.",
   "nav.ojol.description":
     "Electric motorcycle rental for ride-hailing drivers, from 50K per day.",
   "nav.showroom": "Showroom",
@@ -662,7 +688,7 @@ export const en = {
 
   // edpower
   "edpower.productPage.hero.imageAlt":
-    " Full body of EdPower from a three-quarter front angle, showcasing its robust, maxi-scooter design and premium features.",
+    "Navy EdPower parked outside a light stone building",
   "edpower.productPage.hero.title": "EDPOWER",
   "edpower.productPage.hero.description": "The Future of Electric Riding",
   "edpower.productPage.hero.ctaPrimary": "Pesan Sekarang",
@@ -682,14 +708,14 @@ export const en = {
   "edpower.productPage.techSpecs3.desc": "Top Speed",
 
   "edpower.productPage.productOverview.imageAlt":
-    "EdPower from a dramatic side profile, emphasizing its wide seat, bold stance, and tech-forward look.",
+    "EdPower in side profile, showing the wide seat and long body",
   "edpower.productPage.productOverview.title":
     "Flagship Power, Unrivaled Comfort.",
   "edpower.productPage.productOverview.description":
     "EdPower is the largest motorcycle in the Wedison range. The saddle is wide, the riding position is relaxed, and range reaches 200 km on a single charge. The display pairs with your phone, the underseat compartment holds two helmets, and there is power in reserve for trips beyond the city.",
 
   "edpower.productPage.productHighlight1.imageAlt":
-    "Cockpit view showcasing the large TFT display with Apple CarPlay & Android Auto interface",
+    "EdPower cockpit with its TFT display and handlebar controls",
   "edpower.productPage.productHighlight1.title":
     "Wireless Apple CarPlay & Android Auto",
   "edpower.productPage.productHighlight1.description":
@@ -839,7 +865,7 @@ export const en = {
 
   // ====
 
-  "victory.productPage.hero.imageAlt": "Gray Victory",
+  "victory.productPage.hero.imageAlt": "Gray Victory parked in a modern urban courtyard",
   "victory.productPage.hero.title": "VICTORY",
   "victory.productPage.hero.description":
     "Conquer the streets with style and performance.",
@@ -875,13 +901,13 @@ export const en = {
     "An aerodynamic body with defined lines and angular LED lighting makes Victory easy to identify, even among traffic at the lights.",
 
   "victory.productPage.productHighlight2.imageAlt":
-    "Front three-quarter view showing wide tire profile and suspension",
+    "Close-up of the Victory rear tire and suspension",
   "victory.productPage.productHighlight2.title": "Steady on Rough Roads",
   "victory.productPage.productHighlight2.description":
     "Wide, high-grip tires and hydraulic suspension keep Victory settled, whether the surface is smooth or heavily potholed.",
 
   "victory.productPage.productHighlight3.imageAlt":
-    "Close-up of SuperCharge port with Wedison branding",
+    "Open Victory SuperCharge port on the left inner panel",
   "victory.productPage.productHighlight3.title": "SuperCharge Ready",
   "victory.productPage.productHighlight3.description":
     "Charge from 15% to 95% in 15 minutes at a SuperCharge station, or charge at home when time allows.",
@@ -1150,7 +1176,7 @@ export const en = {
   // "athena.color.description":
   //   "Pick your favorite Athena color and see it in action.",
 
-  "athena.productPage.hero.imageAlt": "Pink Athena and Yellow Athena",
+  "athena.productPage.hero.imageAlt": "Olive green Athena parked in a covered café courtyard",
   "athena.productPage.hero.title": "ATHENA",
   "athena.productPage.hero.description": "Retro Style, Modern Power",
   "athena.productPage.hero.ctaPrimary": "Order Now",
@@ -1180,7 +1206,7 @@ export const en = {
     "Athena adopts the form of a classic European scooter and replaces the engine with an electric drivetrain. The result draws attention without generating noise. Range reaches 120 km on a charge, CBS disc brakes are fitted at both ends, and the suspension is hydraulic. Charge rapidly at a Wedison showroom, or gradually at home.",
 
   "athena.productPage.productHighlight1.imageAlt": "Head unit Athena",
-  "athena.productPage.productHighlight1.title": "Modern Digital Display",
+  "athena.productPage.productHighlight1.title": "Athena’s Digital Speedometer",
   "athena.productPage.productHighlight1.description":
     "The Athena LCD panel is bright and legible at a glance, even in daylight. It presents only the essentials, keeping your attention on the road.",
 
@@ -1270,7 +1296,7 @@ export const en = {
 
   // ===
 
-  "bees.productPage.hero.imageAlt": "Red Bees and White Bees",
+  "bees.productPage.hero.imageAlt": "White Bees parked in a sunlit residential courtyard",
   "bees.productPage.hero.title": "BEES",
   "bees.productPage.hero.description": "Affordable Mobility for Every Ride",
   "bees.productPage.hero.ctaPrimary": "Order Now",
@@ -1298,7 +1324,7 @@ export const en = {
     "The underseat compartment accommodates a backpack, a load of groceries, or a single full-face helmet. Generous for a motorcycle of this size.",
 
   "bees.productPage.productHighlight2.imageAlt": "Bees LED Display",
-  "bees.productPage.productHighlight2.title": "Digital LED Display",
+  "bees.productPage.productHighlight2.title": "Digital LED Speedometer",
   "bees.productPage.productHighlight2.description":
     "Speed, battery level, and distance are presented on a crisp LED display, readable at a single glance.",
 

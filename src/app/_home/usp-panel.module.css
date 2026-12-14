@@ -48,40 +48,11 @@
   background: var(--primary);
 }
 
-/* ---------- Angka odometer ---------- */
+/* ---------- Angka ---------- */
 .number {
   font-size: clamp(3rem, 5.4vw, 4.5rem);
   line-height: 1;
   letter-spacing: -0.03em;
-}
-.digit {
-  position: relative;
-  display: inline-block;
-  height: 1em;
-  /* clip vertikal saja: digit yang lebih lebar boleh sedikit melebar saat berputar */
-  overflow-x: visible;
-  overflow-y: clip;
-}
-.item[data-state] .digit {
-  /* tepi atas/bawah memudar saat berputar, seperti jendela odometer */
-  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent);
-  mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent);
-}
-.digitSizer {
-  visibility: hidden;
-}
-.strip {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  /* --to = indeks digit tujuan di strip 0-9,0-9 */
-  transform: translate(-50%, calc(var(--to) * -1em));
-}
-.strip > span {
-  height: 1em;
 }
 
 /* ---------- Instrumen ---------- */
@@ -118,9 +89,6 @@
 .item[data-state="armed"] .rule {
   transform: scaleX(0);
 }
-.item[data-state="armed"] .strip {
-  transform: translate(-50%, 0);
-}
 .item[data-state="armed"] .dialArc {
   stroke-dasharray: 0 60;
 }
@@ -144,9 +112,6 @@
 /* ================= ON: transisi ke keadaan akhir ================= */
 .item[data-state="on"] .rule {
   transition: transform 900ms var(--ease) var(--d);
-}
-.item[data-state="on"] .strip {
-  transition: transform 1500ms var(--ease) calc(var(--d) + 120ms + var(--k) * 90ms);
 }
 .item[data-state="on"] .dialArc {
   transition: stroke-dasharray 1200ms var(--ease) calc(var(--d) + 450ms);
@@ -178,7 +143,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .item[data-state] .rule,
-  .item[data-state] .strip,
   .item[data-state] .dialArc,
   .item[data-state] .dialHand,
   .item[data-state] .cell,

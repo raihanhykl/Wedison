@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/ui/button";
 import React from "react";
-import { ChevronDown, FileText, MapPin } from "lucide-react";
+import { ChevronDown, FileText } from "lucide-react";
 import PeekCarousel from "./peek";
 import { cn } from "@/lib/utils";
 import GetProductData from "../lib/product-data";
@@ -20,6 +20,7 @@ import { ColorPicker } from "./color-picker";
 import { hasPaints } from "@/lib/product-paints";
 import type { PublicPricing } from "@/lib/pricing/types";
 import { PRODUCTS, isProductId } from "@/lib/products/catalog";
+import hero from "./hero.module.css";
 
 type Props = {
   motorType: string;
@@ -35,6 +36,8 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
   const meta = isProductId(motorType) ? PRODUCTS[motorType] : null;
   // Angka spesifikasi ditampilkan statis (tanpa animasi count-up).
   const techSpecs = product.techSpec.filter((spec) => spec.title !== "-");
+  // Sama dengan kondisi render <PricingSection> di bawah.
+  const hasPricing = Boolean(pricing && isProductId(motorType));
 
   const kicker =
     language === "id" ? "Motor Listrik Wedison" : "Wedison Electric";
@@ -42,52 +45,59 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
   return (
     <div>
       {/* ============ HERO ============ */}
-      <section className="relative h-[100svh] w-full overflow-hidden">
-        {/* LCP: art direction lewat <picture> (mobile/desktop dipilih browser saat parse HTML,
-            bukan setelah hydration) + fetchpriority=high. */}
+      <section
+        className={cn("relative h-[100svh] w-full overflow-hidden bg-forest-deep", hero.hero)}
+        data-model={motorType}
+        data-nav-tone="dark"
+      >
         <ArtDirectedImage
           desktop={product.hero.imageUrl}
           mobile={product.hero.imageUrlMobile}
+          desktopMedia="(min-width: 38rem) and (min-aspect-ratio: 4/3)"
           alt={product.hero.imageAlt}
           priority
-          className={cn("object-cover object-center", product.hero.className)}
+          className={cn("object-cover", hero.image)}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />
-        <div className="absolute inset-0 flex flex-col items-center justify-end pb-24 sm:pb-28">
-          <div className="main-container flex flex-col items-center text-center">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-white/75">
+        <div className={hero.shade} aria-hidden="true" />
+        <div className={hero.copy}>
+          <div className={hero.content} data-hero-copy>
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-white/90">
               {kicker}
             </p>
-            <h1 className="mt-4 text-balance text-5xl font-extrabold leading-[1.02] tracking-tight text-white sm:text-7xl lg:text-8xl">
+            <h1 className={cn("text-balance font-extrabold leading-[1.02] tracking-tight text-white", hero.title)}>
               {product.hero.title}
             </h1>
-            <p className="mt-4 max-w-[46ch] text-base text-white/85 sm:text-lg">
+            <p className="mt-2 max-w-[38ch] text-base leading-snug text-white/95 lg:text-lg">
               {product.hero.desc}
             </p>
-            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
-              {/* CTA utama: buka modal booking dengan tujuan "Test Ride" sudah terisi */}
-              <BookingTrigger asChild purpose="testRide" source="product-hero">
-                <Button
-                  size="lg"
-                  className="bg-white text-foreground hover:bg-white/90"
-                >
-                  {t("btn.testRide.product")}
+            <div className={hero.actions}>
+              {/* "Beli Sekarang" membawa ke section Harga (harga, skema, chat sales). Tanpa data
+                  harga, section itu tidak dirender, jadi tombol membuka form konsultasi produk. */}
+              {hasPricing ? (
+                <Button asChild size="lg" className="bg-white text-foreground hover:bg-white/90">
+                  <a href="#harga">{t("btn.buy.product")}</a>
                 </Button>
-              </BookingTrigger>
+              ) : (
+                <BookingTrigger asChild purpose="consultation" source="product-hero">
+                  <Button size="lg" className="bg-white text-foreground hover:bg-white/90">
+                    {t("btn.buy.product")}
+                  </Button>
+                </BookingTrigger>
+              )}
               <Button
                 asChild
                 size="lg"
-                className="border border-white/40 bg-white/10 text-white hover:bg-white/20"
+                className="border border-white/60 bg-black/25 text-white hover:bg-white/20"
               >
-                <LocaleLink href="/showroom">
-                  {/* <MapPin className="h-4 w-4" /> */}
-                  {t("btn.findShowroom")}
-                </LocaleLink>
+                <LocaleLink href="/showroom">{t("btn.findShowroom")}</LocaleLink>
               </Button>
             </div>
           </div>
         </div>
-        <ChevronDown className="absolute bottom-8 left-1/2 h-6 w-6 -translate-x-1/2 animate-float text-white/70" />
+        <ChevronDown
+          aria-hidden="true"
+          className={cn("absolute bottom-4 left-1/2 h-5 w-5 -translate-x-1/2 animate-float text-white/75", hero.arrow)}
+        />
       </section>
 
       {/* ============ STICKY SUB-NAV ============ */}

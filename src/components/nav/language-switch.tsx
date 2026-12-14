@@ -19,7 +19,7 @@ import { useLanguage } from "@/app/lib/language-context";
  * Halaman dengan slug berbeda per bahasa (artikel CMS) mendeklarasikan URL terjemahan lewat
  * <link rel="alternate" hreflang> di <head>. Setelah mount, tautan memakai URL itu agar
  * tidak mendarat di slug yang salah. Tanpa JS, halaman artikel sendiri me-redirect slug
- * locale lain ke terjemahannya (lihat media-center/articles/[slug]/page.tsx).
+ * locale lain ke terjemahannya (lihat articles/[slug]/page.tsx).
  */
 export default function LanguageSwitch({
   size = "md",

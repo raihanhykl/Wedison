@@ -17,7 +17,7 @@ browser ──/admin/*──▶ Next.js (:3000) ──rewrite /api/*──▶ Ex
   2. Next.js: `fetch(..., { next: { revalidate, tags } })` di `src/lib/cms/api.ts` (ISR).
   3. On-demand: setiap write admin → `invalidate(tags)` → `POST {FRONTEND_URL}/api/revalidate` → `revalidateTag`.
 - **Modul SuperCharge (admin)**: `/admin/supercharge/stations` — tabel + filter (status, tier, provinsi, tampil/tersembunyi, pencarian), tambah/edit lewat sheet (`station-form.tsx`) dengan pemilih koordinat MapLibre (`station-map-picker.tsx`, style peta sama dengan halaman publik), fasilitas (kunci = kamus `supercharge.locator.amenity.*`), foto dari Media Library (folder `stations`), aksi baris & massal (ubah status, tampil/sembunyikan, hapus — hapus hanya ADMIN). Setiap perubahan meng-invalidate cache `stations` sehingga peta publik langsung segar.
-- **Halaman publik yang sudah memakai CMS**: `/media-center` (artikel, liputan pers, Instagram), `/media-center/news/[slug]`, `/media-center/articles/[slug]` (baru), `/super-charge/locations`. Semua fail-soft ke data statis lama bila backend kosong/mati.
+- **Halaman publik yang sudah memakai CMS**: `/media-center` (liputan pers, Instagram), `/media-center/news/[slug]`, `/articles` dan `/articles/[slug]` (dipindah dari `/media-center/articles/` pada Des 2026; URL lama 301 lewat `next.config.ts`), `/super-charge/locations`. Semua fail-soft ke data statis lama bila backend kosong/mati.
 
 ## Setup lokal (tanpa Docker)
 

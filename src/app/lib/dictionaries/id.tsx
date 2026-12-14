@@ -13,6 +13,29 @@ import {
 } from "@/components/ui/alert-dialog";
 
 export const id = {
+  // Product highlight cards shared by models with the same feature.
+  "productPage.highlights.speedometer.title": "Speedometer digital",
+  "productPage.highlights.speedometer.description": "Pantau kecepatan dan informasi berkendara pada panel di tengah setang.",
+  "productPage.highlights.speedometer.imageAlt": "Tampilan dekat speedometer digital",
+  "productPage.highlights.regenerative-braking.title": "Pengereman regeneratif",
+  "productPage.highlights.regenerative-braking.description": "Saat laju berkurang, motor listrik dapat mengubah sebagian energi gerak menjadi listrik yang dialirkan kembali ke baterai.",
+  "productPage.highlights.regenerative-braking.imageAlt": "Detail motor listrik di roda belakang",
+  "productPage.highlights.disc-brakes.title": "Rem cakram depan dan belakang",
+  "productPage.highlights.disc-brakes.description": "Rem cakram tersedia di kedua roda untuk mengendalikan laju saat berkendara di kota.",
+  "productPage.highlights.disc-brakes.imageAlt": "Detail cakram rem dan kaliper",
+  "productPage.highlights.combined-brakes.title": "Rem cakram dengan CBS",
+  "productPage.highlights.combined-brakes.description": "Combined Braking System membantu membagi gaya pengereman antara roda depan dan belakang.",
+  "productPage.highlights.combined-brakes.imageAlt": "Detail rem cakram depan",
+  "productPage.highlights.rear-suspension.title": "Suspensi belakang",
+  "productPage.highlights.rear-suspension.description": "Peredam kejut belakang membantu meredam benturan saat melewati sambungan jalan dan permukaan yang tidak rata.",
+  "productPage.highlights.rear-suspension.imageAlt": "Detail peredam kejut belakang",
+  "productPage.highlights.underseat-storage.title": "Penyimpanan di bawah jok",
+  "productPage.highlights.underseat-storage.description": "Buka jok untuk menyimpan perlengkapan harian seperti sarung tangan atau jas hujan lipat.",
+  "productPage.highlights.underseat-storage.imageAlt": "Bagasi bawah jok terbuka",
+  "productPage.highlights.passenger-backrest.title": "Sandaran penumpang",
+  "productPage.highlights.passenger-backrest.description": "Sandaran di belakang jok memberi penumpang tumpuan tambahan sepanjang perjalanan.",
+  "productPage.highlights.passenger-backrest.imageAlt": "Detail sandaran penumpang",
+
   //SEO Landing
   "landing.title": "Wedison - Motor Listrik dan Pengisian SuperCharge",
   "landing.description":
@@ -40,7 +63,7 @@ export const id = {
   // buttons
   "btn.learn.more": "Pelajari Lebih Lanjut",
   "btn.see.brochure": "Lihat Brosur",
-  "btn.testRide.product": "Jadwalkan Test Ride",
+  "btn.buy.product": "Beli Sekarang",
   "btn.testRide.short": "Jadwalkan Test Ride",
   "btn.findShowroom": "Cari Showroom Terdekat",
   "product.brochure.title": "Brosur Wedison",
@@ -135,6 +158,9 @@ export const id = {
     "Jawaban untuk pertanyaan yang paling sering diajukan tentang produk dan layanan kami.",
   "nav.mediaCenter.description":
     "Berita, siaran pers, dan kabar terbaru dari Wedison.",
+  "nav.articles": "Artikel",
+  "nav.articles.description":
+    "Panduan dan tips seputar motor listrik dan SuperCharge.",
   "nav.ojol.description":
     "Program sewa motor listrik untuk mitra pengemudi ojek online. Mulai Rp50 ribu per hari.",
   "nav.showroom": "Showroom",
@@ -657,7 +683,7 @@ export const id = {
 
   // edpower
   "edpower.productPage.hero.imageAlt":
-    "Tampilan penuh EdPower dari sudut depan tiga perempat, menonjolkan desain maxi-scooter yang kokoh dan fitur premiumnya.",
+    "EdPower biru navy terparkir di depan bangunan batu terang",
   "edpower.productPage.hero.title": "EDPOWER",
   "edpower.productPage.hero.description": "Masa Depan Berkendara Listrik",
   "edpower.productPage.hero.ctaPrimary": "Pesan Sekarang",
@@ -677,14 +703,14 @@ export const id = {
   "edpower.productPage.techSpecs3.desc": "Kecepatan Maksimum",
 
   "edpower.productPage.productOverview.imageAlt":
-    "Tampilan samping dramatis EdPower, menonjolkan jok lebar, posisi berkendara kokoh, dan tampilan futuristik.",
+    "Tampilan samping EdPower yang memperlihatkan jok lebar dan bodi panjang",
   "edpower.productPage.productOverview.title":
     "Bertenaga, Lapang, dan Siap Menempuh Jarak Jauh",
   "edpower.productPage.productOverview.description":
     "EdPower adalah model terbesar di jajaran Wedison. Joknya lapang, posisi berkendaranya rileks, dan jarak tempuhnya mencapai 200 km dalam sekali pengisian. Layarnya terhubung dengan ponsel, bagasinya menampung dua helm, dan tenaganya tetap nyaman hingga ke luar kota.",
 
   "edpower.productPage.productHighlight1.imageAlt":
-    "Tampilan kokpit menampilkan layar TFT besar dengan antarmuka Apple CarPlay & Android Auto",
+    "Layar TFT dan kontrol setang di kokpit EdPower",
   "edpower.productPage.productHighlight1.title":
     "Wireless Apple CarPlay & Android Auto",
   "edpower.productPage.productHighlight1.description":
@@ -832,7 +858,7 @@ export const id = {
 
   // ===
 
-  "victory.productPage.hero.imageAlt": "Victory Abu-Abu",
+  "victory.productPage.hero.imageAlt": "Victory abu-abu terparkir di pelataran perkotaan",
   "victory.productPage.hero.title": "VICTORY",
   "victory.productPage.hero.description":
     "Sporty dan lincah untuk jalanan kota.",
@@ -869,14 +895,14 @@ export const id = {
     "Bodi aerodinamis dengan garis tegas dan lampu LED bersudut tajam. Victory mudah dikenali, bahkan di antrean lampu merah.",
 
   "victory.productPage.productHighlight2.imageAlt":
-    "Tampilan tiga perempat depan menunjukkan ban lebar dan suspensi",
+    "Detail ban belakang dan suspensi Victory",
   "victory.productPage.productHighlight2.title":
     "Stabil di Berbagai Kondisi Jalan",
   "victory.productPage.productHighlight2.description":
     "Ban lebar dengan cengkeraman kuat dan suspensi hidrolik menjaga Victory tetap mantap, di aspal mulus maupun jalan berlubang.",
 
   "victory.productPage.productHighlight3.imageAlt":
-    "Tampilan dekat port SuperCharge dengan branding Wedison",
+    "Port SuperCharge Victory yang terbuka di panel dalam kiri",
   "victory.productPage.productHighlight3.title": "Siap SuperCharge",
   "victory.productPage.productHighlight3.description":
     "Isi daya dari 15% ke 95% dalam 15 menit di SuperCharge, atau colokkan di rumah saat Anda tidak sedang terburu-buru.",
@@ -1147,7 +1173,7 @@ export const id = {
   // "athena.color.description":
   //   "Pilih warna Athena favoritmu dan lihat tampilannya.",
 
-  "athena.productPage.hero.imageAlt": "Athena Pink dan Athena Kuning",
+  "athena.productPage.hero.imageAlt": "Athena hijau terparkir di halaman kafe beratap",
   "athena.productPage.hero.title": "ATHENA",
   "athena.productPage.hero.description": "Gaya Klasik, Tenaga Masa Kini",
   "athena.productPage.hero.ctaPrimary": "Pesan Sekarang",
@@ -1178,9 +1204,9 @@ export const id = {
     "Athena mengambil siluet skuter Eropa klasik dan menggantikan mesinnya dengan penggerak listrik. Hasilnya, motor yang menarik perhatian tanpa suara bising. Jarak tempuhnya hingga 120 km dalam sekali pengisian, dengan rem cakram CBS di kedua roda dan suspensi hidrolik. Isi daya cepat di showroom Wedison, atau perlahan di rumah.",
 
   "athena.productPage.productHighlight1.imageAlt": "Head unit Athena",
-  "athena.productPage.productHighlight1.title": "Layar Digital yang Jernih",
+  "athena.productPage.productHighlight1.title": "Speedometer Digital Athena",
   "athena.productPage.productHighlight1.description":
-    "Panel LCD Athena terang dan mudah dibaca sekilas, bahkan di bawah terik siang. Informasinya secukupnya, sehingga fokus Anda tetap ke jalan.",
+    "Kecepatan dan informasi berkendara tampil di panel LCD Athena, mudah dibaca sekilas saat di jalan.",
 
   "athena.productPage.productHighlight2.imageAlt": "Athena SuperCharge",
   "athena.productPage.productHighlight2.title": "SuperCharge",
@@ -1271,7 +1297,7 @@ export const id = {
 
   // ===
 
-  "bees.productPage.hero.imageAlt": "Bees Merah dan Bees Putih",
+  "bees.productPage.hero.imageAlt": "Bees putih terparkir di halaman rumah yang terang",
   "bees.productPage.hero.title": "BEES",
   "bees.productPage.hero.description":
     "Mobilitas Terjangkau untuk Setiap Perjalanan",
@@ -1300,7 +1326,7 @@ export const id = {
     "Bagasi bawah jok Bees menampung ransel, belanjaan, atau satu helm full-face. Cukup lega untuk motor seringkas ini.",
 
   "bees.productPage.productHighlight2.imageAlt": "Tampilan LED Bees",
-  "bees.productPage.productHighlight2.title": "Panel Instrumen LED",
+  "bees.productPage.productHighlight2.title": "Speedometer LED Digital",
   "bees.productPage.productHighlight2.description":
     "Kecepatan, sisa baterai, dan jarak tempuh tampil jelas di layar LED. Sekali lirik, semua informasi terbaca.",
 
