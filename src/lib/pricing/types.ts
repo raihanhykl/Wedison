@@ -83,8 +83,6 @@ export type PricingSettings = {
   };
 };
 
-export type FinancingPartner = "WOM" | "AEON";
-
 export type FinancingRow = {
   downPayment: number;
   promoDownPayment?: number | null;
@@ -95,7 +93,8 @@ export type FinancingRow = {
 
 export type ConsumerFinancing = {
   region: string;
-  partner: FinancingPartner;
+  partner: string;
+  partnerName?: string;
   model: ProductId;
   variant: Variant;
   otrPrice: number;

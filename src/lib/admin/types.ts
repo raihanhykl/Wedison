@@ -1,6 +1,6 @@
 import type { Audited } from "@/components/admin/audit";
 import type { ProductId } from "@/lib/products/catalog";
-import type { FinancingPartner, FinancingRow } from "@/lib/pricing/types";
+import type { FinancingRow } from "@/lib/pricing/types";
 
 /** createdAt / updatedAt / createdById / updatedById + resolved createdBy / updatedBy (admin API). */
 export type AuditFields = Audited;
@@ -381,15 +381,26 @@ export type PricingSettings = {
   referral: { enabled: boolean; amount: number; regionSlugs: string[]; titleId: string; titleEn: string; descriptionId: string; descriptionEn: string };
 };
 export type AdminConsumerFinancing = AuditFields & {
-  id: string; regionId: string; partner: FinancingPartner; model: PricingModel; variant: PricingVariant;
+  id: string; regionId: string; partnerId: string; model: PricingModel; variant: PricingVariant;
   otrPrice: number; tenors: number[]; rows: FinancingRow[]; isActive: boolean;
   noteId: string | null; noteEn: string | null; termsId: string | null; termsEn: string | null;
   updatedAt: string;
 };
-export type PricingData = { regions: PriceRegion[]; schemes: PricingScheme[]; entries: PriceEntry[]; terms: PricingTerms[]; settings: PricingSettings; settingsMeta: AuditFields | null; consumerFinancing?: AdminConsumerFinancing[] };
+export type AdminFinancingPartner = AuditFields & { id: string; name: string; isActive: boolean };
+export type PricingData = { regions: PriceRegion[]; schemes: PricingScheme[]; entries: PriceEntry[]; terms: PricingTerms[]; settings: PricingSettings; settingsMeta: AuditFields | null; consumerFinancing: AdminConsumerFinancing[]; financingPartners: AdminFinancingPartner[] };
 
 export const PRICING_MODEL_LABEL: Record<PricingModel, string> = { BEES: "Bees", BEES_PRO: "Bees Pro", ATHENA: "Athena", VICTORY: "Victory", TANK: "Tank", EDPOWER: "EdPower" };
 export const PRICING_VARIANT_LABEL: Record<PricingVariant, string> = { SINGLE: "Single variant", REGULAR: "Regular battery", EXTENDED: "Extended battery" };
+export const PRICING_MODEL_VARIANTS: { model: PricingModel; variant: PricingVariant }[] = [
+  { model: "BEES", variant: "SINGLE" },
+  { model: "BEES_PRO", variant: "SINGLE" },
+  { model: "ATHENA", variant: "REGULAR" },
+  { model: "ATHENA", variant: "EXTENDED" },
+  { model: "VICTORY", variant: "REGULAR" },
+  { model: "VICTORY", variant: "EXTENDED" },
+  { model: "TANK", variant: "SINGLE" },
+  { model: "EDPOWER", variant: "SINGLE" },
+];
 export const PRICING_KIND_LABEL: Record<PricingKind, string> = { PURCHASE: "Cash", RENT_TO_OWN: "Rent To Own", RENTAL: "Rental", B2B_CREDIT: "B2B credit (installments)", BAAS: "Battery as a Service" };
 export const PRICING_AUDIENCE_LABEL: Record<PricingAudience, string> = { ALL: "Everyone", OJOL: "Ojol drivers", B2B: "Business (B2B)" };
 /** Kolom angka yang relevan per jenis skema (urutan = urutan kolom di tabel admin). */

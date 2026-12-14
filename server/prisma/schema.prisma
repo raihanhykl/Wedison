@@ -456,9 +456,17 @@ model PriceEntry {
   @@index([updatedById])
 }
 
-enum FinancingPartner {
-  WOM
-  AEON
+model FinancingPartner {
+  id          String   @id @default(cuid())
+  name        String
+  nameKey     String   @unique
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  createdById String?
+  updatedById String?
+
+  plans ConsumerFinancing[]
 }
 
 /// Consumer installment quotes supplied by a financing partner. Each row matches one DP
@@ -467,7 +475,8 @@ model ConsumerFinancing {
   id         String           @id @default(cuid())
   regionId   String
   region     PriceRegion      @relation(fields: [regionId], references: [id], onDelete: Cascade)
-  partner    FinancingPartner
+  partnerId  String
+  partner    FinancingPartner @relation(fields: [partnerId], references: [id], onDelete: Restrict)
   model      ProductModel
   variant    BatteryVariant
   otrPrice   Int
@@ -483,7 +492,8 @@ model ConsumerFinancing {
   createdById String?
   updatedById String?
 
-  @@unique([regionId, partner, model, variant])
+  @@unique([regionId, partnerId, model, variant])
+  @@index([partnerId])
 }
 
 /// Bonus per unit, S&K, mitra pembiayaan, dan masa berlaku per wilayah × skema.

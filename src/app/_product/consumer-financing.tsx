@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { FINANCING_PARTNER_NAMES } from "@/lib/pricing/financing";
+import { financingPartnerName } from "@/lib/pricing/financing";
 import { pick, rupiah, variantLabel } from "@/lib/pricing/select";
 import type { Locale } from "@/lib/pricing/select";
-import type { ConsumerFinancing, FinancingPartner, PricingRegion } from "@/lib/pricing/types";
+import type { ConsumerFinancing, PricingRegion } from "@/lib/pricing/types";
 import { fill, PricingActions, PricingDetails, PricingSelect, type Translate } from "./pricing-controls";
 
 export function ConsumerFinancingQuote({ plans, region, name, locale, t }: {
@@ -14,17 +14,18 @@ export function ConsumerFinancingQuote({ plans, region, name, locale, t }: {
   locale: Locale;
   t: Translate;
 }) {
-  const [partner, setPartner] = useState<FinancingPartner>(plans[0].partner);
+  const [chosenPartner, setPartner] = useState(plans[0].partner);
   const [variant, setVariant] = useState(plans[0].variant);
-  const partners = [...new Set(plans.map((plan) => plan.partner))];
+  const partners = new Map(plans.map((plan) => [plan.partner, financingPartnerName(plan)]));
+  const partner = partners.has(chosenPartner) ? chosenPartner : plans[0].partner;
   const partnerPlans = plans.filter((plan) => plan.partner === partner);
   const plan = partnerPlans.find((option) => option.variant === variant) ?? partnerPlans[0];
 
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 gap-3 min-[375px]:grid-cols-2">
-        <PricingSelect label={t("pricing.financing.partner")} value={partner} onChange={(value) => setPartner(value as FinancingPartner)}>
-          {partners.map((id) => <option key={id} value={id}>{FINANCING_PARTNER_NAMES[id]}</option>)}
+        <PricingSelect label={t("pricing.financing.partner")} value={partner} onChange={setPartner}>
+          {[...partners].map(([id, name]) => <option key={id} value={id}>{name}</option>)}
         </PricingSelect>
         {partnerPlans.length > 1 && (
           <PricingSelect label={t("pricing.financing.variant")} value={plan.variant} onChange={(value) => setVariant(value as ConsumerFinancing["variant"])}>
@@ -57,7 +58,7 @@ function FinancingEstimate({ plan, region, name, locale, t, showVariant }: {
   const terms = pick(plan.terms, locale);
   const variantName = plan.variant === "single" ? name : `${name} – ${variantLabel(plan.variant, locale)}`;
   const wa = fill(t("pricing.financing.whatsapp"), {
-    model: variantName, partner: FINANCING_PARTNER_NAMES[plan.partner], region: pick(region.name, locale),
+    model: variantName, partner: financingPartnerName(plan), region: pick(region.name, locale),
     dp: price(payment), term: duration(months), amount: price(amount),
   });
 

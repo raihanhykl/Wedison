@@ -1,73 +1,75 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Loader2, Plus, Save, Trash2, X } from "lucide-react";
+import { Copy, Loader2, Plus, Save, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { AuditLine } from "@/components/admin/audit";
 import { useCan } from "@/components/admin/providers";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { api, errorMessage } from "@/lib/admin/api";
 import {
-  PRICING_MODEL_LABEL, PRICING_VARIANT_LABEL,
+  PRICING_MODEL_LABEL, PRICING_MODEL_VARIANTS, PRICING_VARIANT_LABEL,
   type AdminConsumerFinancing, type PricingData, type PricingModel, type PricingVariant,
 } from "@/lib/admin/types";
-import { FINANCING_PARTNER_NAMES } from "@/lib/pricing/financing";
-import type { FinancingPartner } from "@/lib/pricing/types";
+import { CopyFinancingDialog } from "./copy-financing-dialog";
+import { FinancingSelect } from "./financing-select";
 
-type Scope = Pick<AdminConsumerFinancing, "regionId" | "partner" | "model" | "variant">;
+type Scope = Pick<AdminConsumerFinancing, "regionId" | "partnerId" | "model" | "variant">;
 const MODELS = Object.keys(PRICING_MODEL_LABEL) as PricingModel[];
-const PARTNERS = Object.keys(FINANCING_PARTNER_NAMES) as FinancingPartner[];
-const VARIANTS: PricingVariant[] = ["REGULAR", "EXTENDED"];
-const variantsFor = (model: PricingModel): PricingVariant[] => model === "ATHENA" || model === "VICTORY" ? VARIANTS : ["SINGLE"];
 
-export function ConsumerFinancingPanel({ data }: { data: PricingData }) {
+export function ConsumerFinancingPanel({ data, onManagePartners }: { data: PricingData; onManagePartners: () => void }) {
+  const { write } = useCan("pricing");
   const [regionId, setRegion] = useState(() => (data.regions.find((r) => r.isDefault) ?? data.regions[0])?.id ?? "");
-  const [partner, setPartner] = useState<FinancingPartner>("WOM");
+  const [partnerId, setPartner] = useState("");
   const [model, setModel] = useState<PricingModel>("BEES");
   const [battery, setBattery] = useState<PricingVariant>("REGULAR");
+  const [showCopy, setShowCopy] = useState(false);
   const region = data.regions.find((r) => r.id === regionId) ?? data.regions[0];
   if (!region) return <p className="text-sm text-muted-foreground">Add a pricing region first.</p>;
 
-  const variants = variantsFor(model);
+  const variants = PRICING_MODEL_VARIANTS.filter((item) => item.model === model).map((item) => item.variant);
   const variant = variants.includes(battery) ? battery : variants[0];
-  const scope = { regionId: region.id, partner, model, variant };
-  const saved = data.consumerFinancing?.find((plan) => plan.regionId === region.id && plan.partner === partner && plan.model === model && plan.variant === variant);
+  const matchingPlans = data.consumerFinancing.filter((plan) => plan.regionId === region.id && plan.model === model && plan.variant === variant);
+  const partners = data.financingPartners ?? [];
+  const partner = partners.find((item) => item.id === partnerId)
+    ?? partners.find((item) => item.isActive && matchingPlans.some((plan) => plan.partnerId === item.id))
+    ?? partners.find((item) => matchingPlans.some((plan) => plan.partnerId === item.id))
+    ?? partners.find((item) => item.isActive)
+    ?? partners[0];
+  if (!partner) return <Button variant="outline" onClick={onManagePartners}>Manage financing partners</Button>;
+
+  const scope = { regionId: region.id, partnerId: partner.id, model, variant };
+  const saved = matchingPlans.find((plan) => plan.partnerId === partner.id);
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <ScopeSelect label="Region" value={region.id} onChange={setRegion}>
-          {data.regions.map((r) => <option key={r.id} value={r.id}>{r.nameId}{!r.isActive ? " (hidden)" : ""}</option>)}
-        </ScopeSelect>
-        <ScopeSelect label="Financing partner" value={partner} onChange={(v) => setPartner(v as FinancingPartner)}>
-          {PARTNERS.map((id) => <option key={id} value={id}>{FINANCING_PARTNER_NAMES[id]}</option>)}
-        </ScopeSelect>
-        <ScopeSelect label="Model" value={model} onChange={(v) => setModel(v as PricingModel)}>
-          {MODELS.map((id) => <option key={id} value={id}>{PRICING_MODEL_LABEL[id]}</option>)}
-        </ScopeSelect>
-        <ScopeSelect label="Variant" value={variant} onChange={(v) => setBattery(v as PricingVariant)}>
-          {variants.map((id) => <option key={id} value={id}>{PRICING_VARIANT_LABEL[id]}</option>)}
-        </ScopeSelect>
+      <div className="flex flex-wrap items-center gap-2">
+        {write && (
+          <Button variant="outline" disabled={data.consumerFinancing.length === 0} onClick={() => setShowCopy(true)}><Copy /> Copy schemes</Button>
+        )}
+        <Button variant="ghost" onClick={onManagePartners}>Manage financing partners</Button>
       </div>
-      <FinancingEditor key={`${region.id}-${partner}-${model}-${variant}-${saved?.updatedAt ?? ""}`} scope={scope} saved={saved} />
-    </div>
-  );
-}
-
-function ScopeSelect({ label, value, onChange, children }: {
-  label: string; value: string; onChange: (value: string) => void; children: React.ReactNode;
-}) {
-  const id = useId();
-  return (
-    <div className="grid min-w-0 gap-1.5 text-sm font-medium">
-      <label htmlFor={id}>{label}</label>
-      <select id={id} className="h-10 min-w-0 rounded-md border border-input bg-background px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring" value={value} onChange={(e) => onChange(e.target.value)}>
-        {children}
-      </select>
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <FinancingSelect label="Region" value={region.id} onChange={setRegion}>
+          {data.regions.map((r) => <option key={r.id} value={r.id}>{r.nameId}{!r.isActive ? " (hidden)" : ""}</option>)}
+        </FinancingSelect>
+        <FinancingSelect label="Financing partner" value={partner.id} onChange={setPartner}>
+          {partners.map((item) => <option key={item.id} value={item.id}>{item.name}{!item.isActive ? " (hidden)" : ""}</option>)}
+        </FinancingSelect>
+        <FinancingSelect label="Model" value={model} onChange={(v) => setModel(v as PricingModel)}>
+          {MODELS.map((id) => <option key={id} value={id}>{PRICING_MODEL_LABEL[id]}</option>)}
+        </FinancingSelect>
+        <FinancingSelect label="Variant" value={variant} onChange={(v) => setBattery(v as PricingVariant)}>
+          {variants.map((id) => <option key={id} value={id}>{PRICING_VARIANT_LABEL[id]}</option>)}
+        </FinancingSelect>
+      </div>
+      <FinancingEditor key={`${region.id}-${partner.id}-${model}-${variant}-${saved?.updatedAt ?? ""}`} scope={scope} saved={saved} />
+      {showCopy && <CopyFinancingDialog data={data} initialRegion={region.id} initialSchemeId={saved?.id} onClose={() => setShowCopy(false)} />}
     </div>
   );
 }
@@ -96,7 +98,7 @@ function FinancingEditor({ scope, saved }: { scope: Scope; saved?: AdminConsumer
   const client = useQueryClient();
   const { write } = useCan("pricing");
   const [initial] = useState(() => {
-    const tenors = saved?.tenors.map(String) ?? (scope.partner === "WOM" ? ["12", "18", "24", "30", "36"] : ["6", "12", "15", "18", "24"]);
+    const tenors = saved?.tenors.map(String) ?? ["12"];
     return {
       otrPrice: asInput(saved?.otrPrice),
       isActive: saved?.isActive ?? true,
@@ -110,6 +112,8 @@ function FinancingEditor({ scope, saved }: { scope: Scope; saved?: AdminConsumer
     };
   });
   const [draft, setDraft] = useState(initial);
+  const [showPromo, setShowPromo] = useState(() => initial.rows.some((row) => row.promoDownPayment || row.payableDownPayment));
+  const [showPercent, setShowPercent] = useState(() => initial.rows.some((row) => row.downPaymentPercent));
   const dirty = JSON.stringify(draft) !== JSON.stringify(initial);
   const save = useMutation({
     mutationFn: () => api<{ data: AdminConsumerFinancing }>("/admin/pricing/consumer-financing", {
@@ -128,7 +132,7 @@ function FinancingEditor({ scope, saved }: { scope: Scope; saved?: AdminConsumer
     }),
     onSuccess: ({ data }) => {
       client.setQueryData<PricingData>(["pricing"], (current) => current && ({
-        ...current, consumerFinancing: [...(current.consumerFinancing ?? []).filter((plan) => plan.id !== data.id), data],
+        ...current, consumerFinancing: [...current.consumerFinancing.filter((plan) => plan.id !== data.id), data],
       }));
       toast.success("Consumer financing saved");
     },
@@ -138,9 +142,6 @@ function FinancingEditor({ scope, saved }: { scope: Scope; saved?: AdminConsumer
   const set = (patch: Partial<typeof draft>) => setDraft((current) => ({ ...current, ...patch }));
   const updateRow = (index: number, patch: Partial<DraftRow>) =>
     set({ rows: draft.rows.map((row, i) => i === index ? { ...row, ...patch } : row) });
-  const aeon = scope.partner === "AEON";
-  const showPromo = aeon || draft.rows.some((row) => row.promoDownPayment || row.payableDownPayment);
-  const showPercent = !aeon || draft.rows.some((row) => row.downPaymentPercent);
 
   function changeTenor(index: number, value: string) {
     set({ tenors: draft.tenors.map((term, i) => i === index ? value : term) });
@@ -177,6 +178,14 @@ function FinancingEditor({ scope, saved }: { scope: Scope; saved?: AdminConsumer
         Enter amounts in rupiah and list tenors in ascending order.
         {showPromo && " Use the partner’s payable DP as quoted. An empty payable DP uses the original DP."}
       </p>
+      <div className="flex flex-wrap gap-x-5 gap-y-2">
+        <label className="flex items-center gap-2 text-sm">
+          <Checkbox checked={showPromo} onCheckedChange={(checked) => setShowPromo(checked === true)} /> Show promo DP columns
+        </label>
+        <label className="flex items-center gap-2 text-sm">
+          <Checkbox checked={showPercent} onCheckedChange={(checked) => setShowPercent(checked === true)} /> Show DP percentage column
+        </label>
+      </div>
       <div className="overflow-x-auto rounded-lg border border-border" tabIndex={0} role="region" aria-label="Installment rates">
         <table className="w-full text-left text-sm">
           <thead className="bg-muted/50 text-muted-foreground">

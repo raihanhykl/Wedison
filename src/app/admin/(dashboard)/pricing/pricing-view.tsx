@@ -20,24 +20,14 @@ import { useCan } from "@/components/admin/providers";
 import { api, errorMessage } from "@/lib/admin/api";
 import { cn } from "@/lib/utils";
 import {
-  PRICING_KIND_FIELDS, PRICING_KIND_LABEL, PRICING_MODEL_LABEL, PRICING_VARIANT_LABEL,
-  type PriceEntry, type PriceRegion, type PricingData, type PricingModel, type PricingSettings, type PricingVariant, type AuditFields } from "@/lib/admin/types";
+  PRICING_KIND_FIELDS, PRICING_KIND_LABEL, PRICING_MODEL_LABEL, PRICING_MODEL_VARIANTS, PRICING_VARIANT_LABEL,
+  type PriceEntry, type PriceRegion, type PricingData, type PricingSettings, type AuditFields } from "@/lib/admin/types";
 import { RegionsPanel, SchemesPanel } from "./pricing-catalog";
 import { ConsumerFinancingPanel } from "./consumer-financing-panel";
+import { FinancingPartnersPanel } from "./financing-partners-panel";
 import { AuditLine } from "@/components/admin/audit";
 import { ALL_PRODUCT_IDS, PRODUCTS } from "@/lib/products/catalog";
 
-/** Baris tetap di tabel harga: model × varian yang ada di line-up. */
-const ROWS: { model: PricingModel; variant: PricingVariant }[] = [
-  { model: "BEES", variant: "SINGLE" },
-  { model: "BEES_PRO", variant: "SINGLE" },
-  { model: "ATHENA", variant: "REGULAR" },
-  { model: "ATHENA", variant: "EXTENDED" },
-  { model: "VICTORY", variant: "REGULAR" },
-  { model: "VICTORY", variant: "EXTENDED" },
-  { model: "TANK", variant: "SINGLE" },
-  { model: "EDPOWER", variant: "SINGLE" },
-];
 /** Model yang halamannya belum publik: harga boleh diisi lebih dulu, tampil saat model diluncurkan. */
 const LAUNCHED_ENUMS = new Set<string>(ALL_PRODUCT_IDS.filter((id) => PRODUCTS[id].launched).map((id) => PRODUCTS[id].enumKey));
 const rowKey = (r: { model: string; variant: string }) => `${r.model}:${r.variant}`;
@@ -65,13 +55,15 @@ export function PricingView() {
           <TabsList className="h-auto flex-wrap">
             <TabsTrigger value="prices">Prices</TabsTrigger>
             <TabsTrigger value="consumer-financing">Consumer financing</TabsTrigger>
+            <TabsTrigger value="financing-partners">Financing partners</TabsTrigger>
             <TabsTrigger value="terms">Benefits & terms</TabsTrigger>
             <TabsTrigger value="schemes">Schemes <Badge variant="secondary" className="ml-1.5">{data.schemes.length}</Badge></TabsTrigger>
             <TabsTrigger value="regions">Regions <Badge variant="secondary" className="ml-1.5">{data.regions.length}</Badge></TabsTrigger>
             <TabsTrigger value="settings">SuperCharge & referral</TabsTrigger>
           </TabsList>
           <TabsContent value="prices" className="mt-4"><PricesPanel data={data} /></TabsContent>
-          <TabsContent value="consumer-financing" className="mt-4"><ConsumerFinancingPanel data={data} /></TabsContent>
+          <TabsContent value="consumer-financing" className="mt-4"><ConsumerFinancingPanel data={data} onManagePartners={() => setTab("financing-partners")} /></TabsContent>
+          <TabsContent value="financing-partners" className="mt-4"><FinancingPartnersPanel data={data} /></TabsContent>
           <TabsContent value="terms" className="mt-4"><TermsPanel data={data} /></TabsContent>
           <TabsContent value="schemes" className="mt-4"><SchemesPanel data={data} /></TabsContent>
           <TabsContent value="regions" className="mt-4"><RegionsPanel data={data} /></TabsContent>
@@ -132,7 +124,7 @@ function PricesPanel({ data }: { data: PricingData }) {
 
   const initial = useMemo<Draft>(() => {
     const d: Draft = {};
-    for (const r of ROWS) {
+    for (const r of PRICING_MODEL_VARIANTS) {
       const e = existing.find((x) => x.model === r.model && x.variant === r.variant);
       d[rowKey(r)] = {
         id: e?.id,
@@ -153,7 +145,7 @@ function PricesPanel({ data }: { data: PricingData }) {
 
   const save = useMutation({
     mutationFn: () => {
-      const rows = ROWS.flatMap((r) => {
+      const rows = PRICING_MODEL_VARIANTS.flatMap((r) => {
         const d = draft[rowKey(r)];
         const nums = Object.fromEntries(fields.map((f) => [f.key, parse(d.values[f.key] ?? "")]));
         const hasValue = Object.values(nums).some((n) => n != null);
@@ -208,7 +200,7 @@ function PricesPanel({ data }: { data: PricingData }) {
             </tr>
           </thead>
           <tbody>
-            {ROWS.map((r) => {
+            {PRICING_MODEL_VARIANTS.map((r) => {
               const key = rowKey(r);
               const d = draft[key];
               const entry = existing.find((e) => e.model === r.model && e.variant === r.variant);

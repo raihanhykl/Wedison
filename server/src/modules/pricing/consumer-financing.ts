@@ -15,11 +15,31 @@ const row = z.object({
   installments: z.array(positiveMoney).min(1).max(12),
 });
 
-export const consumerFinancingSchema = z.object({
-  regionId: z.string().min(1),
-  partner: z.enum(["WOM", "AEON"]),
-  model: MODEL,
-  variant: VARIANT,
+const id = z.string().min(1).max(64);
+const modelVariant = z.object({ model: MODEL, variant: VARIANT });
+const validVariant = ({ model, variant }: z.infer<typeof modelVariant>) =>
+  (model === "ATHENA" || model === "VICTORY") ? variant !== "SINGLE" : variant === "SINGLE";
+
+export const financingPartnerSchema = z.object({
+  name: z.string().trim().transform((name) => name.replace(/\s+/g, " ")).pipe(z.string().min(2).max(80)),
+  isActive: z.boolean(),
+});
+
+export const copyConsumerFinancingSchema = z.object({
+  regionId: id,
+  policy: z.enum(["skip", "replace"]),
+  copyNotes: z.boolean(),
+  copyTerms: z.boolean(),
+  targets: z.array(modelVariant.extend({
+    sourceId: id,
+    sourceUpdatedAt: z.string().datetime(),
+    targetUpdatedAt: z.string().datetime().nullable(),
+  }).refine(validVariant, { path: ["variant"], message: "Invalid battery variant for this model" })).min(1).max(200),
+});
+
+export const consumerFinancingSchema = modelVariant.extend({
+  regionId: id,
+  partnerId: id,
   otrPrice: positiveMoney,
   tenors: z.array(z.number().int().min(1).max(120)).min(1).max(12).refine(
     (terms) => terms.every((term, i) => i === 0 || term > terms[i - 1]),
@@ -32,8 +52,7 @@ export const consumerFinancingSchema = z.object({
   termsEn: z.string().trim().max(1500).nullable().default(null),
   isActive: z.boolean(),
 }).superRefine(({ model, variant, tenors, rows }, ctx) => {
-  const hasBatteryVariants = model === "ATHENA" || model === "VICTORY";
-  if (hasBatteryVariants === (variant === "SINGLE")) {
+  if (!validVariant({ model, variant })) {
     ctx.addIssue({ code: "custom", path: ["variant"], message: "Invalid battery variant for this model" });
   }
   const downPayments = new Set<number>();

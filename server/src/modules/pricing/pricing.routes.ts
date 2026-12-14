@@ -8,7 +8,8 @@ import { logActivity } from "../../lib/activity.js";
 import { settingMeta } from "../../lib/setting-meta.js";
 import { notFound, conflict, badRequest } from "../../lib/errors.js";
 import { getPricingSettings, pricingSettingsSchema, savePricingSettings } from "./pricing.settings.js";
-import { consumerFinancingSchema, MODEL, VARIANT } from "./consumer-financing.js";
+import { MODEL, VARIANT } from "./consumer-financing.js";
+import { consumerFinancingRouter } from "./consumer-financing.routes.js";
 
 /**
  * Modul Pricing — wilayah × skema × model × varian + S&K + pengaturan (tarif SuperCharge,
@@ -98,11 +99,12 @@ const bust = () => invalidate([CacheTags.pricing, CacheTags.dashboard]);
 
 export const pricingRouter = Router();
 pricingRouter.use(requireAuth, requireModule("pricing"));
+pricingRouter.use("/consumer-financing", consumerFinancingRouter);
 
 // Semua data untuk halaman admin dalam satu panggilan.
 pricingRouter.get("/", async (_req, res, next) => {
   try {
-    const [regions, schemes, entries, terms, settings, settingsMeta, consumerFinancing] = await Promise.all([
+    const [regions, schemes, entries, terms, settings, settingsMeta, consumerFinancing, financingPartners] = await Promise.all([
       prisma.priceRegion.findMany({ orderBy: [{ sortOrder: "asc" }, { nameId: "asc" }] }),
       prisma.pricingScheme.findMany({ orderBy: [{ sortOrder: "asc" }, { nameId: "asc" }] }),
       prisma.priceEntry.findMany({ orderBy: [{ model: "asc" }, { variant: "asc" }] }),
@@ -110,28 +112,9 @@ pricingRouter.get("/", async (_req, res, next) => {
       getPricingSettings(),
       settingMeta("pricing_settings"),
       prisma.consumerFinancing.findMany(),
+      prisma.financingPartner.findMany({ orderBy: [{ createdAt: "asc" }, { id: "desc" }], omit: { nameKey: true } }),
     ]);
-    res.json({ ok: true, data: { regions, schemes, entries, terms, settings, settingsMeta, consumerFinancing } });
-  } catch (e) {
-    next(e);
-  }
-});
-
-pricingRouter.put("/consumer-financing", requireWrite("pricing"), validate(consumerFinancingSchema), async (req, res, next) => {
-  try {
-    const { regionId, partner, model, variant, ...data } = getValidated<typeof consumerFinancingSchema>(req);
-    if (!await prisma.priceRegion.findUnique({ where: { id: regionId }, select: { id: true } })) {
-      throw notFound("Price region not found");
-    }
-    const key = { regionId, partner, model, variant };
-    const item = await prisma.consumerFinancing.upsert({
-      where: { regionId_partner_model_variant: key },
-      create: { ...key, ...data },
-      update: data,
-    });
-    bust();
-    logActivity(req, { action: "update", entity: "consumer_financing", entityId: item.id, summary: `Saved ${partner} financing for ${model} ${variant}`, meta: key });
-    res.json({ ok: true, data: item });
+    res.json({ ok: true, data: { regions, schemes, entries, terms, settings, settingsMeta, consumerFinancing, financingPartners } });
   } catch (e) {
     next(e);
   }
@@ -328,11 +311,16 @@ publicPricingRouter.get("/", async (_req, res, next) => {
       const [entries, terms, consumerFinancing] = await Promise.all([
         prisma.priceEntry.findMany({ where: { isActive: true, regionId: { in: regionIds }, schemeId: { in: schemeIds } }, orderBy: [{ model: "asc" }, { variant: "asc" }] }),
         prisma.pricingTerms.findMany({ where: { regionId: { in: regionIds }, schemeId: { in: schemeIds } } }),
-        prisma.consumerFinancing.findMany({ where: { isActive: true, regionId: { in: regionIds } }, orderBy: [{ partner: "asc" }, { variant: "asc" }] }),
+        prisma.consumerFinancing.findMany({
+          where: { isActive: true, regionId: { in: regionIds }, partner: { isActive: true } },
+          include: { partner: { select: { name: true, updatedAt: true } } },
+          orderBy: [{ partner: { createdAt: "asc" } }, { partnerId: "desc" }, { variant: "asc" }],
+        }),
       ]);
       const regionSlug = new Map(regions.map((r) => [r.id, r.slug]));
       const schemeSlug = new Map(schemes.map((s) => [s.id, s.slug]));
-      const updatedAt = [...regions, ...schemes, ...entries, ...terms, ...consumerFinancing].reduce((m, x) => (x.updatedAt > m ? x.updatedAt : m), new Date(0));
+      const updatedAt = [...regions, ...schemes, ...entries, ...terms, ...consumerFinancing, ...consumerFinancing.map((plan) => plan.partner)]
+        .reduce((m, x) => (x.updatedAt > m ? x.updatedAt : m), new Date(0));
       return {
         regions: regions.map((r) => ({
           slug: r.slug,
@@ -381,7 +369,8 @@ publicPricingRouter.get("/", async (_req, res, next) => {
         })),
         consumerFinancing: consumerFinancing.map((plan) => ({
           region: regionSlug.get(plan.regionId)!,
-          partner: plan.partner,
+          partner: plan.partnerId,
+          partnerName: plan.partner.name,
           model: modelId(plan.model),
           variant: lower(plan.variant),
           otrPrice: plan.otrPrice,
