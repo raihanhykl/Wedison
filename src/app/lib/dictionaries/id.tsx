@@ -13,6 +13,29 @@ import {
 } from "@/components/ui/alert-dialog";
 
 export const id = {
+  // Product highlight cards shared by models with the same feature.
+  "productPage.highlights.speedometer.title": "Speedometer digital",
+  "productPage.highlights.speedometer.description": "Pantau kecepatan dan informasi berkendara pada panel di tengah setang.",
+  "productPage.highlights.speedometer.imageAlt": "Tampilan dekat speedometer digital",
+  "productPage.highlights.regenerative-braking.title": "Pengereman regeneratif",
+  "productPage.highlights.regenerative-braking.description": "Saat laju berkurang, motor listrik dapat mengubah sebagian energi gerak menjadi listrik yang dialirkan kembali ke baterai.",
+  "productPage.highlights.regenerative-braking.imageAlt": "Detail motor listrik di roda belakang",
+  "productPage.highlights.disc-brakes.title": "Rem cakram depan dan belakang",
+  "productPage.highlights.disc-brakes.description": "Rem cakram tersedia di kedua roda untuk mengendalikan laju saat berkendara di kota.",
+  "productPage.highlights.disc-brakes.imageAlt": "Detail cakram rem dan kaliper",
+  "productPage.highlights.combined-brakes.title": "Rem cakram dengan CBS",
+  "productPage.highlights.combined-brakes.description": "Combined Braking System membantu membagi gaya pengereman antara roda depan dan belakang.",
+  "productPage.highlights.combined-brakes.imageAlt": "Detail rem cakram depan",
+  "productPage.highlights.rear-suspension.title": "Suspensi belakang",
+  "productPage.highlights.rear-suspension.description": "Peredam kejut belakang membantu meredam benturan saat melewati sambungan jalan dan permukaan yang tidak rata.",
+  "productPage.highlights.rear-suspension.imageAlt": "Detail peredam kejut belakang",
+  "productPage.highlights.underseat-storage.title": "Penyimpanan di bawah jok",
+  "productPage.highlights.underseat-storage.description": "Buka jok untuk menyimpan perlengkapan harian seperti sarung tangan atau jas hujan lipat.",
+  "productPage.highlights.underseat-storage.imageAlt": "Bagasi bawah jok terbuka",
+  "productPage.highlights.passenger-backrest.title": "Sandaran penumpang",
+  "productPage.highlights.passenger-backrest.description": "Sandaran di belakang jok memberi penumpang tumpuan tambahan sepanjang perjalanan.",
+  "productPage.highlights.passenger-backrest.imageAlt": "Detail sandaran penumpang",
+
   //SEO Landing
   "landing.title": "Wedison - Motor Listrik dan Pengisian SuperCharge",
   "landing.description":
@@ -1178,9 +1201,9 @@ export const id = {
     "Athena mengambil siluet skuter Eropa klasik dan menggantikan mesinnya dengan penggerak listrik. Hasilnya, motor yang menarik perhatian tanpa suara bising. Jarak tempuhnya hingga 120 km dalam sekali pengisian, dengan rem cakram CBS di kedua roda dan suspensi hidrolik. Isi daya cepat di showroom Wedison, atau perlahan di rumah.",
 
   "athena.productPage.productHighlight1.imageAlt": "Head unit Athena",
-  "athena.productPage.productHighlight1.title": "Layar Digital yang Jernih",
+  "athena.productPage.productHighlight1.title": "Speedometer Digital Athena",
   "athena.productPage.productHighlight1.description":
-    "Panel LCD Athena terang dan mudah dibaca sekilas, bahkan di bawah terik siang. Informasinya secukupnya, sehingga fokus Anda tetap ke jalan.",
+    "Kecepatan dan informasi berkendara tampil di panel LCD Athena, mudah dibaca sekilas saat di jalan.",
 
   "athena.productPage.productHighlight2.imageAlt": "Athena SuperCharge",
   "athena.productPage.productHighlight2.title": "SuperCharge",
@@ -1300,7 +1323,7 @@ export const id = {
     "Bagasi bawah jok Bees menampung ransel, belanjaan, atau satu helm full-face. Cukup lega untuk motor seringkas ini.",
 
   "bees.productPage.productHighlight2.imageAlt": "Tampilan LED Bees",
-  "bees.productPage.productHighlight2.title": "Panel Instrumen LED",
+  "bees.productPage.productHighlight2.title": "Speedometer LED Digital",
   "bees.productPage.productHighlight2.description":
     "Kecepatan, sisa baterai, dan jarak tempuh tampil jelas di layar LED. Sekali lirik, semua informasi terbaca.",
 

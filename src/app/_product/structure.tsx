@@ -45,14 +45,13 @@ export default function ProductPageComponent({ motorType, pricing }: Props) {
       {/* ============ HERO ============ */}
       <section
         className={cn("relative h-[100svh] w-full overflow-hidden bg-forest-deep", hero.hero)}
-        data-copy-position={product.hero.copyPosition}
         data-model={motorType}
         data-nav-tone="dark"
       >
         <ArtDirectedImage
           desktop={product.hero.imageUrl}
           mobile={product.hero.imageUrlMobile}
-          desktopMedia={product.hero.desktopMedia}
+          desktopMedia="(min-width: 38rem) and (min-aspect-ratio: 4/3)"
           alt={product.hero.imageAlt}
           priority
           className={cn("object-cover", hero.image)}
