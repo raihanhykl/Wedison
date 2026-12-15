@@ -14,14 +14,15 @@ import { EASE_OUT_EXPO } from "@/components/motion/config";
 import { pushDataLayer } from "@/lib/booking/analytics";
 import { PRODUCT_NAMES } from "@/lib/pricing/select";
 import type { ProductId } from "@/lib/pricing/types";
-import { paintsFor, type Paint } from "@/lib/product-paints";
+import { paintsFor, type Paint, type PaintConfiguration } from "@/lib/product-paints";
 import { cn } from "@/lib/utils";
 
 /** +1 = cat baru masuk dari kanan, -1 = dari kiri (mengikuti posisi swatch / arah geser). */
 type Dir = 1 | -1;
-type Layer = { key: number; slug: string; dir: Dir; animate: boolean };
+type Layer = { key: number; slug: string; configuration?: string; dir: Dir; animate: boolean };
 
 const URL_PARAM = "color";
+const TYPE_PARAM = "type";
 const SWIPE_MIN_PX = 40;
 const TRACK_DELAY_MS = 800;
 // Pengaman saja (mis. tombol panah ditahan); normalnya layer dipangkas oleh settle().
@@ -63,11 +64,17 @@ const fill = (s: string, vars: Record<string, string>) =>
 export function ColorPicker({ model }: { model: ProductId }) {
   const { t, language } = useLanguage();
   const locale = language === "en" ? "en" : "id";
-  const { paints, aspectRatio } = paintsFor(model);
+  const { paints, aspectRatio, configurations } = paintsFor(model);
   const name = PRODUCT_NAMES[model];
   const reduce = useReducedMotion() ?? false;
 
-  const [layers, setLayers] = useState<Layer[]>(() => [{ key: 0, slug: paints[0].slug, dir: 1, animate: false }]);
+  const [layers, setLayers] = useState<Layer[]>(() => [{
+    key: 0,
+    slug: paints[0].slug,
+    configuration: configurations?.[0]?.slug,
+    dir: 1,
+    animate: false,
+  }]);
   const [touched, setTouched] = useState(false);
   const keyRef = useRef(0);
   const trackTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -75,22 +82,29 @@ export function ColorPicker({ model }: { model: ProductId }) {
 
   const top = layers[layers.length - 1];
   const active = paints.find((p) => p.slug === top.slug) ?? paints[0];
+  const activeConfiguration = configurations?.find((option) => option.slug === top.configuration);
   const indexOf = (slug: string) => paints.findIndex((p) => p.slug === slug);
 
-  // Deep link (?color=pink) — dibaca setelah hydration supaya HTML SSR tetap deterministik.
+  // Deep links are read after hydration to keep SSR deterministic.
   useEffect(() => {
-    const wanted = new URLSearchParams(window.location.search).get(URL_PARAM);
-    if (!wanted || wanted === paints[0].slug || !paints.some((p) => p.slug === wanted)) return;
-    setLayers([{ key: ++keyRef.current, slug: wanted, dir: 1, animate: false }]);
-  }, [paints]);
+    const params = new URLSearchParams(window.location.search);
+    const wanted = params.get(URL_PARAM);
+    const wantedType = params.get(TYPE_PARAM);
+    const slug = paints.find((paint) => paint.slug === wanted)?.slug ?? paints[0].slug;
+    const defaultType = configurations?.[0]?.slug;
+    const configuration = configurations?.find((option) => option.slug === wantedType)?.slug ?? defaultType;
+    if (slug === paints[0].slug && configuration === defaultType) return;
+    setLayers([{ key: ++keyRef.current, slug, configuration, dir: 1, animate: false }]);
+  }, [paints, configurations]);
 
   useEffect(() => () => clearTimeout(trackTimer.current), []);
 
-  function choose(slug: string, dir?: Dir) {
-    if (slug === top.slug || indexOf(slug) < 0) return;
+  function choose(slug: string, dir?: Dir, configuration = top.configuration) {
+    if ((slug === top.slug && configuration === top.configuration) || indexOf(slug) < 0) return;
     const layer: Layer = {
       key: ++keyRef.current,
       slug,
+      configuration,
       dir: dir ?? (indexOf(slug) > indexOf(top.slug) ? 1 : -1),
       animate: true,
     };
@@ -100,8 +114,10 @@ export function ColorPicker({ model }: { model: ProductId }) {
     // URL bisa dibagikan tanpa memicu navigasi/scroll (Next menyinkronkan history native).
     const url = new URL(window.location.href);
     url.searchParams.set(URL_PARAM, slug);
+    if (configuration) url.searchParams.set(TYPE_PARAM, configuration);
     window.history.replaceState(null, "", url);
 
+    if (slug === top.slug) return;
     // Catat pilihan yang "mendarat" saja, bukan tiap langkah saat menelusuri dengan panah.
     clearTimeout(trackTimer.current);
     trackTimer.current = setTimeout(() => {
@@ -137,7 +153,10 @@ export function ColorPicker({ model }: { model: ProductId }) {
     step(dx < 0 ? 1 : -1);
   }
 
-  const altFor = (p: Paint) => fill(t("product.colors.imageAlt"), { model: name, color: p.name[locale] });
+  const altFor = (p: Paint, option?: PaintConfiguration) => {
+    const alt = fill(t("product.colors.imageAlt"), { model: name, color: p.name[locale] });
+    return option ? `${alt} — ${option.name[locale]}` : alt;
+  };
   const headingId = `colors-heading-${model}`;
 
   return (
@@ -169,13 +188,21 @@ export function ColorPicker({ model }: { model: ProductId }) {
           >
             <div className="relative h-[80%] sm:h-[74%]" style={{ aspectRatio }}>
               {/* Bayangan kontak: menapakkan motor ke "lantai" stage. Statis. */}
-              <div aria-hidden className="absolute inset-x-[8%] -bottom-[2.5%] h-[6%] rounded-[50%] bg-foreground/20 blur-md" />
+              <div
+                aria-hidden
+                className={cn(
+                  "absolute rounded-[50%] bg-foreground/20",
+                  configurations
+                    ? "inset-x-[14%] bottom-[9%] h-[5%] blur-[5px]"
+                    : "inset-x-[8%] -bottom-[2.5%] h-[6%] blur-md",
+                )}
+              />
 
               {/* Pemanasan cache: semua warna ikut lazy-load saat stage mendekati viewport,
                   sehingga sapuan pertama tidak menunggu unduhan. URL identik dengan layer. */}
               <div aria-hidden className="pointer-events-none absolute inset-0 opacity-0">
-                {paints.map((p) => (
-                  <Image key={p.slug} src={p.src} alt="" fill sizes={IMAGE_SIZES} className="object-contain" />
+                {paints.flatMap((p) => [p.src, ...(configurations ?? []).flatMap((option) => option.images[p.slug] ?? [])]).map((src) => (
+                  <Image key={src} src={src} alt="" fill sizes={IMAGE_SIZES} className="object-contain" />
                 ))}
               </div>
 
@@ -184,15 +211,16 @@ export function ColorPicker({ model }: { model: ProductId }) {
               <div className="absolute inset-0 isolate">
                 {layers.map((layer, i) => {
                   const paint = paints.find((p) => p.slug === layer.slug) ?? paints[0];
+                  const option = configurations?.find((item) => item.slug === layer.configuration);
                   return (
                     <PaintLayer
                       key={layer.key}
-                      paint={paint}
-                      alt={layer === top ? altFor(paint) : ""}
+                      src={option?.images[paint.slug] ?? paint.src}
+                      alt={layer === top ? altFor(paint, option) : ""}
                       dir={layer.dir}
                       animate={layer.animate}
                       exitDir={layers[i + 1]?.dir}
-                      reduce={reduce}
+                      reduce={reduce || !!configurations}
                       onDone={() => settle(layer.key)}
                     />
                   );
@@ -275,6 +303,32 @@ export function ColorPicker({ model }: { model: ProductId }) {
             })}
           </RadioGroup.Root>
 
+          {configurations && (
+            <div className="mt-5">
+              <p id={`configuration-label-${model}`} className="text-sm font-medium text-muted-foreground">
+                {t("product.colors.configuration")}
+              </p>
+              <RadioGroup.Root
+                value={activeConfiguration?.slug}
+                onValueChange={(configuration) => choose(active.slug, undefined, configuration)}
+                orientation="horizontal"
+                loop
+                aria-labelledby={`configuration-label-${model}`}
+                className="mt-2 flex flex-wrap gap-2"
+              >
+                {configurations.map((option) => (
+                  <RadioGroup.Item
+                    key={option.slug}
+                    value={option.slug}
+                    className="min-h-11 cursor-pointer rounded-full border border-border px-4 py-2 text-sm font-medium outline-none transition-colors hover:border-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-[state=checked]:border-foreground data-[state=checked]:bg-foreground data-[state=checked]:text-background"
+                  >
+                    {option.name[locale]}
+                  </RadioGroup.Item>
+                ))}
+              </RadioGroup.Root>
+            </div>
+          )}
+
           <div className="mt-8">
             <BookingTrigger asChild purpose="testRide" source="product-colors">
               <Button size="lg">{t("btn.testRide.short")}</Button>
@@ -305,7 +359,7 @@ function sweepMask(dir: Dir, variable: "--sweep" | "--out", invert: boolean) {
 }
 
 function PaintLayer({
-  paint,
+  src,
   alt,
   dir,
   animate,
@@ -313,7 +367,7 @@ function PaintLayer({
   reduce,
   onDone,
 }: {
-  paint: Paint;
+  src: string;
   alt: string;
   dir: Dir;
   animate: boolean;
@@ -325,7 +379,7 @@ function PaintLayer({
   const leaving = exitDir !== undefined;
   const image = (
     <Image
-      src={paint.src}
+      src={src}
       alt={alt}
       aria-hidden={alt ? undefined : true}
       fill

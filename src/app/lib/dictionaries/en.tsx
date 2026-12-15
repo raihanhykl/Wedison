@@ -72,6 +72,7 @@ export const en = {
   "product.colors.title": "Choose Your {model} Color",
   "product.colors.desc": "Available in {count} colors. Tap one to see how it looks.",
   "product.colors.label": "Color",
+  "product.colors.configuration": "Type",
   "product.colors.groupLabel": "{model} colors",
   "product.colors.finish.glossy": "Gloss",
   "product.colors.finish.matte": "Matte",
@@ -1060,8 +1061,7 @@ export const en = {
   "bees-pro.specs.suspension.rearSuspension": "Hydraulic Telescopic",
 
   // ===================== TANK (pre-launch) =====================
-  "tank.productPage.hero.imageAlt":
-    "Rider on a grey Wedison Tank on a rocky trail in warm evening light with a light dust wake",
+  "tank.productPage.hero.imageAlt": "Rider on a green Wedison Tank on a rocky trail at sunset",
   "tank.productPage.hero.title": "TANK",
   "tank.productPage.hero.description":
     "Rugged character. Utility in every detail.",
@@ -1078,17 +1078,14 @@ export const en = {
   "tank.productPage.techSpecs3.unit": "km/h",
   "tank.productPage.techSpecs3.desc": "Top Speed",
 
-  "tank.productPage.productOverview.imageAlt":
-    "Full side view of a grey Wedison Tank on a rocky trail in evening light",
+  "tank.productPage.productOverview.imageAlt": "Side view of a green Wedison Tank STREET on a rocky trail",
   "tank.productPage.productOverview.title": "Built to Work Hard",
   "tank.productPage.productOverview.description":
-    "Tank is made for riders who carry more every day: stock for the shop, work equipment or supplies for the road. The rear rack, passenger backrest and protective frame are part of the design, while SuperCharge keeps charging stops short.",
+    "Choose STREET for a passenger seat with a backrest, or HAUL for a rear rack that carries a box or gear. Protective bars support everyday use, and SuperCharge helps keep charging stops short.",
 
-  "tank.productPage.productHighlight1.imageAlt":
-    "Complete Wedison Tank with a ribbed seat, rear rack and passenger backrest on a rocky trail",
-  "tank.productPage.productHighlight1.title": "A Rear Rack for Everyday Loads",
-  "tank.productPage.productHighlight1.description":
-    "A sturdy rear rack takes a box, a basket or a large bag. The passenger backrest stays in place, so you do not have to choose between cargo and a pillion.",
+  "tank.productPage.productHighlight1.imageAlt": "Tubular rear rack behind the seat of a green Wedison Tank HAUL",
+  "tank.productPage.productHighlight1.title": "HAUL’s Rear Rack",
+  "tank.productPage.productHighlight1.description": "Secure a box or strap your gear directly to the rear rack.",
 
   "tank.productPage.productHighlight2.imageAlt":
     "Front three-quarter view of the Wedison Tank with its tubular rack above the headlamp and protective frame on a rocky trail",
@@ -1096,14 +1093,12 @@ export const en = {
   "tank.productPage.productHighlight2.description":
     "Protective bars at the front and sides help guard the bodywork against minor knocks, whether you are parking in a tight spot or riding over rough roads.",
 
-  "tank.productPage.productHighlight3.imageAlt":
-    "Rear three-quarter view of Wedison Tank on a rocky trail with the SuperCharge inlet open in the left dashboard recess",
+  "tank.productPage.productHighlight3.imageAlt": "Close-up of the open Tank SuperCharge port recessed in the left inner dashboard",
   "tank.productPage.productHighlight3.title": "SuperCharge Ready",
   "tank.productPage.productHighlight3.description":
     "Charge from 15% to 95% in 15 minutes at a SuperCharge station. A short break, then back to work.",
 
-  "tank.productPage.chargingOverview.imageAlt":
-    "Wedison Tank connected to SuperCharge at a paved roadside charging stop, with a coiled home-charger lead nearby",
+  "tank.productPage.chargingOverview.imageAlt": "Green Wedison Tank STREET connected to SuperCharge at a roadside stop",
   "tank.productPage.chargingOverview.title": "Charging That Fits Your Schedule",
   "tank.productPage.chargingOverview.description":
     "When the day is packed, SuperCharge at a Wedison showroom fills the battery in 15 minutes. Outside working hours, simply charge at home.",
@@ -1960,6 +1955,30 @@ export const en = {
   "pricing.subtitle": "Choose your region and scheme. All prices are on-the-road, including STNK, BPKB, and number plate.",
   "pricing.startingFrom": "From",
   "pricing.region": "Region",
+  "pricing.paymentMethod": "Purchase option",
+  "pricing.chooseMethod": "Choose a purchase option",
+  "pricing.details": "Price details & terms",
+  "pricing.summary.compact": "View prices across all regions",
+  "pricing.financing.method": "Installments",
+  "pricing.financing.open": "Estimate installments",
+  "pricing.financing.partner": "Financing partner",
+  "pricing.financing.variant": "Battery variant",
+  "pricing.financing.variant.regular": "Regular",
+  "pricing.financing.variant.extended": "Extended",
+  "pricing.financing.dp": "Down payment due",
+  "pricing.financing.tenor": "Repayment term",
+  "pricing.financing.estimate": "Estimated monthly payment",
+  "pricing.financing.summary": "{dp} down · {term}",
+  "pricing.financing.disclaimer": "Confirm installments, fees, and credit approval with the financing partner.",
+  "pricing.financing.details": "Financing details & terms",
+  "pricing.financing.otr": "Financing OTR price",
+  "pricing.financing.baseDp": "Original down payment",
+  "pricing.financing.promoDp": "Down payment promotion",
+  "pricing.financing.dpPercent": "Down payment percentage",
+  "pricing.financing.cta": "Ask about installments on WhatsApp",
+  "pricing.financing.unavailable": "Installment estimates are unavailable for {region}",
+  "pricing.financing.askSales": "Ask Wedison sales about financing options in this region.",
+  "pricing.financing.whatsapp": "Hi Wedison, I’d like to ask about {partner} installments for the {model} in {region}. I selected {dp} down, a term of {term}, and {amount} per month.",
   "pricing.scheme": "Scheme",
   "pricing.otr": "OTR price",
   "pricing.net": "Price after discount",

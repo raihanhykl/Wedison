@@ -73,6 +73,7 @@ export const id = {
   "product.colors.desc":
     "Tersedia {count} pilihan warna. Ketuk salah satu untuk melihat tampilannya.",
   "product.colors.label": "Warna",
+  "product.colors.configuration": "Tipe",
   "product.colors.groupLabel": "Pilihan warna {model}",
   "product.colors.finish.glossy": "Glossy",
   "product.colors.finish.matte": "Doff",
@@ -1056,8 +1057,7 @@ export const id = {
   "bees-pro.specs.suspension.rearSuspension": "Hidrolik Teleskopik",
 
   // ===================== TANK (pra-peluncuran) =====================
-  "tank.productPage.hero.imageAlt":
-    "Pengendara Wedison Tank abu-abu di jalur berbatu dengan cahaya sore hangat dan debu tipis",
+  "tank.productPage.hero.imageAlt": "Pengendara Wedison Tank hijau di jalur berbatu saat matahari terbenam",
   "tank.productPage.hero.title": "TANK",
   "tank.productPage.hero.description":
     "Karakter tangguh. Fungsional di setiap detail.",
@@ -1074,17 +1074,14 @@ export const id = {
   "tank.productPage.techSpecs3.unit": "km/jam",
   "tank.productPage.techSpecs3.desc": "Kecepatan Maksimum",
 
-  "tank.productPage.productOverview.imageAlt":
-    "Wedison Tank abu-abu tampak samping utuh di jalur berbatu saat sore",
+  "tank.productPage.productOverview.imageAlt": "Wedison Tank Harian warna hijau, tampak samping di jalur berbatu",
   "tank.productPage.productOverview.title": "Dibuat untuk Bekerja Keras",
   "tank.productPage.productOverview.description":
-    "Tank dirancang untuk Anda yang membawa lebih banyak setiap hari: barang dagangan, perlengkapan kerja, atau bekal perjalanan. Rak belakang, sandaran penumpang, dan rangka pelindung sudah menjadi bagian dari desainnya, sementara SuperCharge membuat jeda pengisian tetap singkat.",
+    "Pilih tipe Harian untuk berboncengan dengan jok belakang dan sandaran. Kalau sering membawa boks atau perlengkapan, pilih tipe Rak Barang. Rangka pelindung membantu menjaga bodi, sementara SuperCharge mempersingkat waktu isi daya.",
 
-  "tank.productPage.productHighlight1.imageAlt":
-    "Wedison Tank utuh dengan jok bergaris, rak dan sandaran penumpang di jalur berbatu",
-  "tank.productPage.productHighlight1.title": "Rak Belakang untuk Muatan Harian",
-  "tank.productPage.productHighlight1.description":
-    "Rak yang kokoh di bagian belakang siap menampung boks, keranjang, atau tas besar. Sandaran penumpang tetap terpasang, jadi Anda tidak perlu memilih antara barang dan boncengan.",
+  "tank.productPage.productHighlight1.imageAlt": "Rak barang di belakang jok Wedison Tank hijau",
+  "tank.productPage.productHighlight1.title": "Rak Barang di Bagian Belakang",
+  "tank.productPage.productHighlight1.description": "Pasang boks atau ikat perlengkapan langsung di rak belakang.",
 
   "tank.productPage.productHighlight2.imageAlt":
     "Wedison Tank tampak tiga perempat depan dengan rak tabung di atas lampu dan rangka pelindung di jalur berbatu",
@@ -1092,14 +1089,12 @@ export const id = {
   "tank.productPage.productHighlight2.description":
     "Rangka pelindung di depan dan samping membantu menjaga bodi dari benturan ringan, saat parkir di tempat sempit maupun saat melintasi jalan yang kurang mulus.",
 
-  "tank.productPage.productHighlight3.imageAlt":
-    "Wedison Tank tampak belakang dengan port SuperCharge terbuka di dalam ceruk kiri dashboard, di jalur berbatu",
+  "tank.productPage.productHighlight3.imageAlt": "Detail port SuperCharge Tank yang terbuka pada panel dalam kiri dashboard",
   "tank.productPage.productHighlight3.title": "Siap SuperCharge",
   "tank.productPage.productHighlight3.description":
     "Isi daya dari 15% ke 95% dalam 15 menit di SuperCharge. Jeda singkat, lalu kembali bekerja.",
 
-  "tank.productPage.chargingOverview.imageAlt":
-    "Wedison Tank terhubung ke SuperCharge di SPKLU mini tepi jalan aspal, dengan charger rumah berkabel tergulung",
+  "tank.productPage.chargingOverview.imageAlt": "Wedison Tank Harian warna hijau terhubung ke SuperCharge di pos pengisian tepi jalan",
   "tank.productPage.chargingOverview.title": "Isi Daya Tanpa Mengganggu Jadwal",
   "tank.productPage.chargingOverview.description":
     "Saat jadwal sedang padat, SuperCharge di showroom Wedison mengisi baterai dalam 15 menit. Di luar jam kerja, cukup isi daya di rumah.",
@@ -1977,6 +1972,30 @@ export const id = {
   "pricing.subtitle": "Pilih wilayah dan skema yang sesuai. Semua harga on-the-road, sudah termasuk STNK, BPKB, dan plat nomor.",
   "pricing.startingFrom": "Mulai dari",
   "pricing.region": "Wilayah",
+  "pricing.paymentMethod": "Cara pembelian",
+  "pricing.chooseMethod": "Pilih cara pembelian",
+  "pricing.details": "Rincian harga & ketentuan",
+  "pricing.summary.compact": "Lihat harga semua wilayah",
+  "pricing.financing.method": "Cicilan",
+  "pricing.financing.open": "Simulasikan cicilan",
+  "pricing.financing.partner": "Mitra pembiayaan",
+  "pricing.financing.variant": "Varian baterai",
+  "pricing.financing.variant.regular": "Regular",
+  "pricing.financing.variant.extended": "Extended",
+  "pricing.financing.dp": "DP yang dibayar",
+  "pricing.financing.tenor": "Tenor",
+  "pricing.financing.estimate": "Estimasi cicilan",
+  "pricing.financing.summary": "DP {dp} · {term}",
+  "pricing.financing.disclaimer": "Konfirmasi cicilan, biaya, dan persetujuan kredit dengan mitra pembiayaan.",
+  "pricing.financing.details": "Rincian pembiayaan & syarat",
+  "pricing.financing.otr": "Harga OTR pembiayaan",
+  "pricing.financing.baseDp": "DP awal",
+  "pricing.financing.promoDp": "Promo DP",
+  "pricing.financing.dpPercent": "Persentase DP",
+  "pricing.financing.cta": "Tanya cicilan via WhatsApp",
+  "pricing.financing.unavailable": "Simulasi cicilan untuk {region} belum tersedia",
+  "pricing.financing.askSales": "Tanyakan opsi pembiayaan di wilayah ini ke sales Wedison.",
+  "pricing.financing.whatsapp": "Halo Wedison, saya ingin bertanya tentang cicilan {model} lewat {partner} untuk {region}. Simulasi yang saya pilih: DP {dp}, tenor {term}, dan cicilan {amount} per bulan.",
   "pricing.scheme": "Skema",
   "pricing.otr": "Harga OTR",
   "pricing.net": "Harga setelah diskon",

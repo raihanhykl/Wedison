@@ -73,8 +73,8 @@ export const PRICING_FALLBACK: PublicPricing = {
         "en": "The motorcycle is yours from day one"
       },
       "description": {
-        "id": "Harga net berlaku sama untuk pembelian cash, kredit, maupun financing. Sudah termasuk STNK, BPKB, dan plat nomor.",
-        "en": "The net price applies equally to cash, credit, and financing purchases. Includes STNK, BPKB, and number plate."
+        "id": "Harga Cash sudah termasuk STNK, BPKB, dan plat nomor.",
+        "en": "The cash price includes STNK, BPKB, and the number plate."
       },
       "audience": "all",
       "sortOrder": 0
@@ -1148,19 +1148,19 @@ export const PRICING_FALLBACK: PublicPricing = {
       },
       "terms": {
         "id": [
-          "Harga net berlaku untuk pembelian cash, kredit, dan financing.",
+          "Harga kredit mengikuti penawaran mitra pembiayaan.",
           "Harga adalah OTR Jakarta dan berlaku untuk seluruh Jabodetabek. Wilayah lain memiliki harga tersendiri.",
           "Voucher charging Rp 3.000.000 berlaku untuk pembelian langsung, kredit, dan financing pada Athena, Victory, dan EdPower. Tidak berlaku untuk Bees, Rental, maupun Rent To Own.",
           "Voucher charging tidak bisa diuangkan atau ditukar.",
-          "Diskon memotong harga OTR, sehingga DP dan angsuran ikut menjadi lebih ringan.",
+          "Diskon Cash mengurangi harga OTR.",
           "Promo bersifat terbatas waktu dan terbatas kuota."
         ],
         "en": [
-          "The net price applies to cash, credit, and financing purchases.",
+          "Financing prices follow the partner’s offer.",
           "Prices are OTR Jakarta and apply across Greater Jakarta. Other regions have their own pricing.",
           "The Rp 3,000,000 charging voucher applies to outright, credit, and financing purchases of Athena, Victory, and EdPower. Not valid for Bees, Rental, or Rent To Own.",
           "The charging voucher cannot be exchanged for cash or other items.",
-          "The discount reduces the OTR price, so down payments and installments become lighter too.",
+          "The cash discount reduces the OTR price.",
           "Promotions are limited by time and quota."
         ]
       },
@@ -1204,7 +1204,7 @@ export const PRICING_FALLBACK: PublicPricing = {
         "id": [
           "Harga dan diskon hanya berlaku untuk wilayah Bali.",
           "Harga on-the-road sudah termasuk STNK, BPKB, plat nomor standar (TNKB), dan pajak kendaraan daerah tahun pertama. Belum termasuk pajak progresif (jika berlaku) dan asuransi kendaraan sukarela.",
-          "Diskon berlaku untuk pembelian cash, kredit, dan financing.",
+          "Harga kredit mengikuti penawaran mitra pembiayaan.",
           "Diskon dan voucher charging tidak bisa diuangkan atau ditukar.",
           "Promo bersifat terbatas waktu dan terbatas kuota, dan dapat berubah sewaktu-waktu sesuai kebijakan perusahaan.",
           "Semua harga sudah termasuk PPN 11%."
@@ -1212,7 +1212,7 @@ export const PRICING_FALLBACK: PublicPricing = {
         "en": [
           "Prices and discounts apply to Bali only.",
           "The on-the-road price includes STNK, BPKB, a standard number plate (TNKB), and first-year regional vehicle tax. It excludes progressive tax (where applicable) and voluntary vehicle insurance.",
-          "The discount applies to cash, credit, and financing purchases.",
+          "Financing prices follow the partner’s offer.",
           "Discounts and charging vouchers cannot be exchanged for cash or other items.",
           "Promotions are limited by time and quota and may change at any time in line with company policy.",
           "All prices include 11% VAT."
@@ -1462,19 +1462,19 @@ export const PRICING_FALLBACK: PublicPricing = {
       },
       "terms": {
         "id": [
-          "Harga net berlaku untuk pembelian cash, kredit, dan financing.",
+          "Harga kredit mengikuti penawaran mitra pembiayaan.",
           "Harga adalah OTR Bandung Raya (Kota Bandung, Kabupaten Bandung, Bandung Barat, Cimahi). Wilayah lain memiliki harga tersendiri.",
           "Voucher charging Rp 3.000.000 berlaku untuk pembelian langsung, kredit, dan financing pada Athena, Victory, dan EdPower. Tidak berlaku untuk Bees, Rental, maupun Rent To Own.",
           "Voucher charging tidak bisa diuangkan atau ditukar.",
-          "Diskon memotong harga OTR, sehingga DP dan angsuran ikut menjadi lebih ringan.",
+          "Diskon Cash mengurangi harga OTR.",
           "Promo bersifat terbatas waktu dan terbatas kuota."
         ],
         "en": [
-          "The net price applies to cash, credit, and financing purchases.",
+          "Financing prices follow the partner’s offer.",
           "Prices are OTR Greater Bandung (Bandung City, Bandung Regency, West Bandung, Cimahi). Other regions have their own pricing.",
           "The Rp 3,000,000 charging voucher applies to outright, credit, and financing purchases of Athena, Victory, and EdPower. Not valid for Bees, Rental, or Rent To Own.",
           "The charging voucher cannot be exchanged for cash or other items.",
-          "The discount reduces the OTR price, so down payments and installments become lighter too.",
+          "The cash discount reduces the OTR price.",
           "Promotions are limited by time and quota."
         ]
       },
@@ -1676,7 +1676,7 @@ export const PRICING_FALLBACK: PublicPricing = {
       "descriptionEn": "A Rp 300,000 bonus for every person you refer who qualifies. Anyone can take part, not only Wedison owners. Paid out within 2 weeks of unit handover."
     }
   },
-  "updatedAt": "2026-11-16T00:00:00.000Z"
+  "updatedAt": "2026-12-14T00:00:00.000Z"
 };
 
 export default PRICING_FALLBACK;

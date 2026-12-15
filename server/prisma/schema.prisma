@@ -378,6 +378,7 @@ model PriceRegion {
 
   prices PriceEntry[]
   terms  PricingTerms[]
+  consumerFinancing ConsumerFinancing[]
 
   /// Admin yang membuat / terakhir mengubah (User.id; null = sistem, situs publik, atau sebelum pencatatan)
   createdById String?
@@ -453,6 +454,46 @@ model PriceEntry {
   @@index([schemeId, model])
   @@index([createdById])
   @@index([updatedById])
+}
+
+model FinancingPartner {
+  id          String   @id @default(cuid())
+  name        String
+  nameKey     String   @unique
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  createdById String?
+  updatedById String?
+
+  plans ConsumerFinancing[]
+}
+
+/// Consumer installment quotes supplied by a financing partner. Each row matches one DP
+/// option, with amounts in the same order as tenors. OTR here is the partner's credit basis.
+model ConsumerFinancing {
+  id         String           @id @default(cuid())
+  regionId   String
+  region     PriceRegion      @relation(fields: [regionId], references: [id], onDelete: Cascade)
+  partnerId  String
+  partner    FinancingPartner @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  model      ProductModel
+  variant    BatteryVariant
+  otrPrice   Int
+  tenors     Int[]
+  rows       Json
+  noteId     String?
+  noteEn     String?
+  termsId    String?
+  termsEn    String?
+  isActive   Boolean          @default(true)
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+  createdById String?
+  updatedById String?
+
+  @@unique([regionId, partnerId, model, variant])
+  @@index([partnerId])
 }
 
 /// Bonus per unit, S&K, mitra pembiayaan, dan masa berlaku per wilayah × skema.

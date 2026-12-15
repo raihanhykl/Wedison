@@ -19,11 +19,18 @@ export type Paint = {
   src: string;
 };
 
+export type PaintConfiguration = {
+  slug: string;
+  name: { id: string; en: string };
+  images: Readonly<Record<string, string>>;
+};
+
 export type ModelPaints = {
   /** Rasio intrinsik gambar (lebar / tinggi); seragam untuk semua warna satu model. */
   aspectRatio: number;
   /** Urutan = urutan swatch; elemen pertama jadi warna default. */
   paints: readonly Paint[];
+  configurations?: readonly PaintConfiguration[];
 };
 
 const paint = (model: ProductId, slug: string, id: string, en: string, hex: string, finish: PaintFinish = "glossy", file = slug): Paint => ({
@@ -33,6 +40,9 @@ const paint = (model: ProductId, slug: string, id: string, en: string, hex: stri
   finish,
   src: `/paints/${model}-${file}-${finish}.webp`,
 });
+
+const tankPaintImage = (color: string, type: "passenger" | "basket") =>
+  `/paints/tank-${color}-${type}-glossy.webp?v=3`;
 
 // Model tanpa entri tidak menampilkan color picker atau warna di JSON-LD.
 export const PRODUCT_PAINTS: Partial<Record<ProductId, ModelPaints>> = {
@@ -73,10 +83,25 @@ export const PRODUCT_PAINTS: Partial<Record<ProductId, ModelPaints>> = {
     ],
   },
   tank: {
-    aspectRatio: 1100 / 733,
+    aspectRatio: 1200 / 800,
     paints: [
-      paint("tank", "grey", "Abu-abu", "Grey", "#606975"),
-      paint("tank", "black", "Hitam", "Black", "#202224"),
+      paint("tank", "green", "Hijau", "Green", "#75774c"),
+      paint("tank", "navy", "Biru Navy", "Navy Blue", "#031a49"),
+      paint("tank", "black", "Hitam", "Black", "#17181b"),
+      paint("tank", "grey", "Abu-abu", "Grey", "#606872"),
+    ].map((color) => ({ ...color, src: tankPaintImage(color.slug, "passenger") })),
+    configurations: [
+      { slug: "passenger", name: { id: "Harian", en: "STREET" }, images: {} },
+      {
+        slug: "basket",
+        name: { id: "Rak Barang", en: "HAUL" },
+        images: {
+          green: tankPaintImage("green", "basket"),
+          navy: tankPaintImage("navy", "basket"),
+          black: tankPaintImage("black", "basket"),
+          grey: tankPaintImage("grey", "basket"),
+        },
+      },
     ],
   },
   victory: {

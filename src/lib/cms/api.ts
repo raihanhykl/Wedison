@@ -6,7 +6,7 @@
  */
 import "server-only";
 import type { SiteCollection } from "@/app/[locale]/super-charge/locations/types";
-import type { PublicPricing } from "@/lib/pricing/types";
+import type { ProductId, PublicPricing } from "@/lib/pricing/types";
 import { PRICING_FALLBACK } from "@/data/pricing-fallback";
 import type { PublicTeaser } from "@/lib/teasers/teaser";
 import type { PublicShowroom } from "@/lib/showrooms/showroom";
@@ -128,7 +128,14 @@ export async function getStations(): Promise<SiteCollection | null> {
  */
 export async function getPricing(): Promise<PublicPricing> {
   const res = await get<PublicPricing | null>(`/api/v1/public/pricing`, ["pricing"], null);
-  return res && Array.isArray(res.regions) && Array.isArray(res.entries) && res.entries.length > 0 ? res : PRICING_FALLBACK;
+  return res && Array.isArray(res.regions) && Array.isArray(res.entries) && (res.entries.length > 0 || res.consumerFinancing?.length)
+    ? res
+    : PRICING_FALLBACK;
+}
+
+export async function getProductPricing(model: ProductId): Promise<PublicPricing> {
+  const pricing = await getPricing();
+  return { ...pricing, consumerFinancing: pricing.consumerFinancing?.filter((plan) => plan.model === model) };
 }
 
 // ─── Careers (modul HR) ─────────────────────────────────────────────────────
