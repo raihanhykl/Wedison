@@ -1078,13 +1078,14 @@ export const en = {
   "tank.productPage.techSpecs3.unit": "km/h",
   "tank.productPage.techSpecs3.desc": "Top Speed",
 
-  "tank.productPage.productOverview.imageAlt": "Side view of a green Wedison Tank in the Passenger Seat configuration on a rocky trail",
+  "tank.productPage.productOverview.imageAlt": "Side view of a green Wedison Tank STREET on a rocky trail",
   "tank.productPage.productOverview.title": "Built to Work Hard",
-  "tank.productPage.productOverview.description": "Choose Passenger Seat for a pillion cushion and backrest, or Cargo Rack for a rear platform that carries your gear. Protective bars support everyday use, and SuperCharge helps keep charging stops short.",
+  "tank.productPage.productOverview.description":
+    "Choose STREET for a passenger seat with a backrest, or HAUL for a rear rack that carries a box or gear. Protective bars support everyday use, and SuperCharge helps keep charging stops short.",
 
-  "tank.productPage.productHighlight1.imageAlt": "Tubular rear Cargo Rack behind the saddle of a green Wedison Tank",
-  "tank.productPage.productHighlight1.title": "Cargo Rack for Everyday Loads",
-  "tank.productPage.productHighlight1.description": "The Cargo Rack configuration gives you a rear platform to secure a box or everyday equipment.",
+  "tank.productPage.productHighlight1.imageAlt": "Tubular rear rack behind the seat of a green Wedison Tank HAUL",
+  "tank.productPage.productHighlight1.title": "HAUL’s Rear Rack",
+  "tank.productPage.productHighlight1.description": "Secure a box or strap your gear directly to the rear rack.",
 
   "tank.productPage.productHighlight2.imageAlt":
     "Front three-quarter view of the Wedison Tank with its tubular rack above the headlamp and protective frame on a rocky trail",
@@ -1097,7 +1098,7 @@ export const en = {
   "tank.productPage.productHighlight3.description":
     "Charge from 15% to 95% in 15 minutes at a SuperCharge station. A short break, then back to work.",
 
-  "tank.productPage.chargingOverview.imageAlt": "Green Wedison Tank in the Passenger Seat configuration connected to SuperCharge at a roadside stop",
+  "tank.productPage.chargingOverview.imageAlt": "Green Wedison Tank STREET connected to SuperCharge at a roadside stop",
   "tank.productPage.chargingOverview.title": "Charging That Fits Your Schedule",
   "tank.productPage.chargingOverview.description":
     "When the day is packed, SuperCharge at a Wedison showroom fills the battery in 15 minutes. Outside working hours, simply charge at home.",

@@ -91,10 +91,10 @@ export const PRODUCT_PAINTS: Partial<Record<ProductId, ModelPaints>> = {
       paint("tank", "grey", "Abu-abu", "Grey", "#606872"),
     ].map((color) => ({ ...color, src: tankPaintImage(color.slug, "passenger") })),
     configurations: [
-      { slug: "passenger", name: { id: "Passenger Seat", en: "Passenger Seat" }, images: {} },
+      { slug: "passenger", name: { id: "Harian", en: "STREET" }, images: {} },
       {
         slug: "basket",
-        name: { id: "Rak Keranjang", en: "Cargo Rack" },
+        name: { id: "Angkut", en: "HAUL" },
         images: {
           green: tankPaintImage("green", "basket"),
           navy: tankPaintImage("navy", "basket"),

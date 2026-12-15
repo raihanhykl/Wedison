@@ -1074,13 +1074,14 @@ export const id = {
   "tank.productPage.techSpecs3.unit": "km/jam",
   "tank.productPage.techSpecs3.desc": "Kecepatan Maksimum",
 
-  "tank.productPage.productOverview.imageAlt": "Wedison Tank hijau tipe Passenger Seat tampak samping di jalur berbatu",
+  "tank.productPage.productOverview.imageAlt": "Wedison Tank Harian warna hijau, tampak samping di jalur berbatu",
   "tank.productPage.productOverview.title": "Dibuat untuk Bekerja Keras",
-  "tank.productPage.productOverview.description": "Pilih tipe Passenger Seat dengan jok dan sandaran untuk boncengan, atau Rak Keranjang dengan dudukan belakang untuk membawa perlengkapan. Rangka pelindung mendukung pemakaian harian, sementara SuperCharge membantu mempersingkat jeda isi daya.",
+  "tank.productPage.productOverview.description":
+    "Tipe Harian punya jok dan sandaran untuk berboncengan. Tipe Angkut dilengkapi rak belakang untuk membawa boks atau perlengkapan. Rangka pelindung membantu menjaga bodi, sementara SuperCharge mempersingkat waktu isi daya.",
 
-  "tank.productPage.productHighlight1.imageAlt": "Rak Keranjang berbahan tabung di belakang jok Wedison Tank hijau",
-  "tank.productPage.productHighlight1.title": "Rak Keranjang untuk Muatan Harian",
-  "tank.productPage.productHighlight1.description": "Tipe Rak Keranjang menyediakan dudukan belakang untuk mengikat boks atau perlengkapan sesuai kebutuhan harian.",
+  "tank.productPage.productHighlight1.imageAlt": "Rak pipa di belakang jok Wedison Tank Angkut warna hijau",
+  "tank.productPage.productHighlight1.title": "Rak Belakang Tipe Angkut",
+  "tank.productPage.productHighlight1.description": "Pasang boks atau ikat perlengkapan langsung di rak belakang.",
 
   "tank.productPage.productHighlight2.imageAlt":
     "Wedison Tank tampak tiga perempat depan dengan rak tabung di atas lampu dan rangka pelindung di jalur berbatu",
@@ -1093,7 +1094,7 @@ export const id = {
   "tank.productPage.productHighlight3.description":
     "Isi daya dari 15% ke 95% dalam 15 menit di SuperCharge. Jeda singkat, lalu kembali bekerja.",
 
-  "tank.productPage.chargingOverview.imageAlt": "Wedison Tank hijau tipe Passenger Seat terhubung ke SuperCharge di pos pengisian tepi jalan",
+  "tank.productPage.chargingOverview.imageAlt": "Wedison Tank Harian warna hijau terhubung ke SuperCharge di pos pengisian tepi jalan",
   "tank.productPage.chargingOverview.title": "Isi Daya Tanpa Mengganggu Jadwal",
   "tank.productPage.chargingOverview.description":
     "Saat jadwal sedang padat, SuperCharge di showroom Wedison mengisi baterai dalam 15 menit. Di luar jam kerja, cukup isi daya di rumah.",
