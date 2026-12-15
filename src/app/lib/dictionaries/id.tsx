@@ -1077,10 +1077,10 @@ export const id = {
   "tank.productPage.productOverview.imageAlt": "Wedison Tank Harian warna hijau, tampak samping di jalur berbatu",
   "tank.productPage.productOverview.title": "Dibuat untuk Bekerja Keras",
   "tank.productPage.productOverview.description":
-    "Tipe Harian punya jok dan sandaran untuk berboncengan. Tipe Angkut dilengkapi rak belakang untuk membawa boks atau perlengkapan. Rangka pelindung membantu menjaga bodi, sementara SuperCharge mempersingkat waktu isi daya.",
+    "Pilih tipe Harian untuk berboncengan dengan jok belakang dan sandaran. Kalau sering membawa boks atau perlengkapan, pilih tipe Rak Barang. Rangka pelindung membantu menjaga bodi, sementara SuperCharge mempersingkat waktu isi daya.",
 
-  "tank.productPage.productHighlight1.imageAlt": "Rak pipa di belakang jok Wedison Tank Angkut warna hijau",
-  "tank.productPage.productHighlight1.title": "Rak Belakang Tipe Angkut",
+  "tank.productPage.productHighlight1.imageAlt": "Rak barang di belakang jok Wedison Tank hijau",
+  "tank.productPage.productHighlight1.title": "Rak Barang di Bagian Belakang",
   "tank.productPage.productHighlight1.description": "Pasang boks atau ikat perlengkapan langsung di rak belakang.",
 
   "tank.productPage.productHighlight2.imageAlt":

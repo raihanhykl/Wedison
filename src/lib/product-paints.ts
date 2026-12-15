@@ -94,7 +94,7 @@ export const PRODUCT_PAINTS: Partial<Record<ProductId, ModelPaints>> = {
       { slug: "passenger", name: { id: "Harian", en: "STREET" }, images: {} },
       {
         slug: "basket",
-        name: { id: "Angkut", en: "HAUL" },
+        name: { id: "Rak Barang", en: "HAUL" },
         images: {
           green: tankPaintImage("green", "basket"),
           navy: tankPaintImage("navy", "basket"),
