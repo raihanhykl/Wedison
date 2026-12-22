@@ -8,6 +8,7 @@ import "server-only";
 import type { SiteCollection } from "@/app/[locale]/super-charge/locations/types";
 import type { ProductId, PublicPricing } from "@/lib/pricing/types";
 import { PRICING_FALLBACK } from "@/data/pricing-fallback";
+import { withoutHiddenOjolPricing } from "@/lib/ojol/config";
 import type { PublicTeaser } from "@/lib/teasers/teaser";
 import type { PublicShowroom } from "@/lib/showrooms/showroom";
 import { SHOWROOMS_FALLBACK } from "@/data/showrooms-fallback";
@@ -128,9 +129,12 @@ export async function getStations(): Promise<SiteCollection | null> {
  */
 export async function getPricing(): Promise<PublicPricing> {
   const res = await get<PublicPricing | null>(`/api/v1/public/pricing`, ["pricing"], null);
-  return res && Array.isArray(res.regions) && Array.isArray(res.entries) && (res.entries.length > 0 || res.consumerFinancing?.length)
-    ? res
-    : PRICING_FALLBACK;
+  const pricing =
+    res && Array.isArray(res.regions) && Array.isArray(res.entries) && (res.entries.length > 0 || res.consumerFinancing?.length)
+      ? res
+      : PRICING_FALLBACK;
+  // Skema khusus ojol ikut disembunyikan selama program dijeda (lib/ojol/config.ts).
+  return withoutHiddenOjolPricing(pricing);
 }
 
 export async function getProductPricing(model: ProductId): Promise<PublicPricing> {

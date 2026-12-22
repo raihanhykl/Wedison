@@ -12,6 +12,7 @@
 // sebelumnya tidak pernah muncul di navbar sekarang punya tempat.
 
 import { LIVE_PRODUCT_IDS, PRODUCT_NAMES, withLiveCount } from "@/lib/products/catalog";
+import { isOjolActive } from "@/lib/ojol/config";
 
 export type NavLink = {
   href: string;
@@ -98,7 +99,7 @@ export function buildNav(t: Translate, locale: "id" | "en" = "id"): NavItem[] {
       key: "services",
       kind: "links",
       label: t("nav.menu.services"),
-      match: ["/baas/", "/showroom/", "/ojol/", "/faq/"],
+      match: ["/baas/", "/showroom/", ...(isOjolActive() ? ["/ojol/"] : []), "/faq/"],
       links: [
         {
           href: "/baas/",
@@ -110,11 +111,16 @@ export function buildNav(t: Translate, locale: "id" | "en" = "id"): NavItem[] {
           title: "Experience Center",
           desc: t("nav.experienceCenter.description"),
         },
-        {
-          href: "/ojol/",
-          title: "Wedison Ojol",
-          desc: t("nav.ojol.description"),
-        },
+        // Disembunyikan selama program dijeda (lib/ojol/config.ts).
+        ...(isOjolActive()
+          ? [
+              {
+                href: "/ojol/",
+                title: "Wedison Ojol",
+                desc: t("nav.ojol.description"),
+              },
+            ]
+          : []),
         {
           href: "/faq/",
           title: "FAQ",
