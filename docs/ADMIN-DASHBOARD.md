@@ -214,6 +214,7 @@ Satu sumber kebenaran harga publik, dikelola di **/admin/pricing** (izin `pricin
 - Landing dan `/products`: harga "Mulai Rp … (OTR wilayah default)".
 - `/baas`: model & paket dari skema `baas` (`baasModelsFrom()` di `src/app/[locale]/baas/data.ts`).
 - `/ojol`: isi dialog Sewa Milik/Sewa Harian dari skema `rent-to-own`/`rental` (`src/app/[locale]/ojol/programs.ts`).
+  - Program ojol bisa disembunyikan total lewat `OJOL_PROGRAM.active` di `src/lib/ojol/config.ts` (saat ini **false**): `/ojol` jadi 404, hilang dari nav/footer/sitemap/llms.txt, dan skema ber-audience `ojol` tidak tampil di situs. Data di admin tidak berubah.
 - `/super-charge`: baris tarif SuperCharge. `llms.txt`: bagian "Pricing" lengkap untuk AI crawler.
 
 Setiap simpan di admin mem-bust cache API (tag `pricing`) dan memanggil webhook `/api/revalidate` Next, jadi perubahan tampil dalam hitungan detik. Seed awal: `server/prisma/seed-data/pricing.json` (sumber: knowledge source Dion v4, 25 Sep 2026; BaaS dari kampanye Sep 2026), dijalankan `npm run db:seed` (idempoten, tidak menimpa perubahan admin). Snapshot statis dibuat ulang dengan `node server/prisma/pricing-sync.mjs --fallback`.
