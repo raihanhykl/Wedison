@@ -1,6 +1,7 @@
 import { CONTACT, SITE_URL } from "@/lib/seo/site";
 import { joinCities, listedShowrooms } from "@/lib/seo/showrooms";
 import { getPricing, getShowrooms } from "@/lib/cms/api";
+import { isOjolActive } from "@/lib/ojol/config";
 import { addressLine, closureRange, dayRange, hoursRows, type PublicShowroom } from "@/lib/showrooms/showroom";
 import type { PublicPricing } from "@/lib/pricing/types";
 import { PRODUCT_NAMES, entriesFor, pick, schemesFor, sortedRegions, superchargeTariff, variantLabel } from "@/lib/pricing/select";
@@ -94,6 +95,15 @@ function build(pricingLines: string, all: PublicShowroom[]): string {
   const noCharge = listed.filter((s) => !s.hasSupercharge).map((s) => s.city);
   const chargeEn = joinCities(chargeCities, "en");
   const chargeId = joinCities(chargeCities, "id");
+  // Program ojol disembunyikan (lib/ojol/config.ts) -> bagian ini tidak ditulis sama sekali.
+  const ojolSection = isOjolActive()
+    ? `## Wedison Ojol
+
+- [Wedison Ojol (English)](${en("/ojol/")}): Electric motorcycle program for online ride-hailing (ojol) drivers, with a Rent To Own scheme (ojol drivers only, from Rp35,000 per day) and a daily rental scheme (from Rp50,000 per day) in Jabodetabek; Rent To Own is also available in Bali.
+- [Wedison Ojol (Bahasa Indonesia)](${id("/ojol/")}): Program motor listrik untuk driver ojek online, skema Rent To Own (khusus driver ojol, mulai Rp35.000 per hari) dan sewa harian (mulai Rp50.000 per hari) di Jabodetabek; Rent To Own juga tersedia di Bali.
+
+`
+    : "";
   const modelLinks = (locale: "id" | "en") =>
     LIVE_PRODUCT_IDS.map((model) =>
       `- [Wedison ${PRODUCT_NAMES[model]}](${u(locale, `/products/${model}/`)}): ${modelDescriptions[model][locale]}`,
@@ -210,12 +220,7 @@ ${pricingLines}
 - Current BaaS campaign models: Victory, Athena, and EdPower.
 - BaaS pricing, subscription terms, eligibility, availability, and promotional limits should be confirmed from the latest official Wedison commercial information.
 
-## Wedison Ojol
-
-- [Wedison Ojol (English)](${en("/ojol/")}): Electric motorcycle program for online ride-hailing (ojol) drivers, with a Rent To Own scheme (ojol drivers only, from Rp35,000 per day) and a daily rental scheme (from Rp50,000 per day) in Jabodetabek; Rent To Own is also available in Bali.
-- [Wedison Ojol (Bahasa Indonesia)](${id("/ojol/")}): Program motor listrik untuk driver ojek online, skema Rent To Own (khusus driver ojol, mulai Rp35.000 per hari) dan sewa harian (mulai Rp50.000 per hari) di Jabodetabek; Rent To Own juga tersedia di Bali.
-
-## Company
+${ojolSection}## Company
 
 ### English
 

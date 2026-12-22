@@ -5,6 +5,7 @@ import { PRESS_URLS } from "@public/data/press-urls";
 import { getArticles, getCareers, getPress, getTeaserList } from "@/lib/cms/api";
 import { localeUrl } from "@/lib/seo/site";
 import { isUnlaunchedProductPath } from "@/lib/products/catalog";
+import { isOjolActive, OJOL_PATH } from "@/lib/ojol/config";
 import { articlePath } from "@/lib/articles/paths";
 
 // Sitemap multi-locale. Halaman statis dari seoContent (id + en dengan hreflang), liputan pers
@@ -104,6 +105,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = Object.entries(seoContent)
     // Halaman model yang belum diluncurkan (noindex) tidak boleh masuk sitemap.
     .filter(([path]) => !isUnlaunchedProductPath(path))
+    // Program ojol yang disembunyikan (404) juga tidak boleh masuk sitemap.
+    .filter(([path]) => isOjolActive() || path !== OJOL_PATH)
     .flatMap(([path, seo]) =>
       LOCALES.map((locale) => ({
         url: localeUrl(locale, path),
