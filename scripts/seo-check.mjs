@@ -33,7 +33,8 @@ const PAGES = [
   "/id/media-center/",
   "/id/articles/",
   "/en/articles/",
-  "/id/ojol/",
+  // "/id/ojol/" dikeluarkan selama program ojol disembunyikan (src/lib/ojol/config.ts);
+  // tambahkan lagi saat OJOL_PROGRAM.active = true.
   "/id/baas/",
   "/en/career/",
 ];

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { stripLocale } from "@/app/lib/locale";
+import { isOjolActive } from "@/lib/ojol/config";
 
 /**
  * Halaman yang bagian paling atasnya BUKAN media gelap, jadi navbar transparan di
@@ -22,6 +23,8 @@ const LIGHT_TOP_ROUTES = [
 function routeHasLightTop(pathname: string): boolean {
   const path = stripLocale(pathname);
   if (LIGHT_TOP_ROUTES.includes(path)) return true;
+  // /ojol saat program disembunyikan = halaman 404 berlatar terang (bukan hero gelap).
+  if (path === "/ojol/" && !isOjolActive()) return true;
   // Halaman detail berita: banner terang, indeksnya tidak.
   if (path.startsWith("/media-center/") && path !== "/media-center/") return true;
   // Indeks dan detail artikel: header terang.

@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import OjolClient from "./client";
 import { getSEOMetadata } from "@/app/lib/seo1";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -5,8 +6,11 @@ import { breadcrumbSchema } from "@/lib/seo/schema";
 import type { Locale } from "@/app/lib/locale";
 import { getPricing } from "@/lib/cms/api";
 import { ojolProgramsFrom } from "./programs";
+import { isOjolActive } from "@/lib/ojol/config";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  // Program disembunyikan: jangan keluarkan metadata/SEO apa pun, langsung 404.
+  if (!isOjolActive()) notFound();
   const { locale } = await params;
   return getSEOMetadata({ locale: locale as Locale, path: "/ojol" });
 }
@@ -14,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function OjolPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const loc = (locale === "en" ? "en" : "id") as Locale;
+  if (!isOjolActive()) notFound();
   return (
     <div>
       <JsonLd

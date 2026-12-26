@@ -2,6 +2,7 @@ import { fontVariables } from "@/app/fonts";
 import "@/app/globals.css";
 import { LazyMotionProvider } from "@/components/motion/lazy-motion-provider";
 import { LanguageProvider } from "@/app/lib/language-context";
+import { withoutHiddenOjolCopy } from "@/lib/ojol/config";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { Toaster } from "@/components/ui/sonner";
@@ -34,10 +35,12 @@ export default async function LocaleLayout({
   // Muat kamus locale AKTIF di server (import dinamis) -> modul kamus locale lain
   // TIDAK pernah ikut ke client. Kamus dikirim sebagai prop lewat RSC (data + sedikit
   // elemen JSX statis) dan tetap ter-render ke HTML untuk SEO/no-JS.
-  const dictionary =
+  // Kunci kamus ojol dibuang selama program disembunyikan (lib/ojol/config.ts).
+  const dictionary = withoutHiddenOjolCopy(
     locale === "en"
       ? (await import("@/app/lib/dictionaries/en")).en
-      : (await import("@/app/lib/dictionaries/id")).id;
+      : (await import("@/app/lib/dictionaries/id")).id,
+  );
   // Data showroom dari admin (ISR + tag "showrooms"; backend mati -> snapshot) untuk form booking,
   // halaman Showroom, dan Kontak.
   const showrooms = await getShowrooms();
