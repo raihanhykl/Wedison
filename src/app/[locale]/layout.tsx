@@ -8,7 +8,8 @@ import Footer from "@/components/footer";
 import { Toaster } from "@/components/ui/sonner";
 import { BookingProvider } from "@/components/booking/booking-provider";
 import { ShowroomsProvider } from "@/components/showrooms/showrooms-context";
-import { getShowrooms } from "@/lib/cms/api";
+import { arePricesVisible, getShowrooms } from "@/lib/cms/api";
+import { withPricingCopy } from "@/lib/pricing/visibility";
 import { notFound } from "next/navigation";
 import { LOCALES, isLocale } from "@/app/lib/locale";
 import { ConsentModeDefault, GoogleTagManager } from "@/components/gtm";
@@ -36,10 +37,14 @@ export default async function LocaleLayout({
   // TIDAK pernah ikut ke client. Kamus dikirim sebagai prop lewat RSC (data + sedikit
   // elemen JSX statis) dan tetap ter-render ke HTML untuk SEO/no-JS.
   // Kunci kamus ojol dibuang selama program disembunyikan (lib/ojol/config.ts).
-  const dictionary = withoutHiddenOjolCopy(
-    locale === "en"
-      ? (await import("@/app/lib/dictionaries/en")).en
-      : (await import("@/app/lib/dictionaries/id")).id,
+  // Teks berharga dibuang/diganti selama harga disembunyikan dari admin (lib/pricing/visibility.ts).
+  const dictionary = withPricingCopy(
+    withoutHiddenOjolCopy(
+      locale === "en"
+        ? (await import("@/app/lib/dictionaries/en")).en
+        : (await import("@/app/lib/dictionaries/id")).id,
+    ),
+    await arePricesVisible(),
   );
   // Data showroom dari admin (ISR + tag "showrooms"; backend mati -> snapshot) untuk form booking,
   // halaman Showroom, dan Kontak.

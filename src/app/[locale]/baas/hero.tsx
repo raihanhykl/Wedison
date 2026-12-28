@@ -10,25 +10,36 @@ import { Reveal } from "@/components/motion/reveal";
 import { ArtDirectedImage } from "@/components/art-directed-image";
 import { EASE_OUT_EXPO } from "@/components/motion/config";
 import { whatsappUrl } from "@/lib/seo/site";
-import { BAAS_MODELS, perDay, rupiah, type BaasModel } from "./data";
+import { BookingTrigger } from "@/components/booking/booking-trigger";
+import { cn } from "@/lib/utils";
+import { BAAS_PRODUCTS, perDay, rupiah, type BaasModel } from "./data";
+
+const OUTLINE = "border-white/40 bg-white/5 text-white hover:bg-white/15 hover:text-white";
 
 /**
  * Hero BaaS — pesan #1 kampanye: "Baterai bukan lagi urusan Anda" (garansi seumur hidup).
  * Full-bleed foto produk + scrim forest, konten kiri-bawah, strip tiga fakta di bawahnya.
  * SEMENTARA: foto hero produk Victory sebagai placeholder sampai aset khusus BaaS tersedia.
+ *
+ * `models` null = harga disembunyikan dari admin: tanpa stat biaya harian, dan tombol menuju
+ * konfigurator (yang ikut hilang) diganti WhatsApp + booking test ride.
  */
-export default function BaasHero({ models = BAAS_MODELS }: { models?: BaasModel[] }) {
+export default function BaasHero({ models }: { models: BaasModel[] | null }) {
   const { t, language } = useLanguage();
-  const victory = models.find((mo) => mo.id === "victory") ?? models[0];
-  const cheapest = Math.min(...models.flatMap((mo) => mo.plans.map((p) => p.monthly)));
+  const cover = models?.find((mo) => mo.id === "victory") ?? models?.[0] ?? BAAS_PRODUCTS.victory;
+  const cheapest = models ? Math.min(...models.flatMap((mo) => mo.plans.map((p) => p.monthly))) : null;
 
   const stats = [
     { label: t("baas.hero.stat.warranty"), value: t("baas.hero.stat.warrantyValue") },
-    {
-      label: t("baas.hero.stat.daily"),
-      value: `≈ ${rupiah(perDay(cheapest), language)}`,
-      suffix: t("baas.hero.stat.dailySuffix"),
-    },
+    ...(cheapest != null
+      ? [
+          {
+            label: t("baas.hero.stat.daily"),
+            value: `≈ ${rupiah(perDay(cheapest), language)}`,
+            suffix: t("baas.hero.stat.dailySuffix"),
+          },
+        ]
+      : []),
     { label: t("baas.hero.stat.vehicle"), value: t("baas.hero.stat.vehicleValue") },
   ];
 
@@ -43,8 +54,8 @@ export default function BaasHero({ models = BAAS_MODELS }: { models?: BaasModel[
           transition={{ duration: 1.4, ease: EASE_OUT_EXPO }}
         >
           <ArtDirectedImage
-            desktop={victory.image}
-            mobile={victory.imageMobile}
+            desktop={cover.image}
+            mobile={cover.imageMobile}
             alt={t("baas.hero.imageAlt")}
             priority
             className="object-cover object-[70%_center] sm:object-[center_45%]"
@@ -67,17 +78,19 @@ export default function BaasHero({ models = BAAS_MODELS }: { models?: BaasModel[
               {t("baas.hero.description")}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="bg-white text-forest hover:bg-white/90">
-                <Link href="#hitung">
-                  {t("baas.hero.ctaPrimary")}
-                  <ArrowRight className="h-5 w-5" />
-                </Link>
-              </Button>
+              {models && (
+                <Button asChild size="lg" className="bg-white text-forest hover:bg-white/90">
+                  <Link href="#hitung">
+                    {t("baas.hero.ctaPrimary")}
+                    <ArrowRight className="h-5 w-5" />
+                  </Link>
+                </Button>
+              )}
               <Button
                 asChild
                 size="lg"
-                variant="outline"
-                className="border-white/40 bg-white/5 text-white hover:bg-white/15 hover:text-white"
+                variant={models ? "outline" : "default"}
+                className={models ? OUTLINE : "bg-white text-forest hover:bg-white/90"}
               >
                 <a
                   href={whatsappUrl(
@@ -92,18 +105,25 @@ export default function BaasHero({ models = BAAS_MODELS }: { models?: BaasModel[
                   {t("baas.hero.ctaSecondary")}
                 </a>
               </Button>
+              {!models && (
+                <BookingTrigger asChild purpose="testRide" source="baas-cta">
+                  <Button size="lg" variant="outline" className={OUTLINE}>
+                    {t("baas.cta.secondary")}
+                  </Button>
+                </BookingTrigger>
+              )}
             </div>
           </Reveal>
 
           {/* Strip fakta: tiga klaim yang boleh dikatakan, tanpa harga unit yang berdiri sendiri. */}
           <Reveal delay={0.25} className="mt-12 sm:mt-16">
-            <dl className="grid grid-cols-1 gap-4 border-t border-white/15 pt-6 sm:grid-cols-3 sm:gap-8">
+            <dl className={cn("grid grid-cols-1 gap-4 border-t border-white/15 pt-6 sm:gap-8", stats.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
               {stats.map((s) => (
                 <div key={s.label}>
                   <dt className="text-xs uppercase tracking-[0.14em] text-forest-muted">{s.label}</dt>
                   <dd className="mt-1.5 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
                     {s.value}
-                    {s.suffix ? (
+                    {"suffix" in s ? (
                       <span className="ml-1 text-base font-medium text-forest-muted">{s.suffix}</span>
                     ) : null}
                   </dd>

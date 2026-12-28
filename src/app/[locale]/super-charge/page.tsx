@@ -49,8 +49,8 @@ export default async function SuperChargePage({
   const loc = (locale === "en" ? "en" : "id") as Locale;
   const stats = await networkStats();
   const pricing = await getPricing();
-  const sc = pricing.settings.supercharge;
-  const tariff = sc.enabled ? { athena: sc.tariff.athena, victory: sc.tariff.victory, edpower: sc.tariff.edpower, unit: loc === "en" ? sc.unitEn : sc.unitId } : null;
+  const sc = pricing?.settings.supercharge; // null = harga disembunyikan dari admin
+  const tariff = sc?.enabled ? { athena: sc.tariff.athena, victory: sc.tariff.victory, edpower: sc.tariff.edpower, unit: loc === "en" ? sc.unitEn : sc.unitId } : null;
 
   return (
     // Bukan <main>: landmark <main> tunggal disediakan layout locale (#konten).

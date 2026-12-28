@@ -4,10 +4,12 @@ import { prisma } from "../../lib/prisma.js";
 import { validate, getValidated } from "../../middleware/validate.js";
 import { requireAuth, requireModule, requireWrite, requireDelete } from "../../middleware/auth.js";
 import { cached, invalidate, CacheTags } from "../../lib/cache.js";
+import { revalidateFrontend } from "../../lib/revalidate.js";
 import { logActivity } from "../../lib/activity.js";
 import { settingMeta } from "../../lib/setting-meta.js";
 import { notFound, conflict, badRequest } from "../../lib/errors.js";
 import { getPricingSettings, pricingSettingsSchema, savePricingSettings } from "./pricing.settings.js";
+import { PRICING_VISIBILITY_KEY, isPricingVisible, pricingVisibilitySchema, savePricingVisibility } from "./pricing.visibility.js";
 import { MODEL, VARIANT } from "./consumer-financing.js";
 import { consumerFinancingRouter } from "./consumer-financing.routes.js";
 
@@ -104,7 +106,7 @@ pricingRouter.use("/consumer-financing", consumerFinancingRouter);
 // Semua data untuk halaman admin dalam satu panggilan.
 pricingRouter.get("/", async (_req, res, next) => {
   try {
-    const [regions, schemes, entries, terms, settings, settingsMeta, consumerFinancing, financingPartners] = await Promise.all([
+    const [regions, schemes, entries, terms, settings, settingsMeta, consumerFinancing, financingPartners, visible, visibilityMeta] = await Promise.all([
       prisma.priceRegion.findMany({ orderBy: [{ sortOrder: "asc" }, { nameId: "asc" }] }),
       prisma.pricingScheme.findMany({ orderBy: [{ sortOrder: "asc" }, { nameId: "asc" }] }),
       prisma.priceEntry.findMany({ orderBy: [{ model: "asc" }, { variant: "asc" }] }),
@@ -113,8 +115,10 @@ pricingRouter.get("/", async (_req, res, next) => {
       settingMeta("pricing_settings"),
       prisma.consumerFinancing.findMany(),
       prisma.financingPartner.findMany({ orderBy: [{ createdAt: "asc" }, { id: "desc" }], omit: { nameKey: true } }),
+      isPricingVisible(),
+      settingMeta(PRICING_VISIBILITY_KEY),
     ]);
-    res.json({ ok: true, data: { regions, schemes, entries, terms, settings, settingsMeta, consumerFinancing, financingPartners } });
+    res.json({ ok: true, data: { visible, visibilityMeta, regions, schemes, entries, terms, settings, settingsMeta, consumerFinancing, financingPartners } });
   } catch (e) {
     next(e);
   }
@@ -292,6 +296,27 @@ pricingRouter.put("/settings", requireWrite("pricing"), validate(pricingSettings
   }
 });
 
+// ── Saklar: tampilkan / sembunyikan semua harga di situs publik ──────────
+pricingRouter.put("/visibility", requireWrite("pricing"), validate(pricingVisibilitySchema), async (req, res, next) => {
+  try {
+    const { visible } = getValidated<typeof pricingVisibilitySchema>(req);
+    const previous = await isPricingVisible();
+    await savePricingVisibility(visible);
+    // Webhook ditunggu (bukan fire-and-forget) supaya admin tahu bila situs belum ikut segar.
+    invalidate([CacheTags.pricing, CacheTags.dashboard], { notifyFrontend: false });
+    const published = (await revalidateFrontend([CacheTags.pricing])) || (await revalidateFrontend([CacheTags.pricing]));
+    logActivity(req, {
+      action: "update",
+      entity: "pricing_visibility",
+      summary: visible ? "Turned ON prices on the website" : "Turned OFF prices on the website",
+      meta: { from: previous, to: visible, published },
+    });
+    res.json({ ok: true, data: { visible, published, meta: await settingMeta(PRICING_VISIBILITY_KEY) } });
+  } catch (e) {
+    next(e);
+  }
+});
+
 // ── Publik: snapshot untuk Next.js (ISR, tag "pricing") ──────────────────
 const lower = <T extends string>(v: T) => v.toLowerCase();
 /** Enum model → id publik yang sama dengan slug URL: BEES_PRO → "bees-pro". */
@@ -300,6 +325,14 @@ const modelId = (v: string) => v.toLowerCase().replace(/_/g, "-");
 export const publicPricingRouter = Router();
 publicPricingRouter.get("/", async (_req, res, next) => {
   try {
+    // Bisa berubah sewaktu-waktu oleh admin: jangan disimpan proxy/browser (Next punya cache sendiri).
+    res.setHeader("Cache-Control", "no-store");
+    // Dibaca langsung dari DB di setiap request, di luar `cached`, supaya tidak pernah basi.
+    // Saat disembunyikan tidak ada satu angka pun yang keluar dari API publik.
+    if (!(await isPricingVisible())) {
+      res.json({ visible: false });
+      return;
+    }
     const data = await cached("public:pricing", [CacheTags.pricing], async () => {
       const [regions, schemes, settings] = await Promise.all([
         prisma.priceRegion.findMany({ where: { isActive: true }, orderBy: [{ sortOrder: "asc" }, { nameId: "asc" }] }),
@@ -383,7 +416,7 @@ publicPricingRouter.get("/", async (_req, res, next) => {
         updatedAt: updatedAt.toISOString(),
       };
     });
-    res.json(data);
+    res.json({ visible: true, ...data });
   } catch (e) {
     next(e);
   }

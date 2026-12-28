@@ -24,8 +24,8 @@ import hero from "./hero.module.css";
 
 type Props = {
   motorType: string;
-  /** Snapshot modul Pricing (server). Tanpa ini section harga tidak dirender. */
-  pricing?: PublicPricing;
+  /** Snapshot modul Pricing (server). null = disembunyikan dari admin -> section harga tidak dirender. */
+  pricing: PublicPricing | null;
 };
 
 export default function ProductPageComponent({ motorType, pricing }: Props) {

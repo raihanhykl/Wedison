@@ -387,7 +387,7 @@ export type AdminConsumerFinancing = AuditFields & {
   updatedAt: string;
 };
 export type AdminFinancingPartner = AuditFields & { id: string; name: string; isActive: boolean };
-export type PricingData = { regions: PriceRegion[]; schemes: PricingScheme[]; entries: PriceEntry[]; terms: PricingTerms[]; settings: PricingSettings; settingsMeta: AuditFields | null; consumerFinancing: AdminConsumerFinancing[]; financingPartners: AdminFinancingPartner[] };
+export type PricingData = { visible: boolean; visibilityMeta: AuditFields | null; regions: PriceRegion[]; schemes: PricingScheme[]; entries: PriceEntry[]; terms: PricingTerms[]; settings: PricingSettings; settingsMeta: AuditFields | null; consumerFinancing: AdminConsumerFinancing[]; financingPartners: AdminFinancingPartner[] };
 
 export const PRICING_MODEL_LABEL: Record<PricingModel, string> = { BEES: "Bees", BEES_PRO: "Bees Pro", ATHENA: "Athena", VICTORY: "Victory", TANK: "Tank", EDPOWER: "EdPower" };
 export const PRICING_VARIANT_LABEL: Record<PricingVariant, string> = { SINGLE: "Single variant", REGULAR: "Regular battery", EXTENDED: "Extended battery" };

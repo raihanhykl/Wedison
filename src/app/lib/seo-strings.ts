@@ -7,6 +7,7 @@
 // klaim angka (jarak, kecepatan, waktu charging) HARUS sama dengan kamus spesifikasi.
 // Gambar OG: 1200x630 di /public/og (dibuat dari aset resmi; lihat docs/SEO-AUDIT-2026-09.md).
 
+import { isPriceKeyword } from "@/lib/pricing/visibility";
 import { formatProductNames, LIVE_PRODUCT_IDS } from "@/lib/products/catalog";
 
 export type Locale = "id" | "en";
@@ -14,6 +15,8 @@ export type Locale = "id" | "en";
 export type LocaleSEO = {
   title: string;
   description: string;
+  /** Pengganti `description` yang menyebut harga, dipakai saat harga disembunyikan dari admin. */
+  descriptionNoPrice?: string;
   keywords: string[];
 };
 
@@ -291,12 +294,16 @@ export const seoContent: Record<string, PageSEO> = {
       title: "Wedison Bees Pro – Motor Listrik Sporty, SuperCharge",
       description:
         "Wedison Bees Pro, motor listrik sporty dengan garis bodi tajam dan dukungan SuperCharge. Kenali desainnya, lihat harga, dan jadwalkan test ride.",
+      descriptionNoPrice:
+        "Wedison Bees Pro, motor listrik sporty dengan garis bodi tajam dan dukungan SuperCharge. Kenali desainnya dan jadwalkan test ride.",
       keywords: ["motor listrik sporty", "wedison bees pro", "motor listrik pengisian cepat", "harga bees pro", "supercharge wedison"],
     },
     en: {
       title: "Wedison Bees Pro – Sporty Electric Scooter, SuperCharge",
       description:
         "Meet Wedison Bees Pro, a sporty electric scooter with sharp body lines and SuperCharge support. Explore the design, check prices and book a test ride.",
+      descriptionNoPrice:
+        "Meet Wedison Bees Pro, a sporty electric scooter with sharp body lines and SuperCharge support. Explore the design and book a test ride.",
       keywords: ["sporty electric scooter", "wedison bees pro", "fast charging electric scooter", "bees pro price", "wedison supercharge"],
     },
   },
@@ -309,12 +316,16 @@ export const seoContent: Record<string, PageSEO> = {
       title: "Wedison Tank – Motor Listrik Utilitas, SuperCharge",
       description:
         "Wedison Tank, motor listrik utilitas dengan rak belakang, sandaran penumpang, dan SuperCharge. Kenali desainnya, lihat harga, dan jadwalkan test ride.",
+      descriptionNoPrice:
+        "Wedison Tank, motor listrik utilitas dengan rak belakang, sandaran penumpang, dan SuperCharge. Kenali desainnya dan jadwalkan test ride.",
       keywords: ["motor listrik utilitas", "wedison tank", "motor listrik untuk usaha", "motor listrik dengan rak belakang", "supercharge wedison"],
     },
     en: {
       title: "Wedison Tank – Utility Electric Scooter, SuperCharge",
       description:
         "Meet Wedison Tank, a utility electric scooter with a rear rack, passenger backrest and SuperCharge. Explore the design, see prices and book a test ride.",
+      descriptionNoPrice:
+        "Meet Wedison Tank, a utility electric scooter with a rear rack, passenger backrest and SuperCharge. Explore the design and book a test ride.",
       keywords: ["utility electric scooter", "wedison tank", "electric scooter with rear rack", "tank electric scooter price", "wedison supercharge"],
     },
   },
@@ -600,6 +611,8 @@ export const seoContent: Record<string, PageSEO> = {
       title: "BaaS Wedison – Beli Motor, Langganan Baterai",
       description:
         "Battery as a Service Wedison: beli motornya, langganan baterainya mulai Rp390.000/bulan. Garansi baterai seumur hidup untuk Victory, Athena, dan EdPower.",
+      descriptionNoPrice:
+        "Battery as a Service Wedison: beli motornya, langganan baterainya setiap bulan. Garansi baterai seumur hidup untuk Victory, Athena, dan EdPower.",
       keywords: [
         "wedison",
         "baas",
@@ -614,6 +627,8 @@ export const seoContent: Record<string, PageSEO> = {
       title: "Wedison BaaS – Buy the Bike, Subscribe to the Battery",
       description:
         "Wedison Battery as a Service: buy the bike, subscribe to the battery from Rp390,000/month. Lifetime battery warranty on Victory, Athena and EdPower.",
+      descriptionNoPrice:
+        "Wedison Battery as a Service: buy the bike, subscribe to the battery monthly. Lifetime battery warranty on Victory, Athena and EdPower.",
       keywords: [
         "wedison",
         "baas",
@@ -722,3 +737,10 @@ export const seoContent: Record<string, PageSEO> = {
     },
   },
 };
+
+/** SEO satu halaman; saat harga disembunyikan: deskripsi & kata kunci yang menyebut harga diganti/dibuang. */
+export function localeSeo(path: string, locale: Locale, pricesVisible: boolean): LocaleSEO | undefined {
+  const seo = seoContent[path]?.[locale];
+  if (!seo || pricesVisible) return seo;
+  return { ...seo, description: seo.descriptionNoPrice ?? seo.description, keywords: seo.keywords.filter((k) => !isPriceKeyword(k)) };
+}

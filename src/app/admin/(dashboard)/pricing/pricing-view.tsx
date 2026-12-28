@@ -25,6 +25,7 @@ import {
 import { RegionsPanel, SchemesPanel } from "./pricing-catalog";
 import { ConsumerFinancingPanel } from "./consumer-financing-panel";
 import { FinancingPartnersPanel } from "./financing-partners-panel";
+import { VisibilityCard } from "./visibility-card";
 import { AuditLine } from "@/components/admin/audit";
 import { ALL_PRODUCT_IDS, PRODUCTS } from "@/lib/products/catalog";
 
@@ -51,8 +52,10 @@ export function PricingView() {
       {isLoading || !data ? (
         <Skeleton className="h-96 w-full" />
       ) : (
+        <>
+        <VisibilityCard visible={data.visible} meta={data.visibilityMeta} />
         <Tabs value={tab} onValueChange={setTab}>
-          <TabsList className="h-auto flex-wrap">
+          <TabsList className="h-auto! flex-wrap">
             <TabsTrigger value="prices">Prices</TabsTrigger>
             <TabsTrigger value="consumer-financing">Consumer financing</TabsTrigger>
             <TabsTrigger value="financing-partners">Financing partners</TabsTrigger>
@@ -69,6 +72,7 @@ export function PricingView() {
           <TabsContent value="regions" className="mt-4"><RegionsPanel data={data} /></TabsContent>
           <TabsContent value="settings" className="mt-4"><SettingsPanel settings={data.settings} regions={data.regions} meta={data.settingsMeta} /></TabsContent>
         </Tabs>
+        </>
       )}
     </>
   );
