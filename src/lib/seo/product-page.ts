@@ -3,7 +3,7 @@
 // dari kamus (sumber yang sama dengan tabel Bandingkan) agar schema = konten halaman.
 import "server-only";
 import type { Locale } from "@/app/lib/locale";
-import { seoContent } from "@/app/lib/seo-strings";
+import { localeSeo } from "@/app/lib/seo-strings";
 import { dictText, loadDictionary } from "./dictionary";
 import { breadcrumbSchema, productSchema, type JsonLdObject } from "./schema";
 import type { PublicPricing } from "@/lib/pricing/types";
@@ -37,10 +37,10 @@ export function productsBreadcrumb(locale: Locale) {
   ];
 }
 
-export async function productPageJsonLd(locale: Locale, id: ProductId, pricing?: PublicPricing): Promise<JsonLdObject[]> {
+export async function productPageJsonLd(locale: Locale, id: ProductId, pricing: PublicPricing | null): Promise<JsonLdObject[]> {
   const dict = await loadDictionary(locale);
   const path = `/products/${id}`;
-  const seo = seoContent[path][locale];
+  const seo = localeSeo(path, locale, pricing !== null)!;
 
   const specs = SPEC_KEYS.map(([cat, key]) => ({
     label: dictText(dict, `specs.category.${cat}.${key}`),

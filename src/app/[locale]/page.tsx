@@ -31,7 +31,7 @@ export async function generateMetadata({
 export default async function Page() {
   const [remote, pricing] = await Promise.all([getStations(), getPricing()]);
   const sites = remote?.features.length ? remote.features : SITES.features;
-  const prices = startingPrices(pricing);
+  const prices = pricing ? startingPrices(pricing) : undefined; // null = harga disembunyikan dari admin
   return (
     <>
       <div className="">

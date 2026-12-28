@@ -2,7 +2,8 @@
 // Menghasilkan title/description, canonical + hreflang (id/en/x-default), OpenGraph/Twitter,
 // dan directive robots (noindex otomatis di staging/preview, lihat src/lib/seo/site.ts).
 import type { Metadata } from "next";
-import { seoContent, type Locale } from "./seo-strings";
+import { localeSeo, seoContent, type Locale } from "./seo-strings";
+import { arePricesVisible } from "@/lib/cms/api";
 import { DEFAULT_OG_IMAGE, NOINDEX, SITE_NAME, absUrl, localeUrl } from "@/lib/seo/site";
 
 type Args = {
@@ -46,7 +47,7 @@ export function robotsFor(noIndex?: boolean): NonNullable<Metadata["robots"]> {
   return NOINDEX || noIndex ? ROBOTS_NOINDEX : ROBOTS_INDEX;
 }
 
-export function getSEOMetadata({
+export async function getSEOMetadata({
   locale,
   path,
   title,
@@ -56,11 +57,12 @@ export function getSEOMetadata({
   availableLocales,
   canonicalLocale,
   noIndex,
-}: Args): Metadata {
+}: Args): Promise<Metadata> {
   const content = seoContent[path];
-  const t = title ?? content?.[locale].title ?? SITE_NAME;
-  const d = description ?? content?.[locale].description ?? "";
-  const kw = keywords ?? content?.[locale].keywords ?? [];
+  const seo = localeSeo(path, locale, await arePricesVisible());
+  const t = title ?? seo?.title ?? SITE_NAME;
+  const d = description ?? seo?.description ?? "";
+  const kw = keywords ?? seo?.keywords ?? [];
   const ogImage = absUrl(image ?? content?.image ?? DEFAULT_OG_IMAGE);
 
   const locales = availableLocales ?? (["id", "en"] as Locale[]);

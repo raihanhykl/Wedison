@@ -19,6 +19,9 @@ export default async function OjolPage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const loc = (locale === "en" ? "en" : "id") as Locale;
   if (!isOjolActive()) notFound();
+  // Isi halaman ini adalah harga (termasuk di gambar), jadi ikut tertutup saat harga disembunyikan.
+  const pricing = await getPricing();
+  if (!pricing) notFound();
   return (
     <div>
       <JsonLd
@@ -27,7 +30,7 @@ export default async function OjolPage({ params }: { params: Promise<{ locale: s
           { name: "Wedison Ojol", path: "/ojol" },
         ])}
       />
-      <OjolClient programs={ojolProgramsFrom(await getPricing())} />
+      <OjolClient programs={ojolProgramsFrom(pricing)} />
     </div>
   );
 }

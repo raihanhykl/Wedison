@@ -15,7 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ProductsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const loc = (locale === "en" ? "en" : "id") as Locale;
-  const prices = startingPrices(await getPricing());
+  const pricing = await getPricing();
+  const prices = pricing ? startingPrices(pricing) : undefined; // null = harga disembunyikan dari admin
   return (
     <>
       <JsonLd

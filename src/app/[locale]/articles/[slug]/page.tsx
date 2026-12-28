@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const a = await getArticle(loc, slug);
   if (!a) return {};
 
-  const base = getSEOMetadata({
+  const base = await getSEOMetadata({
     locale: loc,
     path: articlePath(slug),
     title: a.seoTitle ?? a.title,

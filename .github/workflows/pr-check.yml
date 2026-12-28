@@ -34,6 +34,8 @@ jobs:
           (PORT=3999 HOSTNAME=127.0.0.1 node .next/standalone/server.js > /tmp/web.log 2>&1 &)
           for i in $(seq 1 40); do curl -sf -o /dev/null http://127.0.0.1:3999/id/ && break; sleep 1; done
           node scripts/seo-check.mjs http://127.0.0.1:3999 || { echo "--- server log ---"; cat /tmp/web.log; exit 1; }
+          # Backend mati = harga wajib tersembunyi; menangkap nominal yang di-hardcode di halaman mana pun.
+          node scripts/pricing-visibility-check.mjs http://127.0.0.1:3999 hidden
         env:
           API_INTERNAL_URL: http://127.0.0.1:4003
 
