@@ -7,8 +7,8 @@
  *   node scripts/pricing-visibility-check.mjs http://127.0.0.1:3000 hidden
  *   node scripts/pricing-visibility-check.mjs http://127.0.0.1:3000 visible
  *
- * Konten yang ditulis bebas di CMS (artikel, berita, teaser) hanya diberi PERINGATAN: saklar tidak
- * mengubah tulisan editor. Karier dilewati (nominal di sana adalah gaji). Exit 1 bila ada kegagalan.
+ * Konten yang ditulis bebas (artikel, berita, teaser, caption Instagram di Media Center) hanya diberi
+ * PERINGATAN: saklar tidak mengubah tulisan editor. Karier dilewati (nominal di sana adalah gaji). Exit 1 bila ada kegagalan.
  */
 const base = (process.argv[2] ?? "http://127.0.0.1:3000").replace(/\/+$/, "");
 const mode = process.argv[3];
@@ -27,6 +27,10 @@ const LEAKS = {
   "kunci kamus harga": /pricing\.(?:title|region|financing|summary|cta)|baas\.calc\.|supercharge\.how\.tariff|@noPrice/,
 };
 const CMS = /\/(?:articles|media-center\/news|showroom)\/[^/]+\/$/;
+// Indeks Media Center memuat caption Instagram (diambil langsung bila API mati, mis. di CI). Hanya nominal
+// di teksnya yang ditoleransi; kebocoran struktural (field harga, schema, kunci kamus) tetap gagal.
+const CAPTIONS = /^\/(?:id|en)\/media-center\/$/;
+const isEditorial = (path, leak) => CMS.test(path) || (CAPTIONS.test(path) && leak.startsWith("nominal"));
 const SKIP = /\/career\//;
 // Saat harga tampil, halaman-halaman ini wajib memuat nominal.
 const MUST_SHOW = /^\/(?:id|en)\/(?:products\/(?:[^/]+\/)?|baas\/|super-charge\/)?$/;
@@ -59,7 +63,7 @@ await Promise.all(
       }
       for (const [name, re] of Object.entries(LEAKS)) {
         const m = re.exec(body);
-        if (m) (CMS.test(path) ? warn : fail)(`${path}: ${name} → "${context(body, m)}"`);
+        if (m) (isEditorial(path, name) ? warn : fail)(`${path}: ${name} → "${context(body, m)}"`);
       }
     }
   }),

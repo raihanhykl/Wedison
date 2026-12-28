@@ -214,7 +214,7 @@ Satu sumber kebenaran harga publik, dikelola di **/admin/pricing** (izin `pricin
 - Hilang: kartu beranda & `/products`, section harga + simulasi cicilan di halaman produk ("Beli Sekarang" membuka form booking), konfigurator & biaya harian `/baas`, tarif `/super-charge`, JSON-LD `AggregateOffer`, meta description/keywords yang menyebut harga, bagian Pricing di `llms.txt`. `/ojol` (bila aktif) ikut 404.
 - Teks kamus yang memuat harga: tulis variannya di bawahnya dengan akhiran `@noPrice`; kunci khusus komponen harga dibuang (`src/lib/pricing/visibility.ts`). Untuk SEO pakai `descriptionNoPrice` di `seo-strings.ts`.
 - **Gagal = sembunyi**: bila backend tidak terjangkau (termasuk build di CI) harga dianggap tersembunyi. Setelah deploy, webhook revalidate memunculkannya lagi. Jadi "harga hilang padahal saklar ON" → cek API dan webhook revalidate.
-- **Tidak terjangkau saklar**: tulisan bebas di artikel/berita/teaser, jawaban chatbot Cekat, dan hasil pencarian Google yang belum di-crawl ulang.
+- **Tidak terjangkau saklar**: tulisan bebas di artikel/berita/teaser, caption Instagram di Media Center, jawaban chatbot Cekat, dan hasil pencarian Google yang belum di-crawl ulang.
 - Tes: `server/test/pricing-visibility.api.test.ts` dan `node scripts/pricing-visibility-check.mjs <url> hidden|visible` (merayapi seluruh sitemap; mode `hidden` juga jalan di CI).
 
 **Konsumen di situs** (semua lewat `getPricing()` di `src/lib/cms/api.ts`, ISR 300 dtk + tag `pricing`; modul harga kosong tetapi saklar ON → `src/data/pricing-fallback.ts`):
