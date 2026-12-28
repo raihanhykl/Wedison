@@ -2106,6 +2106,7 @@ export const id = {
   "baas.hero.titleHighlight": "urusan Anda.",
   "baas.hero.description":
     "Beli motornya, langganan baterainya. Garansi baterai seumur hidup, harga masuk lebih ringan, dan biaya yang bisa Anda hitung per hari.",
+  "baas.hero.description@noPrice": "Beli motornya, langganan baterainya. Baterai bergaransi seumur hidup selama Anda berlangganan.",
   "baas.hero.ctaPrimary": "Hitung Biaya Anda",
   "baas.hero.ctaSecondary": "Konsultasi via WhatsApp",
   "baas.hero.imageAlt":
@@ -2160,9 +2161,11 @@ export const id = {
   "baas.included.1.desc":
     "Selama Anda berlangganan, performa baterai menjadi tanggung jawab kami. Menurun? Diganti.",
   "baas.included.2.title": "Insentif pengisian Rp 2.000.000",
+  "baas.included.2.title@noPrice": "Insentif pengisian daya",
   "baas.included.2.desc": "Kredit pengisian daya untuk memulai perjalanan Anda.",
   "baas.included.3.title": "Adapter pengisian gratis",
   "baas.included.3.desc": "Senilai Rp 1.700.000, untuk mengisi daya di rumah setiap hari.",
+  "baas.included.3.desc@noPrice": "Untuk mengisi daya di rumah setiap hari.",
   "baas.included.4.title": "Garansi kendaraan 3 tahun / 100.000 km",
   "baas.included.4.desc": "Mana yang tercapai lebih dulu.",
   "baas.included.5.title": "2 kunci mekanik",
@@ -2199,6 +2202,7 @@ export const id = {
   "baas.compare.4.label": "Biaya bulanan",
   "baas.compare.4.regular": "Tidak ada",
   "baas.compare.4.baas": "Mulai Rp 390.000",
+  "baas.compare.4.baas@noPrice": "Langganan baterai",
   "baas.compare.5.label": "Insentif pengisian dan adapter",
   "baas.compare.5.regular": "Mengikuti promo berjalan",
   "baas.compare.5.baas": "Termasuk",

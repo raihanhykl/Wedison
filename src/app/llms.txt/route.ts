@@ -84,7 +84,7 @@ function showroomLine(s: PublicShowroom): string {
   return `- ${s.name}: ${addressLine(s)}. WhatsApp +${s.whatsapp}.${facilities ? ` Facilities: showroom, ${facilities}.` : ""} Opening hours (${s.tzLabel}): ${hours}${holiday}.${status}${closures}`;
 }
 
-function build(pricingLines: string, all: PublicShowroom[]): string {
+function build(pricing: PublicPricing | null, all: PublicShowroom[]): string {
   const u = (locale: "id" | "en", p = "/") => `${SITE_URL}/${locale}${p}`;
   const en = (p?: string) => u("en", p);
   const id = (p?: string) => u("id", p);
@@ -96,7 +96,7 @@ function build(pricingLines: string, all: PublicShowroom[]): string {
   const chargeEn = joinCities(chargeCities, "en");
   const chargeId = joinCities(chargeCities, "id");
   // Program ojol disembunyikan (lib/ojol/config.ts) -> bagian ini tidak ditulis sama sekali.
-  const ojolSection = isOjolActive()
+  const ojolSection = isOjolActive() && pricing
     ? `## Wedison Ojol
 
 - [Wedison Ojol (English)](${en("/ojol/")}): Electric motorcycle program for online ride-hailing (ojol) drivers, with a Rent To Own scheme (ojol drivers only, from Rp35,000 per day) and a daily rental scheme (from Rp50,000 per day) in Jabodetabek; Rent To Own is also available in Bali.
@@ -104,6 +104,10 @@ function build(pricingLines: string, all: PublicShowroom[]): string {
 
 `
     : "";
+  // null = harga disembunyikan dari admin (atau backend tidak terjangkau): tanpa angka apa pun.
+  const pricingSection = pricing
+    ? `## Pricing (official, from the Wedison pricing module)\n\n${pricingSummary(pricing)}`
+    : `## Pricing\n\n- For current prices, contact an official Wedison showroom or WhatsApp +${CONTACT.whatsapp}.`;
   const modelLinks = (locale: "id" | "en") =>
     LIVE_PRODUCT_IDS.map((model) =>
       `- [Wedison ${PRODUCT_NAMES[model]}](${u(locale, `/products/${model}/`)}): ${modelDescriptions[model][locale]}`,
@@ -206,14 +210,12 @@ ${showrooms}
 - Available user manuals (PDF) are listed on the [FAQ page](${en("/faq/")}#user-manual).
 - Current battery and warranty terms should always be confirmed from the latest official Wedison information.
 
-## Pricing (official, from the Wedison pricing module)
-
-${pricingLines}
+${pricingSection}
 
 ## BaaS
 
-- [Battery as a Service (English)](${en("/baas/")}): Buy the bike, subscribe to the battery. Prices, plans, inclusions and FAQ.
-- [Battery as a Service (Bahasa Indonesia)](${id("/baas/")}): Beli motornya, langganan baterainya. Harga, paket, yang termasuk, dan tanya jawab.
+- [Battery as a Service (English)](${en("/baas/")}): Buy the bike, subscribe to the battery. ${pricing ? "Prices, plans, inclusions" : "Plans, inclusions"} and FAQ.
+- [Battery as a Service (Bahasa Indonesia)](${id("/baas/")}): Beli motornya, langganan baterainya. ${pricing ? "Harga, paket" : "Paket"}, yang termasuk, dan tanya jawab.
 - Battery as a Service (BaaS) separates the battery from the motorcycle purchase to reduce the upfront ownership cost.
 - Core BaaS proposition: the battery is no longer the rider's problem.
 - Lifetime battery warranty is the primary BaaS benefit. It applies only to BaaS; regular purchases carry the standard 3-year or 100,000 km battery warranty.
@@ -251,10 +253,11 @@ ${ojolSection}## Company
 
 export async function GET() {
   const [pricing, showrooms] = await Promise.all([getPricing(), getShowrooms()]);
-  return new Response(build(pricingSummary(pricing), showrooms), {
+  return new Response(build(pricing, showrooms), {
     headers: {
       "content-type": "text/plain; charset=utf-8",
-      "cache-control": "public, max-age=3600, s-maxage=86400",
+      // Singkat: harga bisa disembunyikan admin kapan saja, salinan lama tidak boleh bertahan lama.
+      "cache-control": "public, max-age=300, s-maxage=300",
     },
   });
 }

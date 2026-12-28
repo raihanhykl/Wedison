@@ -2086,6 +2086,7 @@ export const en = {
   "baas.hero.titleHighlight": "your problem.",
   "baas.hero.description":
     "Buy the bike, subscribe to the battery. Lifetime battery warranty, a lower entry price, and a cost you can count per day.",
+  "baas.hero.description@noPrice": "Buy the bike, subscribe to the battery. The battery carries a lifetime warranty for as long as you subscribe.",
   "baas.hero.ctaPrimary": "Calculate Your Cost",
   "baas.hero.ctaSecondary": "Chat on WhatsApp",
   "baas.hero.imageAlt":
@@ -2140,9 +2141,11 @@ export const en = {
   "baas.included.1.desc":
     "For as long as you subscribe, battery performance is our responsibility. Degraded? Replaced.",
   "baas.included.2.title": "Rp 2,000,000 charging incentive",
+  "baas.included.2.title@noPrice": "Charging incentive",
   "baas.included.2.desc": "Charging credit to get your journey started.",
   "baas.included.3.title": "Complimentary charging adapter",
   "baas.included.3.desc": "Worth Rp 1,700,000, for everyday charging at home.",
+  "baas.included.3.desc@noPrice": "For everyday charging at home.",
   "baas.included.4.title": "3-year / 100,000 km vehicle warranty",
   "baas.included.4.desc": "Whichever comes first.",
   "baas.included.5.title": "2 mechanical keys",
@@ -2179,6 +2182,7 @@ export const en = {
   "baas.compare.4.label": "Monthly fee",
   "baas.compare.4.regular": "None",
   "baas.compare.4.baas": "From Rp 390,000",
+  "baas.compare.4.baas@noPrice": "Battery subscription",
   "baas.compare.5.label": "Charging incentive and adapter",
   "baas.compare.5.regular": "Per current promotions",
   "baas.compare.5.baas": "Included",

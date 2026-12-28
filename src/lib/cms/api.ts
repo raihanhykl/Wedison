@@ -123,22 +123,39 @@ export async function getStations(): Promise<SiteCollection | null> {
 }
 
 // ─── Harga & skema (modul Pricing) ──────────────────────────────────────────
+type PricingResponse = { visible: false } | ({ visible: true } & PublicPricing);
+
+const fetchPricing = () => get<PricingResponse | null>(`/api/v1/public/pricing`, ["pricing"], null);
+
 /**
- * Snapshot harga publik. Backend mati / kosong -> snapshot statis (seed v4), sehingga halaman
- * produk tetap menampilkan harga (bukan kosong). Tag "pricing" di-revalidate saat admin menyimpan.
+ * Saklar admin "Show prices on the website". Harga hanya tampil bila backend MENYATAKAN boleh:
+ * backend tidak terjangkau (termasuk build di CI) = anggap disembunyikan, supaya harga yang
+ * sedang ditutup tidak pernah muncul sesaat setelah deploy atau saat API mati. Deploy memanggil
+ * /api/revalidate, jadi harga langsung tampil lagi begitu backend menjawab.
  */
-export async function getPricing(): Promise<PublicPricing> {
-  const res = await get<PublicPricing | null>(`/api/v1/public/pricing`, ["pricing"], null);
+export async function arePricesVisible(): Promise<boolean> {
+  return (await fetchPricing())?.visible === true;
+}
+
+/**
+ * Snapshot harga publik, atau null bila harga disembunyikan (lihat arePricesVisible). Pemanggil
+ * WAJIB menangani null dengan tidak merender harga apa pun. Modul harga kosong tetapi boleh
+ * tampil -> snapshot statis (seed v4). Tag "pricing" di-revalidate saat admin menyimpan.
+ */
+export async function getPricing(): Promise<PublicPricing | null> {
+  const res = await fetchPricing();
+  if (res?.visible !== true) return null;
   const pricing =
-    res && Array.isArray(res.regions) && Array.isArray(res.entries) && (res.entries.length > 0 || res.consumerFinancing?.length)
+    Array.isArray(res.regions) && Array.isArray(res.entries) && (res.entries.length > 0 || res.consumerFinancing?.length)
       ? res
       : PRICING_FALLBACK;
   // Skema khusus ojol ikut disembunyikan selama program dijeda (lib/ojol/config.ts).
   return withoutHiddenOjolPricing(pricing);
 }
 
-export async function getProductPricing(model: ProductId): Promise<PublicPricing> {
+export async function getProductPricing(model: ProductId): Promise<PublicPricing | null> {
   const pricing = await getPricing();
+  if (!pricing) return null;
   return { ...pricing, consumerFinancing: pricing.consumerFinancing?.filter((plan) => plan.model === model) };
 }
 

@@ -13,6 +13,9 @@ import type { PublicPricing } from "@/lib/pricing/types";
 // Yang TIDAK dihapus: komponen page (client.tsx, programs.ts), gambar public/ojol/*,
 // teks kamus ojol.*, entri seo-strings "/ojol", dan data harga OJOL di admin.
 //
+// Bila harga situs sedang disembunyikan dari admin (Prices & Schemes), /ojol tetap 404 walau
+// `active: true`, karena isinya harga. Tampilkan harga dulu, atau sembunyikan juga link menunya.
+//
 // Menyalakan lagi: ubah `active` jadi true (+ seo-check di atas), lalu deploy seperti biasa.
 export const OJOL_PROGRAM = {
   active: false,

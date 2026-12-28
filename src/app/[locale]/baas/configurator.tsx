@@ -13,7 +13,6 @@ import { Reveal } from "@/components/motion/reveal";
 import { EASE_OUT_EXPO } from "@/components/motion/config";
 import { whatsappUrl } from "@/lib/seo/site";
 import {
-  BAAS_MODELS,
   DEFAULT_MODEL,
   DEFAULT_PLAN,
   isModelId,
@@ -33,7 +32,7 @@ const INCLUDED_KEYS = [1, 2, 3, 4, 5] as const;
  * harga motor dan langganan SELALU satu frame, plus satu baris "terbatas waktu & kuota".
  * State disinkronkan ke URL (?model=&plan=) supaya penawaran bisa dibagikan.
  */
-export default function BaasConfigurator({ models = BAAS_MODELS }: { models?: BaasModel[] }) {
+export default function BaasConfigurator({ models }: { models: BaasModel[] }) {
   const { t, language } = useLanguage();
   const [modelId, setModelId] = useState<ModelId>(models.some((mo) => mo.id === DEFAULT_MODEL) ? DEFAULT_MODEL : models[0].id);
   const [planId, setPlanId] = useState<PlanId>(DEFAULT_PLAN);

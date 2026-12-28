@@ -48,7 +48,7 @@ Perintah lain: `npm run db:migrate` (buat migrasi baru saat schema berubah), `np
 | `GET /public/press`, `GET /public/press/:slug` | `/admin/press` + `POST /admin/press/fetch-metadata`, `POST /admin/press/:id/refresh`, `POST /admin/press/reorder` |
 | `GET /public/social?platform=` | `/admin/social` + `fetch-metadata`, `:id/refresh`, `reorder` |
 | `GET /public/stations` (GeoJSON) | `/admin/stations` (CRUD), `GET /admin/stations/meta` (provinsi/kota/jumlah per status), `POST /admin/stations/bulk` (`status` / `activate` / `deactivate` / `delete`) |
-| `GET /public/pricing` (snapshot harga: wilayah, skema publik, baris harga, S&K, tarif SuperCharge, referral) | `GET /admin/pricing` (semua), `POST/PATCH/DELETE /admin/pricing/regions[/:id]`, `.../schemes[/:id]`, `PUT /admin/pricing/entries` (upsert massal per wilayah × skema), `DELETE /admin/pricing/entries/:id`, `PUT /admin/pricing/terms`, `GET/PUT /admin/pricing/settings` |
+| `GET /public/pricing` (snapshot harga: wilayah, skema publik, baris harga, S&K, tarif SuperCharge, referral) | `GET /admin/pricing` (semua), `POST/PATCH/DELETE /admin/pricing/regions[/:id]`, `.../schemes[/:id]`, `PUT /admin/pricing/entries` (upsert massal per wilayah × skema), `DELETE /admin/pricing/entries/:id`, `PUT /admin/pricing/terms`, `GET/PUT /admin/pricing/settings`, `PUT /admin/pricing/visibility` (saklar tampil/sembunyi) |
 | `GET /public/categories` | `GET /admin/media`, `POST /admin/media/upload` (multipart `files[]`, `folder`), `PATCH/DELETE /admin/media/:id` |
 | | `/auth/login|logout|me|change-password|profile`, `/admin/users` + `/admin/roles` (izin `users.manage`), `/admin/activity`, `/admin/dashboard/stats` |
 
@@ -209,10 +209,18 @@ Satu sumber kebenaran harga publik, dikelola di **/admin/pricing** (izin `pricin
 - `PricingTerms` — per wilayah × skema: "Setiap unit termasuk", S&K, mitra pembiayaan, masa berlaku, catatan (ID/EN).
 - `Setting` key `pricing_settings` — disclaimer, tarif SuperCharge per model + satuan + catatan, program referral (nominal, wilayah, deskripsi).
 
-**Konsumen di situs** (semua lewat `getPricing()` di `src/lib/cms/api.ts`, ISR 300 dtk + tag `pricing`, fallback `src/data/pricing-fallback.ts`):
+**Saklar "Show prices on the website"** (kartu paling atas di /admin/pricing, izin `pricing.write`; `Setting` key `pricing_visibility`, terpisah dari `pricing_settings`). OFF = seluruh harga hilang dari situs, data di admin tetap utuh dan bisa diedit:
+- API publik hanya mengembalikan `{ "visible": false }`; `getPricing()` mengembalikan `null`, dan setiap pemakai wajib menanganinya.
+- Hilang: kartu beranda & `/products`, section harga + simulasi cicilan di halaman produk ("Beli Sekarang" membuka form booking), konfigurator & biaya harian `/baas`, tarif `/super-charge`, JSON-LD `AggregateOffer`, meta description/keywords yang menyebut harga, bagian Pricing di `llms.txt`. `/ojol` (bila aktif) ikut 404.
+- Teks kamus yang memuat harga: tulis variannya di bawahnya dengan akhiran `@noPrice`; kunci khusus komponen harga dibuang (`src/lib/pricing/visibility.ts`). Untuk SEO pakai `descriptionNoPrice` di `seo-strings.ts`.
+- **Gagal = sembunyi**: bila backend tidak terjangkau (termasuk build di CI) harga dianggap tersembunyi. Setelah deploy, webhook revalidate memunculkannya lagi. Jadi "harga hilang padahal saklar ON" → cek API dan webhook revalidate.
+- **Tidak terjangkau saklar**: tulisan bebas di artikel/berita/teaser, caption Instagram di Media Center, jawaban chatbot Cekat, dan hasil pencarian Google yang belum di-crawl ulang.
+- Tes: `server/test/pricing-visibility.api.test.ts` dan `node scripts/pricing-visibility-check.mjs <url> hidden|visible` (merayapi seluruh sitemap; mode `hidden` juga jalan di CI).
+
+**Konsumen di situs** (semua lewat `getPricing()` di `src/lib/cms/api.ts`, ISR 300 dtk + tag `pricing`; modul harga kosong tetapi saklar ON → `src/data/pricing-fallback.ts`):
 - Halaman produk: section **Harga & Skema** (`src/app/_product/pricing-section.tsx`) + JSON-LD `AggregateOffer` (`src/lib/seo/product-page.ts`).
 - Landing dan `/products`: harga "Mulai Rp … (OTR wilayah default)".
-- `/baas`: model & paket dari skema `baas` (`baasModelsFrom()` di `src/app/[locale]/baas/data.ts`).
+- `/baas`: model & paket dari skema `baas` (`baasModelsFrom()` di `src/app/[locale]/baas/models.ts`).
 - `/ojol`: isi dialog Sewa Milik/Sewa Harian dari skema `rent-to-own`/`rental` (`src/app/[locale]/ojol/programs.ts`).
   - Program ojol bisa disembunyikan total lewat `OJOL_PROGRAM.active` di `src/lib/ojol/config.ts` (saat ini **false**): `/ojol` jadi 404, hilang dari nav/footer/sitemap/llms.txt, dan skema ber-audience `ojol` tidak tampil di situs. Data di admin tidak berubah.
 - `/super-charge`: baris tarif SuperCharge. `llms.txt`: bagian "Pricing" lengkap untuk AI crawler.
